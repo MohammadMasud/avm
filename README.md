@@ -1,6 +1,6 @@
 # AVM: Agent Virtual Machine
 
-**English business requirement in. Runnable JVM `.class` file out. No programming language in between.**
+**Business requirement in human language in. Runnable JVM `.class` file out. No programming language in between.**
 
 ```
 $ python3 -m avm build examples/05-invoice/requirement.md -o out/invoice
