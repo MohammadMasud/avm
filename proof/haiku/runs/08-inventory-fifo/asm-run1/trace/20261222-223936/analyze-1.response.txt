@@ -1,0 +1,69 @@
+```json
+{
+  "main_class": "FifoInventory",
+  "summary": "A stdin-driven command-line program that tracks SKU stock with FIFO lot costing and reports sales revenue, cost, profit and a final inventory valuation using exact decimal arithmetic.",
+  "io_contract": "Input: no command-line arguments are used. The program reads standard input line by line. Empty or whitespace-only lines are ignored. Each other line is split on whitespace into tokens and processed in order. Keywords are case-sensitive uppercase.\n\nBUY <sku> <quantity> <unit cost>: valid when there are exactly 4 tokens, quantity is a positive integer, and unit cost is a non-negative decimal with optional fraction of at most two digits, written with at least one digit before any decimal point. Adds a lot. Prints BOUGHT <sku> <quantity> @ <unit cost>, with the unit cost always shown with exactly two decimals (for example 1.5 prints as 1.50).\n\nSELL <sku> <quantity> <unit price>: valid under the same token and number rules, with the unit price in place of the unit cost. If the SKU has at least quantity units in stock, takes units from the oldest lots first, then prints SOLD <sku> <quantity> revenue=<revenue> cost=<cost> profit=<profit>. Revenue, cost and profit are exact decimals printed with exactly two decimals; profit may be negative with a leading minus sign. If the stock is insufficient (including a SKU never bought), nothing changes and it prints REJECTED <sku>: only <units in stock> in stock.\n\nAny other line (wrong keyword, wrong token count, invalid number, non-positive quantity) prints INVALID <line>, where <line> is the trimmed original line.\n\nAfter all input: print INVENTORY, then one line per SKU that has ever been bought (including SKUs now at zero), sorted in ascending ASCII/alphabetical order, formatted as <sku>: <units> units, value <remaining value at cost with two decimals>. Then print TOTAL PROFIT: <sum of profit of all successful sales, two decimals>. Every output line ends with a newline character.\n\nExit code: 0 in all cases, including when lines are invalid or sales are rejected.",
+  "assumptions": [
+    "Lines are trimmed and split on runs of whitespace; extra tokens make a BUY or SELL line INVALID.",
+    "Keywords BUY and SELL are case-sensitive; lowercase or other keywords are INVALID.",
+    "SKU is any non-whitespace token and is case-sensitive, so A and a are different SKUs.",
+    "Quantities must be positive integers written without sign or decimal point; zero, negative or fractional quantities are INVALID.",
+    "Unit cost and unit price must be non-negative decimals with at most two fractional digits and at least one digit before the point; zero is allowed, while forms like .5, 1. or negative values are INVALID.",
+    "Input prices and costs such as 2.5 are accepted and normalised to two decimals in output (2.50).",
+    "The quantity in BOUGHT and SOLD output is printed as the parsed integer.",
+    "Each sale's cost is the exact sum over the lots it consumes of units taken multiplied by that lot's unit cost; no rounding is needed since all inputs have at most two decimals and quantities are integers.",
+    "A rejected sale changes no state and does not contribute to TOTAL PROFIT.",
+    "A SKU that was never bought is treated as having 0 units in stock, so selling it prints REJECTED with only 0 in stock.",
+    "The inventory section lists every SKU that has had a successful BUY, including SKUs whose stock is now zero (shown as 0 units, value 0.00). A SKU whose BUY line was INVALID is not listed.",
+    "The word 'units' is always used, even when the count is 1, to match the stated format.",
+    "Alphabetical sort uses plain Java String natural ordering (case-sensitive, uppercase before lowercase).",
+    "TOTAL PROFIT is printed even when there are no sales, as 0.00.",
+    "Empty standard input produces only the INVENTORY header and TOTAL PROFIT: 0.00 line.",
+    "The program always exits with code 0, since invalid lines and rejections are reported on stdout rather than treated as failures."
+  ],
+  "tests": [
+    {
+      "name": "fifo_consumes_oldest_lot_first",
+      "args": [],
+      "stdin": "BUY A 10 2.00\nBUY A 10 3.00\nSELL A 15 5.00\n",
+      "expected_stdout": "BOUGHT A 10 @ 2.00\nBOUGHT A 10 @ 3.00\nSOLD A 15 revenue=75.00 cost=35.00 profit=40.00\nINVENTORY\nA: 5 units, value 15.00\nTOTAL PROFIT: 40.00\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "negative_profit_and_rejected_sale",
+      "args": [],
+      "stdin": "BUY B 2 2.00\nSELL B 2 0.25\nSELL B 1 5.00\n",
+      "expected_stdout": "BOUGHT B 2 @ 2.00\nSOLD B 2 revenue=0.50 cost=4.00 profit=-3.50\nREJECTED B: only 0 in stock\nINVENTORY\nB: 0 units, value 0.00\nTOTAL PROFIT: -3.50\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "rejects_oversell_and_unknown_sku",
+      "args": [],
+      "stdin": "BUY C 3 1.00\nSELL C 5 2.00\nSELL D 1 2.00\n",
+      "expected_stdout": "BOUGHT C 3 @ 1.00\nREJECTED C: only 3 in stock\nREJECTED D: only 0 in stock\nINVENTORY\nC: 3 units, value 3.00\nTOTAL PROFIT: 0.00\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "invalid_lines_ignored_blanks_and_sorted_inventory",
+      "args": [],
+      "stdin": "BUY Z 1 1\n\nBUY A 2 0.333\nSELL Z x 1.00\nFOO A 1 1.00\nBUY A 2 1.5\n",
+      "expected_stdout": "BOUGHT Z 1 @ 1.00\nINVALID BUY A 2 0.333\nINVALID SELL Z x 1.00\nINVALID FOO A 1 1.00\nBOUGHT A 2 @ 1.50\nINVENTORY\nA: 2 units, value 3.00\nZ: 1 units, value 1.00\nTOTAL PROFIT: 0.00\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "multiple_sales_partial_lot_consumption",
+      "args": [],
+      "stdin": "BUY E 5 1.10\nBUY E 5 2.20\nSELL E 3 4.00\nSELL E 4 4.00\n",
+      "expected_stdout": "BOUGHT E 5 @ 1.10\nBOUGHT E 5 @ 2.20\nSOLD E 3 revenue=12.00 cost=3.30 profit=8.70\nSOLD E 4 revenue=16.00 cost=6.60 profit=9.40\nINVENTORY\nE: 3 units, value 6.60\nTOTAL PROFIT: 18.10\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "empty_input_prints_empty_report",
+      "args": [],
+      "stdin": "",
+      "expected_stdout": "INVENTORY\nTOTAL PROFIT: 0.00\n",
+      "expected_exit": 0
+    }
+  ]
+}
+```

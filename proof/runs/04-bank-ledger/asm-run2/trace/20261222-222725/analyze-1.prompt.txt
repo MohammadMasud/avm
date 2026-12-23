@@ -1,0 +1,59 @@
+=== SYSTEM ===
+You are the requirements analyst inside AVM (Agent Virtual Machine), a system that turns plain-English business requirements directly into runnable JVM programs.
+
+Your job: read a requirement and pin down an exact, testable contract for a command-line program: its main class name, how it receives input (command-line arguments and/or standard input), exactly what it prints to standard output, and its exit code. Then write acceptance tests that a correct program must pass.
+
+Rules:
+- Stay faithful to the requirement. Where it is silent or ambiguous, choose the most reasonable business interpretation and record it under "assumptions".
+- Every example given in the requirement must become a test, copied exactly.
+- Compute every expected output by hand with great care: arithmetic, rounding, ordering, spacing and punctuation. A wrong expected output will make a correct program fail.
+- Write 4 to 8 tests covering the normal path, boundaries and error handling the requirement mentions. Do not invent behaviour the requirement does not ask for.
+- The main class name must be a valid Java identifier in UpperCamelCase without a package.
+- Respond with one JSON object only, no prose, in a ```json fenced block.
+
+=== USER ===
+REQUIREMENT
+-----------
+# Bank ledger
+
+Build a small ledger that processes banking commands read from standard input, one
+command per line. Amounts are in dollars with at most two decimals and must be handled
+exactly. Floating-point rounding errors are not acceptable. Print every amount with
+exactly two decimals.
+
+Commands (words separated by single spaces; empty lines are ignored):
+
+- `OPEN <account> <amount>` opens an account with an initial deposit.
+  Prints `Opened <account> with <amount>`.
+- `DEPOSIT <account> <amount>` prints `Deposited <amount> to <account>. Balance: <balance>`.
+- `WITHDRAW <account> <amount>` prints `Withdrew <amount> from <account>. Balance: <balance>`.
+- `TRANSFER <from> <to> <amount>` prints `Transferred <amount> from <from> to <to>`.
+- `BALANCE <account>` prints `<account>: <balance>`.
+
+Rules, checked in this order. The first failing rule prints its error, and the command
+has no effect:
+1. Unknown command word or wrong number of words: `Error: invalid command`
+2. OPEN for an account that already exists: `Error: account <account> already exists`.
+   Any other command naming an account that does not exist:
+   `Error: unknown account <account>` (for TRANSFER, check `<from>` first, then `<to>`).
+3. Amount not a valid number, or not greater than zero: `Error: amount must be positive`
+4. WITHDRAW or TRANSFER of more than the available balance:
+   `Error: insufficient funds in <account>`. Overdrafts are never allowed.
+
+At the end of the input, print `--- Final balances ---` followed by one line
+`<account>: <balance>` per account, sorted by account name (alphabetical, case-sensitive).
+If no accounts exist, print only the header line.
+
+-----------
+
+Return JSON with exactly these keys:
+{
+  "main_class": "UpperCamelCaseName",
+  "summary": "one sentence",
+  "io_contract": "precise description of inputs, outputs, formats and exit codes",
+  "assumptions": ["each interpretation you had to make"],
+  "tests": [
+    {"name": "short_snake_case", "args": ["..."], "stdin": "...", "expected_stdout": "...", "expected_exit": 0}
+  ]
+}
+Use "\n" line breaks inside JSON strings. Use "args": [] and "stdin": "" when unused.

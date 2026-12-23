@@ -1,0 +1,71 @@
+{
+  "main_class": "Greeting",
+  "summary": "Prints a one-line welcome message to a visitor named by the command-line arguments, or to \"stranger\" if no non-blank name is given.",
+  "io_contract": "Input: zero or more command-line arguments. Standard input is not read. All arguments are joined in order with a single space to form the name. If there are no arguments, or the joined name is empty or contains only whitespace, the name is \"stranger\". Output: exactly one line on standard output, \"Hello, <name>! Welcome to AVM.\", followed by a newline. Nothing is written to standard output beyond that line. Exit code: 0 in all cases.",
+  "assumptions": [
+    "A name is 'blank' if it is empty or contains only whitespace characters.",
+    "Blankness is checked on the full joined name. If every argument is empty or whitespace, the visitor is greeted as \"stranger\".",
+    "A non-blank name is printed exactly as joined. Arguments are not trimmed or otherwise altered.",
+    "The output line ends with a single newline character.",
+    "The program always exits with code 0 because the requirement defines no error conditions.",
+    "Standard input is ignored."
+  ],
+  "tests": [
+    {
+      "name": "single_name",
+      "args": [
+        "Ada"
+      ],
+      "stdin": "",
+      "expected_stdout": "Hello, Ada! Welcome to AVM.\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "two_args_joined_example",
+      "args": [
+        "Ada",
+        "Lovelace"
+      ],
+      "stdin": "",
+      "expected_stdout": "Hello, Ada Lovelace! Welcome to AVM.\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "no_args_stranger",
+      "args": [],
+      "stdin": "",
+      "expected_stdout": "Hello, stranger! Welcome to AVM.\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "empty_name_stranger",
+      "args": [
+        ""
+      ],
+      "stdin": "",
+      "expected_stdout": "Hello, stranger! Welcome to AVM.\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "whitespace_name_stranger",
+      "args": [
+        "   "
+      ],
+      "stdin": "",
+      "expected_stdout": "Hello, stranger! Welcome to AVM.\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "three_args_joined",
+      "args": [
+        "Grace",
+        "Brewster",
+        "Hopper"
+      ],
+      "stdin": "",
+      "expected_stdout": "Hello, Grace Brewster Hopper! Welcome to AVM.\n",
+      "expected_exit": 0
+    }
+  ],
+  "tests_source": "derived by analyst from requirement"
+}

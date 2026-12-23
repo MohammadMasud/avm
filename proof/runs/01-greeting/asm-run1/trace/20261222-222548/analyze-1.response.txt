@@ -1,0 +1,25 @@
+```json
+{
+  "main_class": "Greeting",
+  "summary": "Prints a single welcome line greeting the visitor named on the command line, or 'stranger' if no non-blank name is given.",
+  "io_contract": "Input: zero or more command-line arguments; standard input is not read. All arguments are joined with single spaces to form the name, and leading and trailing whitespace is trimmed. Output: if the trimmed name is empty (no arguments, or only blank or whitespace arguments), print exactly 'Hello, stranger! Welcome to AVM.' followed by a newline. Otherwise print exactly 'Hello, <name>! Welcome to AVM.' followed by a newline, where <name> is the trimmed joined name. Nothing else is written to standard output. Exit code is always 0.",
+  "assumptions": [
+    "A name is 'blank' if it is empty or consists only of whitespace.",
+    "Blankness is judged on the full name after all arguments are joined with single spaces. If that joined name is blank, the visitor is greeted as 'stranger'.",
+    "Leading and trailing whitespace of the joined name is trimmed before printing. Interior characters within each argument are kept as given.",
+    "Arguments are joined with exactly one space each, regardless of their content.",
+    "Output ends with a single trailing newline.",
+    "The program always exits with code 0, because no error conditions are defined.",
+    "Standard input is ignored."
+  ],
+  "tests": [
+    {"name": "single_name", "args": ["Ada"], "stdin": "", "expected_stdout": "Hello, Ada! Welcome to AVM.\n", "expected_exit": 0},
+    {"name": "two_args_joined", "args": ["Ada", "Lovelace"], "stdin": "", "expected_stdout": "Hello, Ada Lovelace! Welcome to AVM.\n", "expected_exit": 0},
+    {"name": "no_args_stranger", "args": [], "stdin": "", "expected_stdout": "Hello, stranger! Welcome to AVM.\n", "expected_exit": 0},
+    {"name": "empty_arg_stranger", "args": [""], "stdin": "", "expected_stdout": "Hello, stranger! Welcome to AVM.\n", "expected_exit": 0},
+    {"name": "whitespace_arg_stranger", "args": ["   "], "stdin": "", "expected_stdout": "Hello, stranger! Welcome to AVM.\n", "expected_exit": 0},
+    {"name": "three_args_joined", "args": ["Grace", "Brewster", "Hopper"], "stdin": "", "expected_stdout": "Hello, Grace Brewster Hopper! Welcome to AVM.\n", "expected_exit": 0},
+    {"name": "stdin_ignored", "args": ["Alan"], "stdin": "Someone Else\n", "expected_stdout": "Hello, Alan! Welcome to AVM.\n", "expected_exit": 0}
+  ]
+}
+```

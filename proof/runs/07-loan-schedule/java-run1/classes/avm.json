@@ -1,0 +1,47 @@
+{
+  "avm": "0.1.0",
+  "name": "07-loan-schedule",
+  "main_class": "LoanAmortizationSchedule",
+  "run": "java -cp proof/runs/07-loan-schedule/java-run1/classes LoanAmortizationSchedule",
+  "via": "java baseline",
+  "requirement_sha256": "397789517e593a09c896761e0ac2b6fa2fa485d5609f7632916ebc326b3ca150",
+  "summary": "Prints the monthly repayment schedule of a fixed-rate loan as CSV, followed by total interest and total paid, from a principal, an annual percentage rate and a number of monthly payments.",
+  "io_contract": "INPUT: exactly three command-line arguments, in this order: (1) principal, a decimal number > 0; (2) annual interest rate in percent, a decimal number >= 0; (3) number of monthly payments n, a whole number from 1 to 600. Standard input is ignored.\n\nCALCULATION: all money is held as exact decimals (e.g. BigDecimal) and rounded half-up to 2 decimals. If the rate is > 0, the regular payment is principal * r / (1 - (1 + r)^(-n)) with r = annual rate / 1200, computed in double precision and then rounded half-up to cents. If the rate is 0, the regular payment is principal / n, rounded half-up to cents. For each month, interest = balance * annual rate / 1200, computed in exact decimal arithmetic (multiply first, then a single division by 1200 rounded half-up to cents; not in floating point). For months 1 to n-1: payment = regular payment, principal part = payment - interest, new balance = balance - principal part. For month n: principal part = remaining balance, payment = remaining balance + interest, new balance = 0.00. When n = 1, the only month is the last month.\n\nOUTPUT on success (standard output, exit code 0): first the header line 'Month,Payment,Interest,Principal,Balance'; then one line per month in ascending order from 1 to n, formatted '<month>,<payment>,<interest>,<principal part>,<new balance>' with no spaces; then 'Total interest: <sum of all rounded interest amounts>'; then 'Total paid: <sum of all payments, including the last>'. There are no blank lines. All amounts have exactly two decimals, a '.' decimal separator, no thousands separators and no currency symbol, regardless of locale. Each line ends with a newline.\n\nERRORS: if the argument count is not 3, any value is non-numeric, principal <= 0, rate < 0, months is not a whole number, or months is outside 1..600, print only the line 'ERROR: invalid input' to standard output (no header or schedule rows) and exit with code 1.",
+  "assumptions": [
+    "The error message is written to standard output, since the requirement says 'prints' and names no other stream.",
+    "Successful runs exit with status code 0.",
+    "No CSV header or partial schedule is printed when the input is invalid.",
+    "A principal with more than two decimals is rounded half-up to cents before the calculation; if it rounds to 0.00 it is treated as invalid.",
+    "Months must be written as a plain integer; values such as '12.5' or '12.0' are invalid.",
+    "The interest rate has no upper limit and may have any number of decimals.",
+    "Amounts use '.' as the decimal separator with no thousands separators or currency symbols.",
+    "Total interest and total paid are sums of the rounded monthly amounts shown in the schedule.",
+    "The rules are applied literally even when cent rounding of very small loans makes the balance reach zero or go negative before the last month; the last month still settles the remaining balance."
+  ],
+  "tests_source": "derived by analyst from requirement",
+  "tests_passed": 8,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": true,
+      "stage": null,
+      "tests_passed": 8,
+      "tests_total": 8
+    }
+  ],
+  "backend": "claude-cli",
+  "models": [
+    "claude-opus-5-6"
+  ],
+  "llm_cost_usd": 0.1513,
+  "build_seconds": 48.9,
+  "classes": [
+    {
+      "file": "LoanAmortizationSchedule.class",
+      "bytes": 3974,
+      "sha256": "8740735156391d88b776e35a3041f59ff1f2aff88545b4f0ba6c68b120f67809",
+      "class_version": "52.0"
+    }
+  ],
+  "trace": "proof/runs/07-loan-schedule/java-run1/trace/20261222-223614"
+}

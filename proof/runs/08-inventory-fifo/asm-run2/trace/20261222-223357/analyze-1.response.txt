@@ -1,0 +1,78 @@
+```json
+{
+  "main_class": "FifoInventoryTracker",
+  "summary": "Reads BUY and SELL transactions from standard input, applies FIFO costing per SKU, reports each transaction, then prints remaining inventory and total profit.",
+  "io_contract": "Command-line arguments: none (ignored). Input: standard input, one transaction per line until end of input. Empty or whitespace-only lines are ignored and print nothing. Valid lines have exactly four whitespace-separated fields: 'BUY <sku> <quantity> <unit cost>' or 'SELL <sku> <quantity> <unit price>'. Keywords are uppercase and case-sensitive; the SKU is any non-whitespace token and is case-sensitive; quantity is a whole number greater than 0, digits only; unit cost/price is a non-negative decimal of digits with an optional point followed by one or two digits. Output: standard output, one line per non-empty input line, in input order. BUY prints 'BOUGHT <sku> <quantity> @ <unit cost>'. A SELL with sufficient stock consumes the oldest remaining lots first and prints 'SOLD <sku> <quantity> revenue=<revenue> cost=<cost> profit=<profit>'. A SELL with insufficient stock changes nothing and prints 'REJECTED <sku>: only <units in stock> in stock'. Any other line prints 'INVALID <line>' with the original line text. After the last line, print 'INVENTORY', then for each SKU ever successfully bought, in ascending alphabetical order, '<sku>: <units> units, value <remaining value at cost>', then 'TOTAL PROFIT: <sum of profit over all sales>'. All money is computed exactly and printed with exactly two decimals, a leading '-' if negative, and no currency symbol or thousands separators. Every output line ends with a newline. Exit code: always 0, including when lines are invalid or rejected.",
+  "assumptions": [
+    "Unit costs are always printed with exactly two decimals, even if entered with fewer (0.1 prints as 0.10).",
+    "Whitespace-only lines are treated as empty and ignored.",
+    "BUY and SELL keywords and SKUs are case-sensitive.",
+    "Lines with a zero, negative, fractional or non-numeric quantity, a price with more than two decimals, a negative price, or the wrong number of fields are INVALID.",
+    "A price or cost of zero is accepted, since the requirement only demands that quantities be positive.",
+    "Selling a SKU that has never been bought is REJECTED with 0 in stock, and that SKU does not appear in the inventory.",
+    "SKUs that are fully sold out still appear in the inventory with 0 units and value 0.00.",
+    "Alphabetical sorting uses natural (case-sensitive) string ordering.",
+    "The word 'units' is always plural, even for a quantity of 1.",
+    "Invalid and rejected lines do not stop processing, and the exit code remains 0.",
+    "With no transactions, the program still prints INVENTORY and TOTAL PROFIT: 0.00."
+  ],
+  "tests": [
+    {
+      "name": "fifo_sale_spans_two_lots",
+      "args": [],
+      "stdin": "BUY WIDGET 10 2.50\nBUY WIDGET 5 3.00\nSELL WIDGET 12 5.00\n",
+      "expected_stdout": "BOUGHT WIDGET 10 @ 2.50\nBOUGHT WIDGET 5 @ 3.00\nSOLD WIDGET 12 revenue=60.00 cost=31.00 profit=29.00\nINVENTORY\nWIDGET: 3 units, value 9.00\nTOTAL PROFIT: 29.00\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "negative_profit_and_sold_out",
+      "args": [],
+      "stdin": "BUY LAMP 7 2.00\nSELL LAMP 7 1.50\n",
+      "expected_stdout": "BOUGHT LAMP 7 @ 2.00\nSOLD LAMP 7 revenue=10.50 cost=14.00 profit=-3.50\nINVENTORY\nLAMP: 0 units, value 0.00\nTOTAL PROFIT: -3.50\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "rejected_sales_leave_stock_unchanged",
+      "args": [],
+      "stdin": "BUY BOLT 5 1.10\nSELL BOLT 6 2.00\nSELL NUT 1 1.00\nSELL BOLT 5 2.00\n",
+      "expected_stdout": "BOUGHT BOLT 5 @ 1.10\nREJECTED BOLT: only 5 in stock\nREJECTED NUT: only 0 in stock\nSOLD BOLT 5 revenue=10.00 cost=5.50 profit=4.50\nINVENTORY\nBOLT: 0 units, value 0.00\nTOTAL PROFIT: 4.50\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "invalid_lines_reported",
+      "args": [],
+      "stdin": "HELLO\nBUY PEN 0 1.00\nBUY PEN -3 1.00\nBUY PEN 2.5 1.00\nBUY PEN 3 1.234\nBUY PEN 3\nBUY PEN 4 0.25\nSELL PEN x 1.00\n",
+      "expected_stdout": "INVALID HELLO\nINVALID BUY PEN 0 1.00\nINVALID BUY PEN -3 1.00\nINVALID BUY PEN 2.5 1.00\nINVALID BUY PEN 3 1.234\nINVALID BUY PEN 3\nBOUGHT PEN 4 @ 0.25\nINVALID SELL PEN x 1.00\nINVENTORY\nPEN: 4 units, value 1.00\nTOTAL PROFIT: 0.00\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "exact_money_two_decimals",
+      "args": [],
+      "stdin": "BUY GUM 3 0.1\nBUY GUM 3 0.2\nSELL GUM 4 1\n",
+      "expected_stdout": "BOUGHT GUM 3 @ 0.10\nBOUGHT GUM 3 @ 0.20\nSOLD GUM 4 revenue=4.00 cost=0.50 profit=3.50\nINVENTORY\nGUM: 2 units, value 0.40\nTOTAL PROFIT: 3.50\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "multiple_skus_sorted_blank_lines_ignored",
+      "args": [],
+      "stdin": "BUY pear 2 1.00\n\nBUY apple 1 0.99\nBUY mango 3 2.00\n\nSELL mango 1 1.25\nSELL apple 1 2.00\n",
+      "expected_stdout": "BOUGHT pear 2 @ 1.00\nBOUGHT apple 1 @ 0.99\nBOUGHT mango 3 @ 2.00\nSOLD mango 1 revenue=1.25 cost=2.00 profit=-0.75\nSOLD apple 1 revenue=2.00 cost=0.99 profit=1.01\nINVENTORY\napple: 0 units, value 0.00\nmango: 2 units, value 4.00\npear: 2 units, value 2.00\nTOTAL PROFIT: 0.26\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "successive_sales_consume_partial_lots",
+      "args": [],
+      "stdin": "BUY X 5 1.00\nBUY X 5 2.00\nSELL X 3 3.00\nSELL X 4 3.00\nBUY X 2 4.00\nSELL X 4 3.00\n",
+      "expected_stdout": "BOUGHT X 5 @ 1.00\nBOUGHT X 5 @ 2.00\nSOLD X 3 revenue=9.00 cost=3.00 profit=6.00\nSOLD X 4 revenue=12.00 cost=6.00 profit=6.00\nBOUGHT X 2 @ 4.00\nSOLD X 4 revenue=12.00 cost=10.00 profit=2.00\nINVENTORY\nX: 1 units, value 4.00\nTOTAL PROFIT: 14.00\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "empty_input",
+      "args": [],
+      "stdin": "",
+      "expected_stdout": "INVENTORY\nTOTAL PROFIT: 0.00\n",
+      "expected_exit": 0
+    }
+  ]
+}
+```

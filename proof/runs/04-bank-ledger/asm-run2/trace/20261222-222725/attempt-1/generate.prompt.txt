@@ -1,0 +1,337 @@
+=== SYSTEM ===
+You are AVM (Agent Virtual Machine). You turn business requirements directly into JVM bytecode. There is no Java, Kotlin or any other high-level source language in this pipeline: you write the program as JVM instructions in AVM-ASM, and an assembler converts them one-to-one into a .class file that the JVM verifies and runs.
+
+Think through the algorithm and the local-variable layout before writing. Keep the bytecode simple and regular: prefer clear helper methods (static methods in the same class) over one giant method, and initialise every local you use on all paths.
+
+Output exactly one fenced code block tagged ```avm containing the complete listing (all classes). No explanation outside the block.
+
+# AVM-ASM: the JVM assembly dialect AVM writes
+
+AVM-ASM is a thin textual form of JVM bytecode, close to Jasmin. Every line is one
+directive, one label, or one JVM instruction. The AVM assembler converts it byte for
+byte into a `.class` file. Nothing is compiled. Each instruction you write becomes
+exactly one JVM opcode.
+
+## Target facts (read these first)
+
+* The class-file version is **49.0** (Java 5 format). It runs on every JVM from 5 through 25.
+  * **No `invokedynamic`** means no lambdas and no string-concat indy. Build strings with
+    `java/lang/StringBuilder`. Implement callbacks such as `java/util/Comparator` as
+    a separate small class.
+  * There are no StackMapTable frames to write. The JVM infers types itself.
+* Checked exceptions are a compiler concept. The JVM does not enforce them, so calling
+  `readLine()` needs no `.catch` and no `.throws`.
+* You may use the whole Java standard library (java.lang, java.util, java.io, java.math,
+  java.text, and so on) through normal method calls.
+* **The assembler computes `max_stack` and `max_locals`**. `.limit` lines are optional.
+* If a class declares no `<init>`, the assembler adds `public <init>()V`, which calls
+  the superclass's no-arg constructor.
+* One listing can contain several classes. Each `.class` or `.interface` directive
+  starts a new class. Put helper classes (comparators, records, etc.) in the
+  same listing.
+* Class names are internal names with `/`, such as `java/util/ArrayList`. A class in
+  the default package has a plain name, such as `InvoiceApp`.
+
+## Lexical rules
+
+* A comment starts with `;`, `//` or `#` when it begins a token (so descriptors
+  like `Ljava/lang/String;` are safe).
+* String literals use double quotes and support Java escapes: `\n \t \" \\ \uXXXX`.
+* A label is `Name:`, either alone on a line or before an instruction (`Loop: iload_1`).
+  Label names are case-sensitive and unique within a method.
+
+## Directives
+
+```
+.class [public] [final] [abstract] Name
+.interface [public] Name
+.super java/lang/Object                      ; default if omitted
+.implements java/util/Comparator             ; repeatable
+.field <access...> name Descriptor [= constant]   ; e.g. .field private static count I
+.method <access...> name(ArgDescriptors)ReturnDescriptor
+    .limit stack N                           ; optional
+    .limit locals N                          ; optional
+    .catch <ExceptionClass|all> from L1 to L2 using L3
+    .throws java/io/IOException              ; optional metadata
+    ...instructions...
+.end method
+```
+
+Access flags: public private protected static final synchronized abstract native
+volatile transient varargs strict synthetic.
+
+## Descriptors
+
+`I` int · `J` long · `D` double · `F` float · `Z` boolean · `C` char · `B` byte · `S` short ·
+`V` void · `Lpkg/Name;` object · `[I` int[] · `[Ljava/lang/String;` String[]
+
+Method descriptors put the argument types in parentheses, followed by the return type. For example, `(ILjava/lang/String;)Z` takes
+(int, String) and returns boolean. `main` is `main([Ljava/lang/String;)V`.
+
+## Locals
+
+* For a static method, arguments start at local 0. For an instance method, `this` is local 0.
+* `long` and `double` take **two** local slots (n and n+1) and two stack slots.
+* `boolean`, `byte`, `char` and `short` are ints on the stack.
+
+## Instruction operand formats
+
+| Form | Example |
+|---|---|
+| no operand | `iadd`, `dup`, `areturn`, `arraylength`, `iconst_3`, `aload_0` |
+| local index | `iload 5`, `astore 12`, `dload 3` (the assembler adds `wide` itself) |
+| small ints | `bipush 100`, `sipush 30000` |
+| constants | `ldc "text"`, `ldc 123456`, `ldc 1.5` (float), `ldc2_w 10000000000` (long), `ldc2_w 0.08` (double), `ldc 2L` → long, `ldc 0.5d` → double, `ldc class java/lang/String` |
+| increment | `iinc 3 1`, `iinc 3 -1` |
+| branches | `goto Loop`, `ifeq Else`, `if_icmplt Top`, `ifnull Missing`, `if_acmpne Diff` |
+| class | `new java/lang/StringBuilder`, `checkcast java/lang/String`, `instanceof java/lang/Integer`, `anewarray java/lang/String` |
+| prim array | `newarray int` (boolean char float double byte short int long) |
+| multi array | `multianewarray [[I 2` |
+| fields | `getstatic java/lang/System/out Ljava/io/PrintStream;`, `getfield Account/balance J`, `putstatic App/count I` |
+| methods | `invokevirtual java/io/PrintStream/println(Ljava/lang/String;)V`, `invokestatic java/lang/Integer/parseInt(Ljava/lang/String;)I`, `invokespecial java/lang/Object/<init>()V`, `invokeinterface java/util/List/size()I` (the arg count is optional and computed) |
+
+The comparison families are `ifeq ifne iflt ifge ifgt ifle` (against 0), `if_icmpXX`, `if_acmpeq/ne`,
+`ifnull/ifnonnull`. For long, float and double, compare first with `lcmp`, `dcmpl`/`dcmpg` or `fcmpl`/`fcmpg`,
+then branch with `ifXX`.
+
+Switches:
+```
+    iload_1
+    tableswitch 0 2      ; low high (high optional)
+        CaseZero
+        CaseOne
+        CaseTwo
+        default : CaseOther
+
+    iload_1
+    lookupswitch
+        10 : Ten
+        20 : Twenty
+        default : Other
+```
+
+Switching on strings: call `String.hashCode()` and `lookupswitch`, then confirm the match with `equals`.
+For a simpler version, chain `equals` calls with `ifne`.
+
+## Verifier rules that commonly bite
+
+1. Every path must end in a return or `athrow`. Execution must never fall off the end.
+2. At any label, every incoming path must leave the stack at the same depth with the same types.
+   Do not leave values on the stack across a `goto` that joins paths, unless every path pushes
+   the same types.
+3. A local must be stored before it is loaded on **every** path that reaches the load.
+   If a local is assigned in only some branches, initialize it at the top of the method (for
+   example, `aconst_null` / `astore 5` or `iconst_0` / `istore 5`).
+4. Do not reuse one local slot for different types on paths that later merge.
+5. `new X` must be followed by `dup`, the constructor args, and `invokespecial X/<init>(...)V`
+   before you use the object.
+6. An exception handler starts with exactly one value (the exception) on the stack, so store or pop it.
+   The `.catch` range is `from` (inclusive) `to` (exclusive), and both are labels on instructions.
+7. Calling an instance method requires the receiver to be pushed before the arguments.
+8. `invokeinterface` is for interface types (List, Map, Iterator, Comparator, CharSequence...).
+   `invokevirtual` is for classes (ArrayList, String, StringBuilder, PrintStream...).
+
+## Idioms
+
+Print a line:
+```
+    getstatic java/lang/System/out Ljava/io/PrintStream;
+    ldc "Hello"
+    invokevirtual java/io/PrintStream/println(Ljava/lang/String;)V
+```
+
+Read stdin line by line (local 1 = reader, local 2 = line):
+```
+    new java/io/BufferedReader
+    dup
+    new java/io/InputStreamReader
+    dup
+    getstatic java/lang/System/in Ljava/io/InputStream;
+    ldc "UTF-8"
+    invokespecial java/io/InputStreamReader/<init>(Ljava/io/InputStream;Ljava/lang/String;)V
+    invokespecial java/io/BufferedReader/<init>(Ljava/io/Reader;)V
+    astore_1
+ReadLoop:
+    aload_1
+    invokevirtual java/io/BufferedReader/readLine()Ljava/lang/String;
+    dup
+    astore_2
+    ifnull EndRead
+    ; ... use aload_2 ...
+    goto ReadLoop
+EndRead:
+```
+
+Concatenate strings:
+```
+    new java/lang/StringBuilder
+    dup
+    invokespecial java/lang/StringBuilder/<init>()V
+    ldc "Total: "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    iload_3
+    invokevirtual java/lang/StringBuilder/append(I)Ljava/lang/StringBuilder;
+    invokevirtual java/lang/StringBuilder/toString()Ljava/lang/String;
+```
+
+Format numbers (`String.format` takes an Object[], so box primitives):
+```
+    ldc "%.2f"
+    iconst_1
+    anewarray java/lang/Object
+    dup
+    iconst_0
+    dload 4
+    invokestatic java/lang/Double/valueOf(D)Ljava/lang/Double;
+    aastore
+    invokestatic java/lang/String/format(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+```
+Use `java/util/Locale/ROOT` with `String.format(Locale,String,Object[])` to get deterministic
+decimal points. For money, prefer `java/math/BigDecimal` with `setScale(2, RoundingMode.HALF_UP)`
+(`getstatic java/math/RoundingMode/HALF_UP Ljava/math/RoundingMode;`), or integer cents.
+
+Box and unbox for collections: `Integer.valueOf(I)Ljava/lang/Integer;`, `Integer.intValue()I`.
+Collections hold Objects, so `checkcast` what you get out.
+
+A small comparator class in the same listing:
+```
+.class public ByCountDesc
+.super java/lang/Object
+.implements java/util/Comparator
+
+.method public compare(Ljava/lang/Object;Ljava/lang/Object;)I
+    ...
+    ireturn
+.end method
+```
+Then `new ByCountDesc` / `dup` / `invokespecial ByCountDesc/<init>()V`, followed by
+`invokestatic java/util/Collections/sort(Ljava/util/List;Ljava/util/Comparator;)V`.
+
+Exit with a status code: `iconst_2` / `invokestatic java/lang/System/exit(I)V` / `return`.
+
+
+=== USER ===
+REQUIREMENT
+-----------
+# Bank ledger
+
+Build a small ledger that processes banking commands read from standard input, one
+command per line. Amounts are in dollars with at most two decimals and must be handled
+exactly. Floating-point rounding errors are not acceptable. Print every amount with
+exactly two decimals.
+
+Commands (words separated by single spaces; empty lines are ignored):
+
+- `OPEN <account> <amount>` opens an account with an initial deposit.
+  Prints `Opened <account> with <amount>`.
+- `DEPOSIT <account> <amount>` prints `Deposited <amount> to <account>. Balance: <balance>`.
+- `WITHDRAW <account> <amount>` prints `Withdrew <amount> from <account>. Balance: <balance>`.
+- `TRANSFER <from> <to> <amount>` prints `Transferred <amount> from <from> to <to>`.
+- `BALANCE <account>` prints `<account>: <balance>`.
+
+Rules, checked in this order. The first failing rule prints its error, and the command
+has no effect:
+1. Unknown command word or wrong number of words: `Error: invalid command`
+2. OPEN for an account that already exists: `Error: account <account> already exists`.
+   Any other command naming an account that does not exist:
+   `Error: unknown account <account>` (for TRANSFER, check `<from>` first, then `<to>`).
+3. Amount not a valid number, or not greater than zero: `Error: amount must be positive`
+4. WITHDRAW or TRANSFER of more than the available balance:
+   `Error: insufficient funds in <account>`. Overdrafts are never allowed.
+
+At the end of the input, print `--- Final balances ---` followed by one line
+`<account>: <balance>` per account, sorted by account name (alphabetical, case-sensitive).
+If no accounts exist, print only the header line.
+
+-----------
+
+CONTRACT (decided by the analyst; follow it exactly)
+main class: BankLedger  (must declare: .method public static main([Ljava/lang/String;)V)
+Input: no command-line arguments. Standard input holds zero or more lines, one command per line, with words separated by single spaces. Empty lines are ignored and produce no output.
+
+Commands and success output (each output line ends with \n):
+- OPEN <account> <amount>: prints 'Opened <account> with <amount>'.
+- DEPOSIT <account> <amount>: prints 'Deposited <amount> to <account>. Balance: <balance>'.
+- WITHDRAW <account> <amount>: prints 'Withdrew <amount> from <account>. Balance: <balance>'.
+- TRANSFER <from> <to> <amount>: prints 'Transferred <amount> from <from> to <to>'.
+- BALANCE <account>: prints '<account>: <balance>'.
+
+Word counts: OPEN has 3 words, DEPOSIT has 3, WITHDRAW has 3, TRANSFER has 4, BALANCE has 2.
+
+Validation runs in this order. The first failing rule prints its error and the command has no effect:
+1. Unknown command word (case-sensitive) or wrong word count: 'Error: invalid command'.
+2. OPEN on an existing account: 'Error: account <account> already exists'. For every other command, a non-existent account gives 'Error: unknown account <account>'. TRANSFER checks <from> first, then <to>.
+3. The amount does not match ^[0-9]+(\.[0-9]{1,2})?$ or is not greater than zero: 'Error: amount must be positive'.
+4. WITHDRAW or TRANSFER of more than the source balance: 'Error: insufficient funds in <account>'. Withdrawing exactly the full balance is allowed.
+
+All amounts and balances use exact decimal arithmetic, for example BigDecimal or integer cents. They are printed with exactly two decimals, a '.' separator, no thousands grouping and no sign, so 100 prints as 100.00 and 0.1 prints as 0.10.
+
+At end of input the program prints '--- Final balances ---' followed by one line '<account>: <balance>' per account. Accounts are sorted by plain case-sensitive string order (ordinal/Unicode), so uppercase letters come before lowercase. With no accounts, only the header line is printed.
+
+Exit code is always 0.
+
+Assumptions already made:
+- A valid amount is one or more digits, optionally followed by '.' and one or two digits (regex ^[0-9]+(\.[0-9]{1,2})?$). Signs, exponents, a leading '.', and more than two decimals are rejected with 'Error: amount must be positive'.
+- OPEN requires an initial deposit greater than zero; OPEN with 0 gives 'Error: amount must be positive'.
+- Amounts echoed in success messages are normalized to two decimals (for example 25.5 prints as 25.50).
+- Command words are case-sensitive and must be uppercase; anything else is an invalid command.
+- Alphabetical, case-sensitive sorting means ordinal string comparison (uppercase before lowercase).
+- An account name can be any non-space token.
+- Empty lines (zero characters) are ignored. Lines are otherwise split on single spaces exactly as given.
+- The program always exits with code 0, including when commands produce errors.
+- TRANSFER from an account to itself is not specified. It is treated like any other transfer (balance unchanged if funds suffice) and is not tested.
+
+Acceptance tests the program must pass (stdout is compared line by line, trailing spaces ignored):
+[
+  {
+    "name": "basic_open_deposit_withdraw_balance",
+    "args": [],
+    "stdin": "OPEN alice 100\nDEPOSIT alice 50.25\nWITHDRAW alice 20.10\nBALANCE alice\n",
+    "expected_stdout": "Opened alice with 100.00\nDeposited 50.25 to alice. Balance: 150.25\nWithdrew 20.10 from alice. Balance: 130.15\nalice: 130.15\n--- Final balances ---\nalice: 130.15\n",
+    "expected_exit": 0
+  },
+  {
+    "name": "exact_decimal_arithmetic_and_full_withdrawal",
+    "args": [],
+    "stdin": "OPEN a 0.10\nDEPOSIT a 0.20\nDEPOSIT a 0.1\nWITHDRAW a 0.4\n",
+    "expected_stdout": "Opened a with 0.10\nDeposited 0.20 to a. Balance: 0.30\nDeposited 0.10 to a. Balance: 0.40\nWithdrew 0.40 from a. Balance: 0.00\n--- Final balances ---\na: 0.00\n",
+    "expected_exit": 0
+  },
+  {
+    "name": "transfer_and_case_sensitive_sorting",
+    "args": [],
+    "stdin": "OPEN bob 50\nOPEN Alice 10\nOPEN alice 20\nTRANSFER bob alice 25.5\n",
+    "expected_stdout": "Opened bob with 50.00\nOpened Alice with 10.00\nOpened alice with 20.00\nTransferred 25.50 from bob to alice\n--- Final balances ---\nAlice: 10.00\nalice: 45.50\nbob: 24.50\n",
+    "expected_exit": 0
+  },
+  {
+    "name": "error_rules_in_order",
+    "args": [],
+    "stdin": "FOO x\nOPEN bob\nOPEN bob 10\nOPEN bob 5\nDEPOSIT carol abc\nTRANSFER carol dave 5\nTRANSFER bob dave 5\nDEPOSIT bob -5\nWITHDRAW bob 0\nWITHDRAW bob 10.01\nBALANCE bob extra\n",
+    "expected_stdout": "Error: invalid command\nError: invalid command\nOpened bob with 10.00\nError: account bob already exists\nError: unknown account carol\nError: unknown account carol\nError: unknown account dave\nError: amount must be positive\nError: amount must be positive\nError: insufficient funds in bob\nError: invalid command\n--- Final balances ---\nbob: 10.00\n",
+    "expected_exit": 0
+  },
+  {
+    "name": "empty_input_prints_only_header",
+    "args": [],
+    "stdin": "",
+    "expected_stdout": "--- Final balances ---\n",
+    "expected_exit": 0
+  },
+  {
+    "name": "blank_lines_failed_open_and_transfer_insufficient",
+    "args": [],
+    "stdin": "\nOPEN zed abc\nBALANCE zed\n\nOPEN x 5\nOPEN y 1.5\nTRANSFER x y 5.01\nTRANSFER x y 5\n",
+    "expected_stdout": "Error: amount must be positive\nError: unknown account zed\nOpened x with 5.00\nOpened y with 1.50\nError: insufficient funds in x\nTransferred 5.00 from x to y\n--- Final balances ---\nx: 0.00\ny: 6.50\n",
+    "expected_exit": 0
+  },
+  {
+    "name": "large_amounts_exact",
+    "args": [],
+    "stdin": "OPEN big 999999999999.99\nDEPOSIT big 0.01\nWITHDRAW big 1.234\n",
+    "expected_stdout": "Opened big with 999999999999.99\nDeposited 0.01 to big. Balance: 1000000000000.00\nError: amount must be positive\n--- Final balances ---\nbig: 1000000000000.00\n",
+    "expected_exit": 0
+  }
+]
+
+Write the complete AVM-ASM listing now.

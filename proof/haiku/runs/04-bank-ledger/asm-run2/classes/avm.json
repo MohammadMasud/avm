@@ -1,0 +1,50 @@
+{
+  "avm": "0.1.0",
+  "name": "04-bank-ledger",
+  "main_class": "BankLedger",
+  "run": "java -cp proof/haiku/runs/04-bank-ledger/asm-run2/classes BankLedger",
+  "via": "direct bytecode (AVM-ASM)",
+  "requirement_sha256": "3def394a6eb97a0c6768d009f1aea132d1a5ea9886d4f85cf9a76ff81f5bade8",
+  "summary": "A command-line ledger that reads banking commands from standard input, applies exact two-decimal arithmetic with overdraft protection, and prints per-command results followed by sorted final balances.",
+  "io_contract": "Input: the program reads standard input line by line. Each line is one command, with words separated by single spaces. Empty lines are ignored. The program takes no command-line arguments.\nCommands: OPEN <account> <amount> | DEPOSIT <account> <amount> | WITHDRAW <account> <amount> | TRANSFER <from> <to> <amount> | BALANCE <account>.\nAmount grammar: one or more ASCII digits, optionally followed by '.' and one or two digits (e.g. 5, 5.5, 5.50, 0.05). Anything else is invalid, including signs, exponents, leading '.', trailing '.', and more than two decimals.\nOutput: standard output only, one line per event, each terminated by '\\n'. Every amount and balance is printed with exactly two decimals (e.g. 100.00). Success lines: 'Opened <account> with <amount>', 'Deposited <amount> to <account>. Balance: <balance>', 'Withdrew <amount> from <account>. Balance: <balance>', 'Transferred <amount> from <from> to <to>', '<account>: <balance>' for BALANCE. Error lines are printed to standard output with the exact texts 'Error: invalid command', 'Error: account <account> already exists', 'Error: unknown account <account>', 'Error: amount must be positive', 'Error: insufficient funds in <account>'. A failing command has no effect on balances.\nAt end of input, print '--- Final balances ---' then one line '<account>: <balance>' per account, sorted by account name using case-sensitive ordinal (Java String natural) order. If no accounts exist, only the header line is printed.\nExit code: 0 for all normal runs, including runs where commands produced error lines. Non-zero only on an internal failure such as an unreadable standard input.",
+  "assumptions": [
+    "Account names are single space-free tokens and are case-sensitive ('Alice' and 'alice' are different accounts).",
+    "The command word must match exactly in uppercase; 'open' is an invalid command.",
+    "Rule 2 (account existence) is checked before rule 3 (amount validity), so DEPOSIT to an unknown account with a bad amount reports 'unknown account'.",
+    "Malformed amounts (signs, exponents, more than two decimals, '.5', '5.') are treated as 'not a valid number' and report 'Error: amount must be positive', as the requirement assigns both cases to that message.",
+    "Amounts such as '5' and '5.5' are accepted and printed with two decimals ('5.00', '5.50').",
+    "Amounts of exactly zero are rejected by rule 3. Withdrawing or transferring exactly the available balance is allowed.",
+    "A line containing only whitespace is treated the same as an empty line and ignored.",
+    "Error messages go to standard output, not standard error, and do not change the exit code.",
+    "For TRANSFER, the source account is checked before the destination account, and both are checked before the amount rules, consistent with the stated order.",
+    "A TRANSFER where from and to are the same account is not specified by the requirement and is not tested; it follows the normal rules.",
+    "Balances are unbounded and exact (for example, arbitrary-precision decimal or integer cents), so no overflow handling is needed for the tested cases.",
+    "Each output line ends with a newline, including the final header or balance line."
+  ],
+  "tests_source": "derived by analyst from requirement",
+  "tests_passed": 7,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": true,
+      "stage": null,
+      "tests_passed": 7,
+      "tests_total": 7
+    }
+  ],
+  "backend": "claude-cli",
+  "models": [
+    "claude-haiku-5-5"
+  ],
+  "llm_cost_usd": 0.0174,
+  "build_seconds": 126.7,
+  "classes": [
+    {
+      "file": "BankLedger.class",
+      "bytes": 6028,
+      "sha256": "87f14b47b041c9626bf1d78dec29118bfe5ced872c556fca69b34b2f0a1fb5ac",
+      "class_version": "49.0"
+    }
+  ],
+  "trace": "proof/haiku/runs/04-bank-ledger/asm-run2/trace/20261222-223727"
+}

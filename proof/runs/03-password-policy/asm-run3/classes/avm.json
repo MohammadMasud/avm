@@ -1,0 +1,45 @@
+{
+  "avm": "0.1.0",
+  "name": "03-password-policy",
+  "main_class": "PasswordPolicyChecker",
+  "run": "java -cp proof/runs/03-password-policy/asm-run3/classes PasswordPolicyChecker",
+  "via": "direct bytecode (AVM-ASM)",
+  "requirement_sha256": "24bf8076391417689997003310f945fee3a0c730e52409bca2e160a990069f69",
+  "summary": "Reads candidate passwords from standard input, one per line, checks each against a five-rule password policy, prints a verdict line for each with the reasons for any rejection, and ends with an accepted/rejected summary.",
+  "io_contract": "Input: no command-line arguments. Standard input is read line by line until end of input. A line terminator is '\\n' or '\\r\\n'. The terminator is not part of the password. The final line may lack a terminator. Lines of length zero are skipped. Every other line is checked exactly as written, with no trimming.\n\nRules, checked in this order:\n1. Length is at least 8 characters. Failure reason: 'too short'.\n2. Contains at least one character A-Z. Failure reason: 'no uppercase'.\n3. Contains at least one character a-z. Failure reason: 'no lowercase'.\n4. Contains at least one character 0-9. Failure reason: 'no digit'.\n5. Contains at least one character that is not an ASCII letter or ASCII digit. Failure reason: 'no symbol'.\n\nOutput: for each non-empty line, in input order, print exactly one line to standard output.\n- If every rule passes, print '<password>: OK'.\n- Otherwise, print '<password>: REJECTED (<reasons>)'. List only the failed rules, in rule order, joined by ', ' (a comma followed by one space).\n\nAfter all passwords, print 'Summary: <n> accepted, <m> rejected'. Here n is the count of OK lines and m is the count of REJECTED lines. The summary is printed even when there are no passwords.\n\nEvery output line ends with '\\n'. The program writes nothing to standard error during normal operation. Exit code is always 0.",
+  "assumptions": [
+    "An 'empty line' means a line of length zero after removing the line terminator. Lines containing only spaces are not skipped; they are checked as passwords.",
+    "Passwords are not trimmed. Leading, trailing and inner spaces are part of the password and count as symbols.",
+    "Length is counted in characters of the line, excluding the line terminator.",
+    "Non-ASCII letters and digits (for example 'é') count as symbols, because the requirement defines a symbol as any character that is not an ASCII letter or digit.",
+    "A trailing '\\r' from Windows line endings is treated as part of the terminator, not as part of the password.",
+    "The summary line is always printed, including when the input is empty, giving 'Summary: 0 accepted, 0 rejected'.",
+    "The program takes no command-line arguments and always exits with code 0."
+  ],
+  "tests_source": "derived by analyst from requirement",
+  "tests_passed": 7,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": true,
+      "stage": null,
+      "tests_passed": 7,
+      "tests_total": 7
+    }
+  ],
+  "backend": "claude-cli",
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "llm_cost_usd": 0.14,
+  "build_seconds": 51.3,
+  "classes": [
+    {
+      "file": "PasswordPolicyChecker.class",
+      "bytes": 2443,
+      "sha256": "41b81b13b8e38d60adb5556e0fbe280c392b4648263fbb031f004dd217dbcfc0",
+      "class_version": "49.0"
+    }
+  ],
+  "trace": "proof/runs/03-password-policy/asm-run3/trace/20261222-222702"
+}

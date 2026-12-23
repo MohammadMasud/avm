@@ -1,0 +1,210 @@
+```avm
+.class public PasswordPolicyChecker
+.super java/lang/Object
+
+.method private static addReason(Ljava/lang/StringBuilder;Ljava/lang/String;)V
+    aload_0
+    invokevirtual java/lang/StringBuilder/length()I
+    ifeq NoSep
+    aload_0
+    ldc ", "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    pop
+NoSep:
+    aload_0
+    aload_1
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    pop
+    return
+.end method
+
+; returns "" when accepted, otherwise the reasons list
+.method private static check(Ljava/lang/String;)Ljava/lang/String;
+    iconst_0
+    istore_1          ; upper
+    iconst_0
+    istore_2          ; lower
+    iconst_0
+    istore_3          ; digit
+    iconst_0
+    istore 4          ; symbol
+    iconst_0
+    istore 5          ; i
+    aload_0
+    invokevirtual java/lang/String/length()I
+    istore 6          ; n
+    iconst_0
+    istore 7          ; c
+Loop:
+    iload 5
+    iload 6
+    if_icmpge LoopEnd
+    aload_0
+    iload 5
+    invokevirtual java/lang/String/charAt(I)C
+    istore 7
+    iload 7
+    bipush 65
+    if_icmplt NotUpper
+    iload 7
+    bipush 90
+    if_icmpgt NotUpper
+    iconst_1
+    istore_1
+    goto Next
+NotUpper:
+    iload 7
+    bipush 97
+    if_icmplt NotLower
+    iload 7
+    bipush 122
+    if_icmpgt NotLower
+    iconst_1
+    istore_2
+    goto Next
+NotLower:
+    iload 7
+    bipush 48
+    if_icmplt IsSymbol
+    iload 7
+    bipush 57
+    if_icmpgt IsSymbol
+    iconst_1
+    istore_3
+    goto Next
+IsSymbol:
+    iconst_1
+    istore 4
+Next:
+    iinc 5 1
+    goto Loop
+LoopEnd:
+    new java/lang/StringBuilder
+    dup
+    invokespecial java/lang/StringBuilder/<init>()V
+    astore 8
+    iload 6
+    bipush 8
+    if_icmpge LenOk
+    aload 8
+    ldc "too short"
+    invokestatic PasswordPolicyChecker/addReason(Ljava/lang/StringBuilder;Ljava/lang/String;)V
+LenOk:
+    iload_1
+    ifne UpOk
+    aload 8
+    ldc "no uppercase"
+    invokestatic PasswordPolicyChecker/addReason(Ljava/lang/StringBuilder;Ljava/lang/String;)V
+UpOk:
+    iload_2
+    ifne LoOk
+    aload 8
+    ldc "no lowercase"
+    invokestatic PasswordPolicyChecker/addReason(Ljava/lang/StringBuilder;Ljava/lang/String;)V
+LoOk:
+    iload_3
+    ifne DigOk
+    aload 8
+    ldc "no digit"
+    invokestatic PasswordPolicyChecker/addReason(Ljava/lang/StringBuilder;Ljava/lang/String;)V
+DigOk:
+    iload 4
+    ifne SymOk
+    aload 8
+    ldc "no symbol"
+    invokestatic PasswordPolicyChecker/addReason(Ljava/lang/StringBuilder;Ljava/lang/String;)V
+SymOk:
+    aload 8
+    invokevirtual java/lang/StringBuilder/toString()Ljava/lang/String;
+    areturn
+.end method
+
+.method public static main([Ljava/lang/String;)V
+    new java/io/BufferedReader
+    dup
+    new java/io/InputStreamReader
+    dup
+    getstatic java/lang/System/in Ljava/io/InputStream;
+    ldc "UTF-8"
+    invokespecial java/io/InputStreamReader/<init>(Ljava/io/InputStream;Ljava/lang/String;)V
+    invokespecial java/io/BufferedReader/<init>(Ljava/io/Reader;)V
+    astore_1
+    new java/io/PrintStream
+    dup
+    getstatic java/lang/System/out Ljava/io/PrintStream;
+    iconst_0
+    ldc "UTF-8"
+    invokespecial java/io/PrintStream/<init>(Ljava/io/OutputStream;ZLjava/lang/String;)V
+    astore_3
+    iconst_0
+    istore 4
+    iconst_0
+    istore 5
+    aconst_null
+    astore 6
+ReadLoop:
+    aload_1
+    invokevirtual java/io/BufferedReader/readLine()Ljava/lang/String;
+    dup
+    astore_2
+    ifnull EndRead
+    aload_2
+    invokevirtual java/lang/String/length()I
+    ifeq ReadLoop
+    aload_2
+    invokestatic PasswordPolicyChecker/check(Ljava/lang/String;)Ljava/lang/String;
+    astore 6
+    aload 6
+    invokevirtual java/lang/String/length()I
+    ifne Rejected
+    iinc 4 1
+    aload_3
+    new java/lang/StringBuilder
+    dup
+    invokespecial java/lang/StringBuilder/<init>()V
+    aload_2
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    ldc ": OK\n"
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invokevirtual java/lang/StringBuilder/toString()Ljava/lang/String;
+    invokevirtual java/io/PrintStream/print(Ljava/lang/String;)V
+    goto ReadLoop
+Rejected:
+    iinc 5 1
+    aload_3
+    new java/lang/StringBuilder
+    dup
+    invokespecial java/lang/StringBuilder/<init>()V
+    aload_2
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    ldc ": REJECTED ("
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    aload 6
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    ldc ")\n"
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invokevirtual java/lang/StringBuilder/toString()Ljava/lang/String;
+    invokevirtual java/io/PrintStream/print(Ljava/lang/String;)V
+    goto ReadLoop
+EndRead:
+    aload_3
+    new java/lang/StringBuilder
+    dup
+    invokespecial java/lang/StringBuilder/<init>()V
+    ldc "Summary: "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    iload 4
+    invokevirtual java/lang/StringBuilder/append(I)Ljava/lang/StringBuilder;
+    ldc " accepted, "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    iload 5
+    invokevirtual java/lang/StringBuilder/append(I)Ljava/lang/StringBuilder;
+    ldc " rejected\n"
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invokevirtual java/lang/StringBuilder/toString()Ljava/lang/String;
+    invokevirtual java/io/PrintStream/print(Ljava/lang/String;)V
+    aload_3
+    invokevirtual java/io/PrintStream/flush()V
+    return
+.end method
+```

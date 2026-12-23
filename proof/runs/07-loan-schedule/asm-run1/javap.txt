@@ -1,0 +1,565 @@
+Classfile proof/runs/07-loan-schedule/asm-run1/classes/LoanAmortization.class
+  Last modified Dec 22, 2026; size 2822 bytes
+  MD5 checksum d7577ad848488710c7d8cbbc203e3bef
+  Compiled from "LoanAmortization.avm"
+public class LoanAmortization
+  minor version: 0
+  major version: 49
+  flags: ACC_PUBLIC, ACC_SUPER
+Constant pool:
+    #1 = Utf8               LoanAmortization
+    #2 = Class              #1            // LoanAmortization
+    #3 = Utf8               java/lang/Object
+    #4 = Class              #3            // java/lang/Object
+    #5 = Utf8               <init>
+    #6 = Utf8               ()V
+    #7 = NameAndType        #5:#6         // "<init>":()V
+    #8 = Methodref          #4.#7         // java/lang/Object."<init>":()V
+    #9 = Utf8               LineNumberTable
+   #10 = Utf8               Code
+   #11 = Utf8               java/math/RoundingMode
+   #12 = Class              #11           // java/math/RoundingMode
+   #13 = Utf8               HALF_UP
+   #14 = Utf8               Ljava/math/RoundingMode;
+   #15 = NameAndType        #13:#14       // HALF_UP:Ljava/math/RoundingMode;
+   #16 = Fieldref           #12.#15       // java/math/RoundingMode.HALF_UP:Ljava/math/RoundingMode;
+   #17 = Utf8               java/math/BigDecimal
+   #18 = Class              #17           // java/math/BigDecimal
+   #19 = Utf8               setScale
+   #20 = Utf8               (ILjava/math/RoundingMode;)Ljava/math/BigDecimal;
+   #21 = NameAndType        #19:#20       // setScale:(ILjava/math/RoundingMode;)Ljava/math/BigDecimal;
+   #22 = Methodref          #18.#21       // java/math/BigDecimal.setScale:(ILjava/math/RoundingMode;)Ljava/math/BigDecimal;
+   #23 = Utf8               toPlainString
+   #24 = Utf8               ()Ljava/lang/String;
+   #25 = NameAndType        #23:#24       // toPlainString:()Ljava/lang/String;
+   #26 = Methodref          #18.#25       // java/math/BigDecimal.toPlainString:()Ljava/lang/String;
+   #27 = Utf8               fmt
+   #28 = Utf8               (Ljava/math/BigDecimal;)Ljava/lang/String;
+   #29 = Utf8               (Ljava/lang/String;)V
+   #30 = NameAndType        #5:#29        // "<init>":(Ljava/lang/String;)V
+   #31 = Methodref          #18.#30       // java/math/BigDecimal."<init>":(Ljava/lang/String;)V
+   #32 = Utf8               java/lang/Integer
+   #33 = Class              #32           // java/lang/Integer
+   #34 = Utf8               parseInt
+   #35 = Utf8               (Ljava/lang/String;)I
+   #36 = NameAndType        #34:#35       // parseInt:(Ljava/lang/String;)I
+   #37 = Methodref          #33.#36       // java/lang/Integer.parseInt:(Ljava/lang/String;)I
+   #38 = Utf8               signum
+   #39 = Utf8               ()I
+   #40 = NameAndType        #38:#39       // signum:()I
+   #41 = Methodref          #18.#40       // java/math/BigDecimal.signum:()I
+   #42 = Utf8               valueOf
+   #43 = Utf8               (J)Ljava/math/BigDecimal;
+   #44 = NameAndType        #42:#43       // valueOf:(J)Ljava/math/BigDecimal;
+   #45 = Methodref          #18.#44       // java/math/BigDecimal.valueOf:(J)Ljava/math/BigDecimal;
+   #46 = Utf8               divide
+   #47 = Utf8               (Ljava/math/BigDecimal;ILjava/math/RoundingMode;)Ljava/math/BigDecimal;
+   #48 = NameAndType        #46:#47       // divide:(Ljava/math/BigDecimal;ILjava/math/RoundingMode;)Ljava/math/BigDecimal;
+   #49 = Methodref          #18.#48       // java/math/BigDecimal.divide:(Ljava/math/BigDecimal;ILjava/math/RoundingMode;)Ljava/math/BigDecimal;
+   #50 = Utf8               doubleValue
+   #51 = Utf8               ()D
+   #52 = NameAndType        #50:#51       // doubleValue:()D
+   #53 = Methodref          #18.#52       // java/math/BigDecimal.doubleValue:()D
+   #54 = Double             1200.0d
+   #56 = Utf8               java/lang/Math
+   #57 = Class              #56           // java/lang/Math
+   #58 = Utf8               pow
+   #59 = Utf8               (DD)D
+   #60 = NameAndType        #58:#59       // pow:(DD)D
+   #61 = Methodref          #57.#60       // java/lang/Math.pow:(DD)D
+   #62 = Utf8               (D)Ljava/math/BigDecimal;
+   #63 = NameAndType        #42:#62       // valueOf:(D)Ljava/math/BigDecimal;
+   #64 = Methodref          #18.#63       // java/math/BigDecimal.valueOf:(D)Ljava/math/BigDecimal;
+   #65 = Utf8               java/lang/System
+   #66 = Class              #65           // java/lang/System
+   #67 = Utf8               out
+   #68 = Utf8               Ljava/io/PrintStream;
+   #69 = NameAndType        #67:#68       // out:Ljava/io/PrintStream;
+   #70 = Fieldref           #66.#69       // java/lang/System.out:Ljava/io/PrintStream;
+   #71 = Utf8               Month,Payment,Interest,Principal,Balance\n
+   #72 = String             #71           // Month,Payment,Interest,Principal,Balance\n
+   #73 = Utf8               java/io/PrintStream
+   #74 = Class              #73           // java/io/PrintStream
+   #75 = Utf8               print
+   #76 = NameAndType        #75:#29       // print:(Ljava/lang/String;)V
+   #77 = Methodref          #74.#76       // java/io/PrintStream.print:(Ljava/lang/String;)V
+   #78 = Utf8               ZERO
+   #79 = Utf8               Ljava/math/BigDecimal;
+   #80 = NameAndType        #78:#79       // ZERO:Ljava/math/BigDecimal;
+   #81 = Fieldref           #18.#80       // java/math/BigDecimal.ZERO:Ljava/math/BigDecimal;
+   #82 = Utf8               multiply
+   #83 = Utf8               (Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+   #84 = NameAndType        #82:#83       // multiply:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+   #85 = Methodref          #18.#84       // java/math/BigDecimal.multiply:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+   #86 = Utf8               add
+   #87 = NameAndType        #86:#83       // add:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+   #88 = Methodref          #18.#87       // java/math/BigDecimal.add:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+   #89 = Utf8               subtract
+   #90 = NameAndType        #89:#83       // subtract:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+   #91 = Methodref          #18.#90       // java/math/BigDecimal.subtract:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+   #92 = Utf8               java/lang/StringBuilder
+   #93 = Class              #92           // java/lang/StringBuilder
+   #94 = Methodref          #93.#7        // java/lang/StringBuilder."<init>":()V
+   #95 = Utf8               append
+   #96 = Utf8               (I)Ljava/lang/StringBuilder;
+   #97 = NameAndType        #95:#96       // append:(I)Ljava/lang/StringBuilder;
+   #98 = Methodref          #93.#97       // java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+   #99 = Utf8               ,
+  #100 = String             #99           // ,
+  #101 = Utf8               (Ljava/lang/String;)Ljava/lang/StringBuilder;
+  #102 = NameAndType        #95:#101      // append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  #103 = Methodref          #93.#102      // java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  #104 = NameAndType        #27:#28       // fmt:(Ljava/math/BigDecimal;)Ljava/lang/String;
+  #105 = Methodref          #2.#104       // LoanAmortization.fmt:(Ljava/math/BigDecimal;)Ljava/lang/String;
+  #106 = Utf8               \n
+  #107 = String             #106          // \n
+  #108 = Utf8               toString
+  #109 = NameAndType        #108:#24      // toString:()Ljava/lang/String;
+  #110 = Methodref          #93.#109      // java/lang/StringBuilder.toString:()Ljava/lang/String;
+  #111 = Utf8               Total interest:
+  #112 = String             #111          // Total interest:
+  #113 = Utf8               \nTotal paid:
+  #114 = String             #113          // \nTotal paid:
+  #115 = Utf8               flush
+  #116 = NameAndType        #115:#6       // flush:()V
+  #117 = Methodref          #74.#116      // java/io/PrintStream.flush:()V
+  #118 = Utf8               ERROR: invalid input\n
+  #119 = String             #118          // ERROR: invalid input\n
+  #120 = Utf8               exit
+  #121 = Utf8               (I)V
+  #122 = NameAndType        #120:#121     // exit:(I)V
+  #123 = Methodref          #66.#122      // java/lang/System.exit:(I)V
+  #124 = Utf8               java/lang/Exception
+  #125 = Class              #124          // java/lang/Exception
+  #126 = Utf8               main
+  #127 = Utf8               ([Ljava/lang/String;)V
+  #128 = Utf8               LoanAmortization.avm
+  #129 = Utf8               SourceFile
+{
+  public LoanAmortization();
+    descriptor: ()V
+    flags: ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #8                  // Method java/lang/Object."<init>":()V
+         4: return
+      LineNumberTable:
+        line 1: 0
+
+  public static java.lang.String fmt(java.math.BigDecimal);
+    descriptor: (Ljava/math/BigDecimal;)Ljava/lang/String;
+    flags: ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=3, locals=1, args_size=1
+         0: aload_0
+         1: iconst_2
+         2: getstatic     #16                 // Field java/math/RoundingMode.HALF_UP:Ljava/math/RoundingMode;
+         5: invokevirtual #22                 // Method java/math/BigDecimal.setScale:(ILjava/math/RoundingMode;)Ljava/math/BigDecimal;
+         8: invokevirtual #26                 // Method java/math/BigDecimal.toPlainString:()Ljava/lang/String;
+        11: areturn
+      LineNumberTable:
+        line 8: 0
+        line 9: 1
+        line 10: 2
+        line 11: 5
+        line 12: 8
+        line 13: 11
+
+  public static void main(java.lang.String[]);
+    descriptor: ([Ljava/lang/String;)V
+    flags: ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=8, locals=20, args_size=1
+         0: aload_0
+         1: arraylength
+         2: iconst_3
+         3: if_icmpne     396
+         6: new           #18                 // class java/math/BigDecimal
+         9: dup
+        10: aload_0
+        11: iconst_0
+        12: aaload
+        13: invokespecial #31                 // Method java/math/BigDecimal."<init>":(Ljava/lang/String;)V
+        16: astore_1
+        17: new           #18                 // class java/math/BigDecimal
+        20: dup
+        21: aload_0
+        22: iconst_1
+        23: aaload
+        24: invokespecial #31                 // Method java/math/BigDecimal."<init>":(Ljava/lang/String;)V
+        27: astore_2
+        28: aload_0
+        29: iconst_2
+        30: aaload
+        31: invokestatic  #37                 // Method java/lang/Integer.parseInt:(Ljava/lang/String;)I
+        34: istore_3
+        35: goto          42
+        38: pop
+        39: goto          396
+        42: aload_1
+        43: invokevirtual #41                 // Method java/math/BigDecimal.signum:()I
+        46: ifle          396
+        49: aload_2
+        50: invokevirtual #41                 // Method java/math/BigDecimal.signum:()I
+        53: iflt          396
+        56: iload_3
+        57: iconst_1
+        58: if_icmplt     396
+        61: iload_3
+        62: sipush        600
+        65: if_icmpgt     396
+        68: aload_2
+        69: invokevirtual #41                 // Method java/math/BigDecimal.signum:()I
+        72: ifne          93
+        75: aload_1
+        76: iload_3
+        77: i2l
+        78: invokestatic  #45                 // Method java/math/BigDecimal.valueOf:(J)Ljava/math/BigDecimal;
+        81: iconst_2
+        82: getstatic     #16                 // Field java/math/RoundingMode.HALF_UP:Ljava/math/RoundingMode;
+        85: invokevirtual #49                 // Method java/math/BigDecimal.divide:(Ljava/math/BigDecimal;ILjava/math/RoundingMode;)Ljava/math/BigDecimal;
+        88: astore        4
+        90: goto          143
+        93: aload_1
+        94: invokevirtual #53                 // Method java/math/BigDecimal.doubleValue:()D
+        97: dstore        14
+        99: aload_2
+       100: invokevirtual #53                 // Method java/math/BigDecimal.doubleValue:()D
+       103: ldc2_w        #54                 // double 1200.0d
+       106: ddiv
+       107: dstore        16
+       109: dload         14
+       111: dload         16
+       113: dmul
+       114: dconst_1
+       115: dconst_1
+       116: dload         16
+       118: dadd
+       119: iload_3
+       120: ineg
+       121: i2d
+       122: invokestatic  #61                 // Method java/lang/Math.pow:(DD)D
+       125: dsub
+       126: ddiv
+       127: dstore        18
+       129: dload         18
+       131: invokestatic  #64                 // Method java/math/BigDecimal.valueOf:(D)Ljava/math/BigDecimal;
+       134: iconst_2
+       135: getstatic     #16                 // Field java/math/RoundingMode.HALF_UP:Ljava/math/RoundingMode;
+       138: invokevirtual #22                 // Method java/math/BigDecimal.setScale:(ILjava/math/RoundingMode;)Ljava/math/BigDecimal;
+       141: astore        4
+       143: getstatic     #70                 // Field java/lang/System.out:Ljava/io/PrintStream;
+       146: astore        12
+       148: aload         12
+       150: ldc           #72                 // String Month,Payment,Interest,Principal,Balance\n
+       152: invokevirtual #77                 // Method java/io/PrintStream.print:(Ljava/lang/String;)V
+       155: aload_1
+       156: astore        5
+       158: getstatic     #81                 // Field java/math/BigDecimal.ZERO:Ljava/math/BigDecimal;
+       161: astore        6
+       163: getstatic     #81                 // Field java/math/BigDecimal.ZERO:Ljava/math/BigDecimal;
+       166: astore        7
+       168: sipush        1200
+       171: i2l
+       172: invokestatic  #45                 // Method java/math/BigDecimal.valueOf:(J)Ljava/math/BigDecimal;
+       175: astore        13
+       177: iconst_1
+       178: istore        8
+       180: iload         8
+       182: iload_3
+       183: if_icmpgt     344
+       186: aload         5
+       188: aload_2
+       189: invokevirtual #85                 // Method java/math/BigDecimal.multiply:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+       192: aload         13
+       194: iconst_2
+       195: getstatic     #16                 // Field java/math/RoundingMode.HALF_UP:Ljava/math/RoundingMode;
+       198: invokevirtual #49                 // Method java/math/BigDecimal.divide:(Ljava/math/BigDecimal;ILjava/math/RoundingMode;)Ljava/math/BigDecimal;
+       201: astore        9
+       203: iload         8
+       205: iload_3
+       206: if_icmpne     221
+       209: aload         5
+       211: aload         9
+       213: invokevirtual #88                 // Method java/math/BigDecimal.add:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+       216: astore        10
+       218: goto          225
+       221: aload         4
+       223: astore        10
+       225: aload         10
+       227: aload         9
+       229: invokevirtual #91                 // Method java/math/BigDecimal.subtract:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+       232: astore        11
+       234: aload         5
+       236: aload         11
+       238: invokevirtual #91                 // Method java/math/BigDecimal.subtract:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+       241: astore        5
+       243: aload         6
+       245: aload         9
+       247: invokevirtual #88                 // Method java/math/BigDecimal.add:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+       250: astore        6
+       252: aload         7
+       254: aload         10
+       256: invokevirtual #88                 // Method java/math/BigDecimal.add:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+       259: astore        7
+       261: aload         12
+       263: new           #93                 // class java/lang/StringBuilder
+       266: dup
+       267: invokespecial #94                 // Method java/lang/StringBuilder."<init>":()V
+       270: iload         8
+       272: invokevirtual #98                 // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+       275: ldc           #100                // String ,
+       277: invokevirtual #103                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       280: aload         10
+       282: invokestatic  #105                // Method fmt:(Ljava/math/BigDecimal;)Ljava/lang/String;
+       285: invokevirtual #103                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       288: ldc           #100                // String ,
+       290: invokevirtual #103                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       293: aload         9
+       295: invokestatic  #105                // Method fmt:(Ljava/math/BigDecimal;)Ljava/lang/String;
+       298: invokevirtual #103                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       301: ldc           #100                // String ,
+       303: invokevirtual #103                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       306: aload         11
+       308: invokestatic  #105                // Method fmt:(Ljava/math/BigDecimal;)Ljava/lang/String;
+       311: invokevirtual #103                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       314: ldc           #100                // String ,
+       316: invokevirtual #103                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       319: aload         5
+       321: invokestatic  #105                // Method fmt:(Ljava/math/BigDecimal;)Ljava/lang/String;
+       324: invokevirtual #103                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       327: ldc           #107                // String \n
+       329: invokevirtual #103                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       332: invokevirtual #110                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       335: invokevirtual #77                 // Method java/io/PrintStream.print:(Ljava/lang/String;)V
+       338: iinc          8, 1
+       341: goto          180
+       344: aload         12
+       346: new           #93                 // class java/lang/StringBuilder
+       349: dup
+       350: invokespecial #94                 // Method java/lang/StringBuilder."<init>":()V
+       353: ldc           #112                // String Total interest:
+       355: invokevirtual #103                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       358: aload         6
+       360: invokestatic  #105                // Method fmt:(Ljava/math/BigDecimal;)Ljava/lang/String;
+       363: invokevirtual #103                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       366: ldc           #114                // String \nTotal paid:
+       368: invokevirtual #103                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       371: aload         7
+       373: invokestatic  #105                // Method fmt:(Ljava/math/BigDecimal;)Ljava/lang/String;
+       376: invokevirtual #103                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       379: ldc           #107                // String \n
+       381: invokevirtual #103                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       384: invokevirtual #110                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       387: invokevirtual #77                 // Method java/io/PrintStream.print:(Ljava/lang/String;)V
+       390: aload         12
+       392: invokevirtual #117                // Method java/io/PrintStream.flush:()V
+       395: return
+       396: getstatic     #70                 // Field java/lang/System.out:Ljava/io/PrintStream;
+       399: ldc           #119                // String ERROR: invalid input\n
+       401: invokevirtual #77                 // Method java/io/PrintStream.print:(Ljava/lang/String;)V
+       404: getstatic     #70                 // Field java/lang/System.out:Ljava/io/PrintStream;
+       407: invokevirtual #117                // Method java/io/PrintStream.flush:()V
+       410: iconst_1
+       411: invokestatic  #123                // Method java/lang/System.exit:(I)V
+       414: return
+      Exception table:
+         from    to  target type
+             6    35    38   Class java/lang/Exception
+      LineNumberTable:
+        line 26: 0
+        line 27: 1
+        line 28: 2
+        line 29: 3
+        line 32: 6
+        line 33: 9
+        line 34: 10
+        line 35: 11
+        line 36: 12
+        line 37: 13
+        line 38: 16
+        line 39: 17
+        line 40: 20
+        line 41: 21
+        line 42: 22
+        line 43: 23
+        line 44: 24
+        line 45: 27
+        line 46: 28
+        line 47: 29
+        line 48: 30
+        line 49: 31
+        line 50: 34
+        line 52: 35
+        line 55: 38
+        line 56: 39
+        line 59: 42
+        line 60: 43
+        line 61: 46
+        line 62: 49
+        line 63: 50
+        line 64: 53
+        line 65: 56
+        line 66: 57
+        line 67: 58
+        line 68: 61
+        line 69: 62
+        line 70: 65
+        line 73: 68
+        line 74: 69
+        line 75: 72
+        line 76: 75
+        line 77: 76
+        line 78: 77
+        line 79: 78
+        line 80: 81
+        line 81: 82
+        line 82: 85
+        line 83: 88
+        line 84: 90
+        line 87: 93
+        line 88: 94
+        line 89: 97
+        line 90: 99
+        line 91: 100
+        line 92: 103
+        line 93: 106
+        line 94: 107
+        line 95: 109
+        line 96: 111
+        line 97: 113
+        line 98: 114
+        line 99: 115
+        line 100: 116
+        line 101: 118
+        line 102: 119
+        line 103: 120
+        line 104: 121
+        line 105: 122
+        line 106: 125
+        line 107: 126
+        line 108: 127
+        line 109: 129
+        line 110: 131
+        line 111: 134
+        line 112: 135
+        line 113: 138
+        line 114: 141
+        line 117: 143
+        line 118: 146
+        line 119: 148
+        line 120: 150
+        line 121: 152
+        line 123: 155
+        line 124: 156
+        line 125: 158
+        line 126: 161
+        line 127: 163
+        line 128: 166
+        line 129: 168
+        line 130: 171
+        line 131: 172
+        line 132: 175
+        line 133: 177
+        line 134: 178
+        line 137: 180
+        line 138: 182
+        line 139: 183
+        line 142: 186
+        line 143: 188
+        line 144: 189
+        line 145: 192
+        line 146: 194
+        line 147: 195
+        line 148: 198
+        line 149: 201
+        line 151: 203
+        line 152: 205
+        line 153: 206
+        line 154: 209
+        line 155: 211
+        line 156: 213
+        line 157: 216
+        line 158: 218
+        line 160: 221
+        line 161: 223
+        line 163: 225
+        line 164: 227
+        line 165: 229
+        line 166: 232
+        line 167: 234
+        line 168: 236
+        line 169: 238
+        line 170: 241
+        line 171: 243
+        line 172: 245
+        line 173: 247
+        line 174: 250
+        line 175: 252
+        line 176: 254
+        line 177: 256
+        line 178: 259
+        line 180: 261
+        line 181: 263
+        line 182: 266
+        line 183: 267
+        line 184: 270
+        line 185: 272
+        line 186: 275
+        line 187: 277
+        line 188: 280
+        line 189: 282
+        line 190: 285
+        line 191: 288
+        line 192: 290
+        line 193: 293
+        line 194: 295
+        line 195: 298
+        line 196: 301
+        line 197: 303
+        line 198: 306
+        line 199: 308
+        line 200: 311
+        line 201: 314
+        line 202: 316
+        line 203: 319
+        line 204: 321
+        line 205: 324
+        line 206: 327
+        line 207: 329
+        line 208: 332
+        line 209: 335
+        line 211: 338
+        line 212: 341
+        line 215: 344
+        line 216: 346
+        line 217: 349
+        line 218: 350
+        line 219: 353
+        line 220: 355
+        line 221: 358
+        line 222: 360
+        line 223: 363
+        line 224: 366
+        line 225: 368
+        line 226: 371
+        line 227: 373
+        line 228: 376
+        line 229: 379
+        line 230: 381
+        line 231: 384
+        line 232: 387
+        line 233: 390
+        line 234: 392
+        line 235: 395
+        line 238: 396
+        line 239: 399
+        line 240: 401
+        line 241: 404
+        line 242: 407
+        line 243: 410
+        line 244: 411
+        line 245: 414
+}
+SourceFile: "LoanAmortization.avm"

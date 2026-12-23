@@ -1,0 +1,107 @@
+=== SYSTEM ===
+You are a code generator used as a baseline for AVM. Write a complete Java 8 program (standard library only) that satisfies the requirement and contract. Put everything in a single compilation unit: one public class with the given main class name; helper classes must be non-public top-level or nested classes. Output exactly one ```java fenced block, no explanation.
+
+=== USER ===
+REQUIREMENT
+-----------
+# Invoice calculator
+
+Finance needs a tool that turns order lines into an invoice summary.
+
+Input on standard input: one order line per row, formatted `<item name>;<quantity>;<unit price>`.
+Quantity is a positive whole number. Unit price is a decimal amount such as `19.99`. Item names
+may contain spaces. Ignore empty rows.
+
+Computation (all money rounded to cents, half-up, at every step):
+- line total = quantity × unit price
+- subtotal = sum of line totals
+- discount = 10% of the subtotal when the subtotal is 500.00 or more, otherwise 0.00
+- tax = 8.25% of (subtotal − discount)
+- total = subtotal − discount + tax
+
+Output: for each order line, in input order,
+`<item name> x<quantity> @ <unit price> = <line total>`
+then these four lines:
+```
+Subtotal: <subtotal>
+Discount: <discount>
+Tax: <tax>
+Total: <total>
+```
+Every amount is printed with exactly two decimals and no currency symbol or thousands
+separator. If a row is malformed (wrong number of fields, quantity not a positive integer,
+or price not a non-negative number), print `Invalid line: <row>` in its place, skip it, and
+carry on.
+
+-----------
+
+CONTRACT (decided by the analyst; follow it exactly)
+main class: InvoiceCalculator  (must declare: .method public static main([Ljava/lang/String;)V)
+Arguments: none; any given are ignored. Standard input: zero or more rows, each formatted `<item name>;<quantity>;<unit price>`, read until end of input. Empty rows are ignored and produce no output. A row is valid when it has exactly three semicolon-separated fields, the quantity is a positive whole number, and the unit price is a non-negative decimal number. Standard output: for each non-empty row, in input order, either `<item name> x<quantity> @ <unit price> = <line total>` if valid, or `Invalid line: <row>` (the original row text) if malformed. Malformed rows do not contribute to any amount. After all rows, exactly four lines are always printed: `Subtotal: <subtotal>`, `Discount: <discount>`, `Tax: <tax>`, `Total: <total>`. Computation uses exact decimal arithmetic, rounding each result to cents half-up: line total = quantity * unit price; subtotal = sum of line totals; discount = 10% of subtotal if subtotal >= 500.00, otherwise 0.00; tax = 8.25% of (subtotal - discount); total = subtotal - discount + tax. All amounts are printed with exactly two decimals, a '.' decimal point regardless of locale, no currency symbol and no thousands separator. Every output line ends with a newline (\n). Nothing is written to standard error. Exit code: always 0, including when rows are malformed or input is empty.
+
+Assumptions already made:
+- The exit code is 0 even when some or all rows are malformed, because the requirement says to skip them and carry on.
+- If there are no valid order lines, including when input is empty, the four summary lines are still printed with 0.00 amounts.
+- Invalid line messages go to standard output, in the position where the order line would have appeared.
+- Rows containing only whitespace are treated as empty and ignored.
+- Whitespace around individual fields is trimmed before validation and printing, while the Invalid line message shows the row as it was entered.
+- A unit price of zero is valid because the requirement only rejects prices that are not non-negative numbers.
+- Unit prices with fewer than two decimals are accepted and printed with two decimals, for example 1.5 is printed as 1.50.
+- If a unit price has more than two decimals, the exact price is used to calculate the line total, which is then rounded half-up; the displayed unit price is also rounded half-up to two decimals.
+- The item name is not validated, since the requirement does not list an empty name as a malformed condition.
+- Repeated item names are treated as separate order lines and are not merged.
+
+Acceptance tests the program must pass (stdout is compared line by line, trailing spaces ignored):
+[
+  {
+    "name": "typical_order_without_discount",
+    "args": [],
+    "stdin": "Widget;3;19.99\nLarge Blue Gadget;2;5.50\n",
+    "expected_stdout": "Widget x3 @ 19.99 = 59.97\nLarge Blue Gadget x2 @ 5.50 = 11.00\nSubtotal: 70.97\nDiscount: 0.00\nTax: 5.86\nTotal: 76.83\n",
+    "expected_exit": 0
+  },
+  {
+    "name": "discount_at_exact_threshold_and_half_up_tax",
+    "args": [],
+    "stdin": "Desk;2;250.00\n",
+    "expected_stdout": "Desk x2 @ 250.00 = 500.00\nSubtotal: 500.00\nDiscount: 50.00\nTax: 37.13\nTotal: 487.13\n",
+    "expected_exit": 0
+  },
+  {
+    "name": "no_discount_just_below_threshold",
+    "args": [],
+    "stdin": "Chair;1;499.99\n",
+    "expected_stdout": "Chair x1 @ 499.99 = 499.99\nSubtotal: 499.99\nDiscount: 0.00\nTax: 41.25\nTotal: 541.24\n",
+    "expected_exit": 0
+  },
+  {
+    "name": "large_amounts_no_thousands_separator",
+    "args": [],
+    "stdin": "Server Rack;3;1234.56\n",
+    "expected_stdout": "Server Rack x3 @ 1234.56 = 3703.68\nSubtotal: 3703.68\nDiscount: 370.37\nTax: 275.00\nTotal: 3608.31\n",
+    "expected_exit": 0
+  },
+  {
+    "name": "malformed_rows_reported_in_place_and_skipped",
+    "args": [],
+    "stdin": "Pen;10;1.5\nBroken row\nPencil;0;1.00\nPencil;-2;1.00\nPencil;1.5;2.00\nEraser;2;abc\nEraser;2;-1.00\nRuler;1;2.00;extra\nNotebook;4;2.25\n",
+    "expected_stdout": "Pen x10 @ 1.50 = 15.00\nInvalid line: Broken row\nInvalid line: Pencil;0;1.00\nInvalid line: Pencil;-2;1.00\nInvalid line: Pencil;1.5;2.00\nInvalid line: Eraser;2;abc\nInvalid line: Eraser;2;-1.00\nInvalid line: Ruler;1;2.00;extra\nNotebook x4 @ 2.25 = 9.00\nSubtotal: 24.00\nDiscount: 0.00\nTax: 1.98\nTotal: 25.98\n",
+    "expected_exit": 0
+  },
+  {
+    "name": "empty_rows_ignored_and_zero_price_allowed",
+    "args": [],
+    "stdin": "\nSticker;5;0\n\nCoffee Mug;1;8.00\n\n",
+    "expected_stdout": "Sticker x5 @ 0.00 = 0.00\nCoffee Mug x1 @ 8.00 = 8.00\nSubtotal: 8.00\nDiscount: 0.00\nTax: 0.66\nTotal: 8.66\n",
+    "expected_exit": 0
+  },
+  {
+    "name": "empty_input_prints_zero_summary",
+    "args": [],
+    "stdin": "",
+    "expected_stdout": "Subtotal: 0.00\nDiscount: 0.00\nTax: 0.00\nTotal: 0.00\n",
+    "expected_exit": 0
+  }
+]
+
+Write the complete Java source now.

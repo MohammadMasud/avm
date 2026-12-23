@@ -1,0 +1,510 @@
+.class public BankLedger
+.super java/lang/Object
+
+.field private static map Ljava/util/TreeMap;
+
+.method public static main([Ljava/lang/String;)V
+    new java/util/TreeMap
+    dup
+    invokespecial java/util/TreeMap/<init>()V
+    putstatic BankLedger/map Ljava/util/TreeMap;
+    new java/io/BufferedReader
+    dup
+    new java/io/InputStreamReader
+    dup
+    getstatic java/lang/System/in Ljava/io/InputStream;
+    ldc "UTF-8"
+    invokespecial java/io/InputStreamReader/<init>(Ljava/io/InputStream;Ljava/lang/String;)V
+    invokespecial java/io/BufferedReader/<init>(Ljava/io/Reader;)V
+    astore_1
+ReadLoop:
+    aload_1
+    invokevirtual java/io/BufferedReader/readLine()Ljava/lang/String;
+    dup
+    astore_2
+    ifnull EndRead
+    aload_2
+    ldc "\r"
+    invokevirtual java/lang/String/endsWith(Ljava/lang/String;)Z
+    ifeq NoCR
+    aload_2
+    iconst_0
+    aload_2
+    invokevirtual java/lang/String/length()I
+    iconst_1
+    isub
+    invokevirtual java/lang/String/substring(II)Ljava/lang/String;
+    astore_2
+NoCR:
+    aload_2
+    invokevirtual java/lang/String/length()I
+    ifeq ReadLoop
+    aload_2
+    invokestatic BankLedger/process(Ljava/lang/String;)V
+    goto ReadLoop
+EndRead:
+    ldc "--- Final balances ---"
+    invokestatic BankLedger/p(Ljava/lang/String;)V
+    getstatic BankLedger/map Ljava/util/TreeMap;
+    invokevirtual java/util/TreeMap/keySet()Ljava/util/Set;
+    invokeinterface java/util/Set/iterator()Ljava/util/Iterator;
+    astore_3
+FinLoop:
+    aload_3
+    invokeinterface java/util/Iterator/hasNext()Z
+    ifeq FinEnd
+    aload_3
+    invokeinterface java/util/Iterator/next()Ljava/lang/Object;
+    checkcast java/lang/String
+    invokestatic BankLedger/printBalance(Ljava/lang/String;)V
+    goto FinLoop
+FinEnd:
+    getstatic java/lang/System/out Ljava/io/PrintStream;
+    invokevirtual java/io/PrintStream/flush()V
+    return
+.end method
+
+.method static p(Ljava/lang/String;)V
+    getstatic java/lang/System/out Ljava/io/PrintStream;
+    aload_0
+    invokevirtual java/io/PrintStream/print(Ljava/lang/String;)V
+    getstatic java/lang/System/out Ljava/io/PrintStream;
+    bipush 10
+    invokevirtual java/io/PrintStream/print(C)V
+    return
+.end method
+
+.method static fmt(Ljava/math/BigDecimal;)Ljava/lang/String;
+    aload_0
+    iconst_2
+    invokevirtual java/math/BigDecimal/setScale(I)Ljava/math/BigDecimal;
+    invokevirtual java/math/BigDecimal/toPlainString()Ljava/lang/String;
+    areturn
+.end method
+
+.method static parseAmount(Ljava/lang/String;)Ljava/math/BigDecimal;
+    aload_0
+    ldc "[0-9]+(\\.[0-9]{1,2})?"
+    invokevirtual java/lang/String/matches(Ljava/lang/String;)Z
+    ifeq Bad
+    new java/math/BigDecimal
+    dup
+    aload_0
+    invokespecial java/math/BigDecimal/<init>(Ljava/lang/String;)V
+    astore_1
+    aload_1
+    getstatic java/math/BigDecimal/ZERO Ljava/math/BigDecimal;
+    invokevirtual java/math/BigDecimal/compareTo(Ljava/math/BigDecimal;)I
+    ifle Bad
+    aload_1
+    iconst_2
+    invokevirtual java/math/BigDecimal/setScale(I)Ljava/math/BigDecimal;
+    areturn
+Bad:
+    aconst_null
+    areturn
+.end method
+
+.method static unknown(Ljava/lang/String;)V
+    new java/lang/StringBuilder
+    dup
+    invokespecial java/lang/StringBuilder/<init>()V
+    ldc "Error: unknown account "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    aload_0
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invokevirtual java/lang/StringBuilder/toString()Ljava/lang/String;
+    invokestatic BankLedger/p(Ljava/lang/String;)V
+    return
+.end method
+
+.method static insufficient(Ljava/lang/String;)V
+    new java/lang/StringBuilder
+    dup
+    invokespecial java/lang/StringBuilder/<init>()V
+    ldc "Error: insufficient funds in "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    aload_0
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invokevirtual java/lang/StringBuilder/toString()Ljava/lang/String;
+    invokestatic BankLedger/p(Ljava/lang/String;)V
+    return
+.end method
+
+.method static notPositive()V
+    ldc "Error: amount must be positive"
+    invokestatic BankLedger/p(Ljava/lang/String;)V
+    return
+.end method
+
+.method static exists(Ljava/lang/String;)Z
+    getstatic BankLedger/map Ljava/util/TreeMap;
+    aload_0
+    invokevirtual java/util/TreeMap/containsKey(Ljava/lang/Object;)Z
+    ireturn
+.end method
+
+.method static get(Ljava/lang/String;)Ljava/math/BigDecimal;
+    getstatic BankLedger/map Ljava/util/TreeMap;
+    aload_0
+    invokevirtual java/util/TreeMap/get(Ljava/lang/Object;)Ljava/lang/Object;
+    checkcast java/math/BigDecimal
+    areturn
+.end method
+
+.method static put(Ljava/lang/String;Ljava/math/BigDecimal;)V
+    getstatic BankLedger/map Ljava/util/TreeMap;
+    aload_0
+    aload_1
+    invokevirtual java/util/TreeMap/put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    pop
+    return
+.end method
+
+.method static printBalance(Ljava/lang/String;)V
+    new java/lang/StringBuilder
+    dup
+    invokespecial java/lang/StringBuilder/<init>()V
+    aload_0
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    ldc ": "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    aload_0
+    invokestatic BankLedger/get(Ljava/lang/String;)Ljava/math/BigDecimal;
+    invokestatic BankLedger/fmt(Ljava/math/BigDecimal;)Ljava/lang/String;
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invokevirtual java/lang/StringBuilder/toString()Ljava/lang/String;
+    invokestatic BankLedger/p(Ljava/lang/String;)V
+    return
+.end method
+
+.method static process(Ljava/lang/String;)V
+    aload_0
+    ldc " "
+    iconst_m1
+    invokevirtual java/lang/String/split(Ljava/lang/String;I)[Ljava/lang/String;
+    astore_1
+    aload_1
+    iconst_0
+    aaload
+    astore_2
+    aload_1
+    arraylength
+    istore_3
+    aload_2
+    ldc "OPEN"
+    invokevirtual java/lang/String/equals(Ljava/lang/Object;)Z
+    ifeq NotOpen
+    iload_3
+    iconst_3
+    if_icmpne Invalid
+    aload_1
+    invokestatic BankLedger/doOpen([Ljava/lang/String;)V
+    return
+NotOpen:
+    aload_2
+    ldc "DEPOSIT"
+    invokevirtual java/lang/String/equals(Ljava/lang/Object;)Z
+    ifeq NotDeposit
+    iload_3
+    iconst_3
+    if_icmpne Invalid
+    aload_1
+    invokestatic BankLedger/doDeposit([Ljava/lang/String;)V
+    return
+NotDeposit:
+    aload_2
+    ldc "WITHDRAW"
+    invokevirtual java/lang/String/equals(Ljava/lang/Object;)Z
+    ifeq NotWithdraw
+    iload_3
+    iconst_3
+    if_icmpne Invalid
+    aload_1
+    invokestatic BankLedger/doWithdraw([Ljava/lang/String;)V
+    return
+NotWithdraw:
+    aload_2
+    ldc "TRANSFER"
+    invokevirtual java/lang/String/equals(Ljava/lang/Object;)Z
+    ifeq NotTransfer
+    iload_3
+    iconst_4
+    if_icmpne Invalid
+    aload_1
+    invokestatic BankLedger/doTransfer([Ljava/lang/String;)V
+    return
+NotTransfer:
+    aload_2
+    ldc "BALANCE"
+    invokevirtual java/lang/String/equals(Ljava/lang/Object;)Z
+    ifeq Invalid
+    iload_3
+    iconst_2
+    if_icmpne Invalid
+    aload_1
+    invokestatic BankLedger/doBalance([Ljava/lang/String;)V
+    return
+Invalid:
+    ldc "Error: invalid command"
+    invokestatic BankLedger/p(Ljava/lang/String;)V
+    return
+.end method
+
+.method static doOpen([Ljava/lang/String;)V
+    aload_0
+    iconst_1
+    aaload
+    astore_1
+    aload_1
+    invokestatic BankLedger/exists(Ljava/lang/String;)Z
+    ifeq Ok1
+    new java/lang/StringBuilder
+    dup
+    invokespecial java/lang/StringBuilder/<init>()V
+    ldc "Error: account "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    aload_1
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    ldc " already exists"
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invokevirtual java/lang/StringBuilder/toString()Ljava/lang/String;
+    invokestatic BankLedger/p(Ljava/lang/String;)V
+    return
+Ok1:
+    aload_0
+    iconst_2
+    aaload
+    invokestatic BankLedger/parseAmount(Ljava/lang/String;)Ljava/math/BigDecimal;
+    astore_2
+    aload_2
+    ifnonnull Ok2
+    invokestatic BankLedger/notPositive()V
+    return
+Ok2:
+    aload_1
+    aload_2
+    invokestatic BankLedger/put(Ljava/lang/String;Ljava/math/BigDecimal;)V
+    new java/lang/StringBuilder
+    dup
+    invokespecial java/lang/StringBuilder/<init>()V
+    ldc "Opened "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    aload_1
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    ldc " with "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    aload_2
+    invokestatic BankLedger/fmt(Ljava/math/BigDecimal;)Ljava/lang/String;
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invokevirtual java/lang/StringBuilder/toString()Ljava/lang/String;
+    invokestatic BankLedger/p(Ljava/lang/String;)V
+    return
+.end method
+
+.method static doDeposit([Ljava/lang/String;)V
+    aload_0
+    iconst_1
+    aaload
+    astore_1
+    aload_1
+    invokestatic BankLedger/exists(Ljava/lang/String;)Z
+    ifne Ok1
+    aload_1
+    invokestatic BankLedger/unknown(Ljava/lang/String;)V
+    return
+Ok1:
+    aload_0
+    iconst_2
+    aaload
+    invokestatic BankLedger/parseAmount(Ljava/lang/String;)Ljava/math/BigDecimal;
+    astore_2
+    aload_2
+    ifnonnull Ok2
+    invokestatic BankLedger/notPositive()V
+    return
+Ok2:
+    aload_1
+    invokestatic BankLedger/get(Ljava/lang/String;)Ljava/math/BigDecimal;
+    aload_2
+    invokevirtual java/math/BigDecimal/add(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+    astore_3
+    aload_1
+    aload_3
+    invokestatic BankLedger/put(Ljava/lang/String;Ljava/math/BigDecimal;)V
+    new java/lang/StringBuilder
+    dup
+    invokespecial java/lang/StringBuilder/<init>()V
+    ldc "Deposited "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    aload_2
+    invokestatic BankLedger/fmt(Ljava/math/BigDecimal;)Ljava/lang/String;
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    ldc " to "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    aload_1
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    ldc ". Balance: "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    aload_3
+    invokestatic BankLedger/fmt(Ljava/math/BigDecimal;)Ljava/lang/String;
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invokevirtual java/lang/StringBuilder/toString()Ljava/lang/String;
+    invokestatic BankLedger/p(Ljava/lang/String;)V
+    return
+.end method
+
+.method static doWithdraw([Ljava/lang/String;)V
+    aload_0
+    iconst_1
+    aaload
+    astore_1
+    aload_1
+    invokestatic BankLedger/exists(Ljava/lang/String;)Z
+    ifne Ok1
+    aload_1
+    invokestatic BankLedger/unknown(Ljava/lang/String;)V
+    return
+Ok1:
+    aload_0
+    iconst_2
+    aaload
+    invokestatic BankLedger/parseAmount(Ljava/lang/String;)Ljava/math/BigDecimal;
+    astore_2
+    aload_2
+    ifnonnull Ok2
+    invokestatic BankLedger/notPositive()V
+    return
+Ok2:
+    aload_1
+    invokestatic BankLedger/get(Ljava/lang/String;)Ljava/math/BigDecimal;
+    astore_3
+    aload_3
+    aload_2
+    invokevirtual java/math/BigDecimal/compareTo(Ljava/math/BigDecimal;)I
+    ifge Ok3
+    aload_1
+    invokestatic BankLedger/insufficient(Ljava/lang/String;)V
+    return
+Ok3:
+    aload_3
+    aload_2
+    invokevirtual java/math/BigDecimal/subtract(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+    astore_3
+    aload_1
+    aload_3
+    invokestatic BankLedger/put(Ljava/lang/String;Ljava/math/BigDecimal;)V
+    new java/lang/StringBuilder
+    dup
+    invokespecial java/lang/StringBuilder/<init>()V
+    ldc "Withdrew "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    aload_2
+    invokestatic BankLedger/fmt(Ljava/math/BigDecimal;)Ljava/lang/String;
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    ldc " from "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    aload_1
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    ldc ". Balance: "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    aload_3
+    invokestatic BankLedger/fmt(Ljava/math/BigDecimal;)Ljava/lang/String;
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invokevirtual java/lang/StringBuilder/toString()Ljava/lang/String;
+    invokestatic BankLedger/p(Ljava/lang/String;)V
+    return
+.end method
+
+.method static doTransfer([Ljava/lang/String;)V
+    aload_0
+    iconst_1
+    aaload
+    astore_1
+    aload_0
+    iconst_2
+    aaload
+    astore_2
+    aload_1
+    invokestatic BankLedger/exists(Ljava/lang/String;)Z
+    ifne Ok1
+    aload_1
+    invokestatic BankLedger/unknown(Ljava/lang/String;)V
+    return
+Ok1:
+    aload_2
+    invokestatic BankLedger/exists(Ljava/lang/String;)Z
+    ifne Ok2
+    aload_2
+    invokestatic BankLedger/unknown(Ljava/lang/String;)V
+    return
+Ok2:
+    aload_0
+    iconst_3
+    aaload
+    invokestatic BankLedger/parseAmount(Ljava/lang/String;)Ljava/math/BigDecimal;
+    astore_3
+    aload_3
+    ifnonnull Ok3
+    invokestatic BankLedger/notPositive()V
+    return
+Ok3:
+    aload_1
+    invokestatic BankLedger/get(Ljava/lang/String;)Ljava/math/BigDecimal;
+    astore 4
+    aload 4
+    aload_3
+    invokevirtual java/math/BigDecimal/compareTo(Ljava/math/BigDecimal;)I
+    ifge Ok4
+    aload_1
+    invokestatic BankLedger/insufficient(Ljava/lang/String;)V
+    return
+Ok4:
+    aload_1
+    aload 4
+    aload_3
+    invokevirtual java/math/BigDecimal/subtract(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+    invokestatic BankLedger/put(Ljava/lang/String;Ljava/math/BigDecimal;)V
+    aload_2
+    aload_2
+    invokestatic BankLedger/get(Ljava/lang/String;)Ljava/math/BigDecimal;
+    aload_3
+    invokevirtual java/math/BigDecimal/add(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+    invokestatic BankLedger/put(Ljava/lang/String;Ljava/math/BigDecimal;)V
+    new java/lang/StringBuilder
+    dup
+    invokespecial java/lang/StringBuilder/<init>()V
+    ldc "Transferred "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    aload_3
+    invokestatic BankLedger/fmt(Ljava/math/BigDecimal;)Ljava/lang/String;
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    ldc " from "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    aload_1
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    ldc " to "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    aload_2
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invokevirtual java/lang/StringBuilder/toString()Ljava/lang/String;
+    invokestatic BankLedger/p(Ljava/lang/String;)V
+    return
+.end method
+
+.method static doBalance([Ljava/lang/String;)V
+    aload_0
+    iconst_1
+    aaload
+    astore_1
+    aload_1
+    invokestatic BankLedger/exists(Ljava/lang/String;)Z
+    ifne Ok1
+    aload_1
+    invokestatic BankLedger/unknown(Ljava/lang/String;)V
+    return
+Ok1:
+    aload_1
+    invokestatic BankLedger/printBalance(Ljava/lang/String;)V
+    return
+.end method

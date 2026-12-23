@@ -1,0 +1,40 @@
+{
+  "description": "Hidden acceptance tests written by a human from the requirement. The AVM agent never sees these.",
+  "tests": [
+    {
+      "name": "example",
+      "args": [],
+      "stdin": "hello\n",
+      "expected_stdout": "hello: REJECTED (too short, no uppercase, no digit, no symbol)\nSummary: 0 accepted, 1 rejected\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "batch",
+      "args": [],
+      "stdin": "Str0ng!Pass\nweakpass\nALLUPPER123!\n\nShort1!\nNoDigits!!\n12345678\nGood#Pass9\n",
+      "expected_stdout": "Str0ng!Pass: OK\nweakpass: REJECTED (no uppercase, no digit, no symbol)\nALLUPPER123!: REJECTED (no lowercase)\nShort1!: REJECTED (too short)\nNoDigits!!: REJECTED (no digit)\n12345678: REJECTED (no uppercase, no lowercase, no symbol)\nGood#Pass9: OK\nSummary: 2 accepted, 5 rejected\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "all_ok",
+      "args": [],
+      "stdin": "Aa1!aaaa\nZ9_zzzzzz\n",
+      "expected_stdout": "Aa1!aaaa: OK\nZ9_zzzzzz: OK\nSummary: 2 accepted, 0 rejected\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "empty",
+      "args": [],
+      "stdin": "",
+      "expected_stdout": "Summary: 0 accepted, 0 rejected\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "space_is_symbol",
+      "args": [],
+      "stdin": "Pass word1\n",
+      "expected_stdout": "Pass word1: OK\nSummary: 1 accepted, 0 rejected\n",
+      "expected_exit": 0
+    }
+  ]
+}

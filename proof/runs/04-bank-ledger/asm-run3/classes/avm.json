@@ -1,0 +1,46 @@
+{
+  "avm": "0.1.0",
+  "name": "04-bank-ledger",
+  "main_class": "BankLedger",
+  "run": "java -cp proof/runs/04-bank-ledger/asm-run3/classes BankLedger",
+  "via": "direct bytecode (AVM-ASM)",
+  "requirement_sha256": "3def394a6eb97a0c6768d009f1aea132d1a5ea9886d4f85cf9a76ff81f5bade8",
+  "summary": "Reads banking commands from standard input, applies them to an in-memory ledger using exact decimal arithmetic, prints a result or error line for each command, and then prints the final balances sorted by account name.",
+  "io_contract": "No command-line arguments are used. Standard input holds zero or more lines, each containing one command. A trailing '\\r' is removed from each line. A line that is then empty is ignored and prints nothing. Otherwise the line is split on single spaces into words. The first word must exactly match (case-sensitive) one of OPEN, DEPOSIT, WITHDRAW, TRANSFER or BALANCE. The required word counts are OPEN 3, DEPOSIT 3, WITHDRAW 3, TRANSFER 4 and BALANCE 2. Any other first word or word count prints 'Error: invalid command'. Doubled spaces produce empty words and are treated as a wrong word count. Rules are checked in this order: (1) invalid command; (2) OPEN of an existing account prints 'Error: account <account> already exists', and any other command naming a missing account prints 'Error: unknown account <account>', with TRANSFER checking <from> before <to>; (3) an amount that is not a valid number or is not greater than zero prints 'Error: amount must be positive'; (4) a WITHDRAW or TRANSFER above the source balance prints 'Error: insufficient funds in <account>'. A failed command has no effect. Success messages are: 'Opened <account> with <amount>', 'Deposited <amount> to <account>. Balance: <balance>', 'Withdrew <amount> from <account>. Balance: <balance>', 'Transferred <amount> from <from> to <to>' and '<account>: <balance>'. Every amount and balance is printed with exactly two decimals, a '.' separator, no thousands separators and no sign. Arithmetic is exact (for example, BigDecimal or integer cents). After all input is processed, the program prints '--- Final balances ---' and then one line '<account>: <balance>' per account, sorted by ordinal, case-sensitive string comparison (uppercase before lowercase). Every output line ends with '\\n'. The exit code is always 0.",
+  "assumptions": [
+    "A valid amount matches the pattern digits, optionally followed by '.' and one or two digits (regex ^[0-9]+(\\.[0-9]{1,2})?$). Anything else, including negative numbers, more than two decimals, '5.', '.5', signs, exponents and non-numeric text, prints 'Error: amount must be positive'. A valid amount equal to zero also prints this error.",
+    "The OPEN initial deposit must also be greater than zero, so 'OPEN x 0' fails and does not create the account.",
+    "Amounts are echoed in normalized form with two decimals, so '100' prints as '100.00' and '0.1' prints as '0.10'.",
+    "Command words are case-sensitive and must be uppercase. Account names are any non-empty word and are case-sensitive, so 'Bob' and 'bob' are different accounts.",
+    "Only a completely empty line (after removing a trailing carriage return) is ignored. Lines with leading, trailing or doubled spaces produce empty words and print 'Error: invalid command'.",
+    "Withdrawing or transferring exactly the full balance is allowed and leaves 0.00.",
+    "TRANSFER from an account to itself is allowed if it passes all rules and leaves the balance unchanged. This is not covered by the tests.",
+    "Error messages go to standard output, and the exit code is 0 even when errors occur."
+  ],
+  "tests_source": "derived by analyst from requirement",
+  "tests_passed": 6,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": true,
+      "stage": null,
+      "tests_passed": 6,
+      "tests_total": 6
+    }
+  ],
+  "backend": "claude-cli",
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "llm_cost_usd": 0.3219,
+  "build_seconds": 109.1,
+  "classes": [
+    {
+      "file": "BankLedger.class",
+      "bytes": 5769,
+      "sha256": "5e6641d488f87a7cfd4ae04b601ec8b728d9352cd2435d4e2fbaf8d25ec9d7ef",
+      "class_version": "49.0"
+    }
+  ],
+  "trace": "proof/runs/04-bank-ledger/asm-run3/trace/20261222-222737"
+}

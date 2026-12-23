@@ -1,0 +1,46 @@
+{
+  "avm": "0.1.0",
+  "name": "05-invoice",
+  "main_class": "InvoiceCalculator",
+  "run": "java -cp proof/runs/05-invoice/asm-run3/classes InvoiceCalculator",
+  "via": "direct bytecode (AVM-ASM)",
+  "requirement_sha256": "347fa2092986af3c40fbdc561f0c4f7bf7390b9122b6f689efe089c4ec8d9b38",
+  "summary": "Reads semicolon-separated order lines from standard input and prints per-line totals followed by an invoice summary with subtotal, a 10% volume discount at 500.00 or more, 8.25% tax and grand total.",
+  "io_contract": "No command-line arguments are used. Standard input holds zero or more rows, each formatted `<item name>;<quantity>;<unit price>`. Empty or whitespace-only rows are ignored and produce no output.\n\nA row is valid when all of these hold:\n- Splitting on ';' gives exactly 3 fields.\n- The quantity field is a positive whole number (1 or more, digits only).\n- The unit price field is a non-negative decimal number.\n\nFor each valid row, in input order, print `<item name> x<quantity> @ <unit price> = <line total>`, where line total = quantity × unit price rounded to cents half-up.\n\nFor each non-empty malformed row, in its place in the order, print `Invalid line: <row>` using the row text exactly as read (without the line terminator). The row is then skipped.\n\nAfter all rows, print four lines:\n- `Subtotal: <s>`, where s is the sum of valid line totals.\n- `Discount: <d>`, where d is 10% of s rounded half-up to cents if s >= 500.00, otherwise 0.00.\n- `Tax: <t>`, where t is 8.25% of (s - d) rounded half-up to cents.\n- `Total: <s - d + t>`.\n\nEvery amount, including the unit price, is printed with exactly two decimals and with no currency symbol or thousands separator. Each output line ends with a newline. The exit code is 0, including when some rows are invalid or there is no input.",
+  "assumptions": [
+    "Decimal arithmetic (e.g. BigDecimal) with HALF_UP rounding to 2 decimals is applied after each computed amount.",
+    "Unit prices are echoed with exactly two decimals, so input `5` prints as `5.00`.",
+    "Surrounding whitespace in the quantity and price fields is ignored. The item name is printed trimmed of surrounding whitespace.",
+    "Rows that are empty or contain only whitespace are treated as empty and ignored.",
+    "An `Invalid line:` message echoes the raw row as read, without the line terminator.",
+    "When there are no valid lines, all summary amounts are 0.00.",
+    "Price 0.00 is valid because the requirement says non-negative. Quantity 0 is invalid because it must be positive.",
+    "The program always exits with code 0. The requirement defines no error exit."
+  ],
+  "tests_source": "derived by analyst from requirement",
+  "tests_passed": 7,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": true,
+      "stage": null,
+      "tests_passed": 7,
+      "tests_total": 7
+    }
+  ],
+  "backend": "claude-cli",
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "llm_cost_usd": 0.2047,
+  "build_seconds": 69.5,
+  "classes": [
+    {
+      "file": "InvoiceCalculator.class",
+      "bytes": 3133,
+      "sha256": "a4a8437c1dfa8ee56c23dc369429d0de59f4470839f6ac86fc26b2bbd58f4392",
+      "class_version": "49.0"
+    }
+  ],
+  "trace": "proof/runs/05-invoice/asm-run3/trace/20261222-222912"
+}

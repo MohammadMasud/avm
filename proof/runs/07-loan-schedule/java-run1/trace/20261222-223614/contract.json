@@ -1,0 +1,106 @@
+{
+  "main_class": "LoanAmortizationSchedule",
+  "summary": "Prints the monthly repayment schedule of a fixed-rate loan as CSV, followed by total interest and total paid, from a principal, an annual percentage rate and a number of monthly payments.",
+  "io_contract": "INPUT: exactly three command-line arguments, in this order: (1) principal, a decimal number > 0; (2) annual interest rate in percent, a decimal number >= 0; (3) number of monthly payments n, a whole number from 1 to 600. Standard input is ignored.\n\nCALCULATION: all money is held as exact decimals (e.g. BigDecimal) and rounded half-up to 2 decimals. If the rate is > 0, the regular payment is principal * r / (1 - (1 + r)^(-n)) with r = annual rate / 1200, computed in double precision and then rounded half-up to cents. If the rate is 0, the regular payment is principal / n, rounded half-up to cents. For each month, interest = balance * annual rate / 1200, computed in exact decimal arithmetic (multiply first, then a single division by 1200 rounded half-up to cents; not in floating point). For months 1 to n-1: payment = regular payment, principal part = payment - interest, new balance = balance - principal part. For month n: principal part = remaining balance, payment = remaining balance + interest, new balance = 0.00. When n = 1, the only month is the last month.\n\nOUTPUT on success (standard output, exit code 0): first the header line 'Month,Payment,Interest,Principal,Balance'; then one line per month in ascending order from 1 to n, formatted '<month>,<payment>,<interest>,<principal part>,<new balance>' with no spaces; then 'Total interest: <sum of all rounded interest amounts>'; then 'Total paid: <sum of all payments, including the last>'. There are no blank lines. All amounts have exactly two decimals, a '.' decimal separator, no thousands separators and no currency symbol, regardless of locale. Each line ends with a newline.\n\nERRORS: if the argument count is not 3, any value is non-numeric, principal <= 0, rate < 0, months is not a whole number, or months is outside 1..600, print only the line 'ERROR: invalid input' to standard output (no header or schedule rows) and exit with code 1.",
+  "assumptions": [
+    "The error message is written to standard output, since the requirement says 'prints' and names no other stream.",
+    "Successful runs exit with status code 0.",
+    "No CSV header or partial schedule is printed when the input is invalid.",
+    "A principal with more than two decimals is rounded half-up to cents before the calculation; if it rounds to 0.00 it is treated as invalid.",
+    "Months must be written as a plain integer; values such as '12.5' or '12.0' are invalid.",
+    "The interest rate has no upper limit and may have any number of decimals.",
+    "Amounts use '.' as the decimal separator with no thousands separators or currency symbols.",
+    "Total interest and total paid are sums of the rounded monthly amounts shown in the schedule.",
+    "The rules are applied literally even when cent rounding of very small loans makes the balance reach zero or go negative before the last month; the last month still settles the remaining balance."
+  ],
+  "tests": [
+    {
+      "name": "regular_loan_three_months",
+      "args": [
+        "1000",
+        "12",
+        "3"
+      ],
+      "stdin": "",
+      "expected_stdout": "Month,Payment,Interest,Principal,Balance\n1,340.02,10.00,330.02,669.98\n2,340.02,6.70,333.32,336.66\n3,340.03,3.37,336.66,0.00\nTotal interest: 20.07\nTotal paid: 1020.07\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "zero_rate_uneven_split",
+      "args": [
+        "100",
+        "0",
+        "3"
+      ],
+      "stdin": "",
+      "expected_stdout": "Month,Payment,Interest,Principal,Balance\n1,33.33,0.00,33.33,66.67\n2,33.33,0.00,33.33,33.34\n3,33.34,0.00,33.34,0.00\nTotal interest: 0.00\nTotal paid: 100.00\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "single_payment_decimal_inputs",
+      "args": [
+        "1250.50",
+        "7.5",
+        "1"
+      ],
+      "stdin": "",
+      "expected_stdout": "Month,Payment,Interest,Principal,Balance\n1,1258.32,7.82,1250.50,0.00\nTotal interest: 7.82\nTotal paid: 1258.32\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "interest_exact_half_cent_rounds_up",
+      "args": [
+        "1000",
+        "1.206",
+        "1"
+      ],
+      "stdin": "",
+      "expected_stdout": "Month,Payment,Interest,Principal,Balance\n1,1001.01,1.01,1000.00,0.00\nTotal interest: 1.01\nTotal paid: 1001.01\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "months_above_maximum",
+      "args": [
+        "5000",
+        "7.5",
+        "601"
+      ],
+      "stdin": "",
+      "expected_stdout": "ERROR: invalid input\n",
+      "expected_exit": 1
+    },
+    {
+      "name": "months_not_whole_number",
+      "args": [
+        "5000",
+        "7.5",
+        "12.5"
+      ],
+      "stdin": "",
+      "expected_stdout": "ERROR: invalid input\n",
+      "expected_exit": 1
+    },
+    {
+      "name": "zero_principal",
+      "args": [
+        "0",
+        "7.5",
+        "12"
+      ],
+      "stdin": "",
+      "expected_stdout": "ERROR: invalid input\n",
+      "expected_exit": 1
+    },
+    {
+      "name": "missing_argument",
+      "args": [
+        "5000",
+        "7.5"
+      ],
+      "stdin": "",
+      "expected_stdout": "ERROR: invalid input\n",
+      "expected_exit": 1
+    }
+  ],
+  "tests_source": "derived by analyst from requirement"
+}

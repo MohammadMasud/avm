@@ -1,0 +1,114 @@
+{
+  "description": "Hidden acceptance tests written by a human from the requirement. The AVM agent never sees these.",
+  "tests": [
+    {
+      "name": "one_year_12pct",
+      "args": [
+        "1000",
+        "12",
+        "12"
+      ],
+      "stdin": "",
+      "expected_stdout": "Month,Payment,Interest,Principal,Balance\n1,88.85,10.00,78.85,921.15\n2,88.85,9.21,79.64,841.51\n3,88.85,8.42,80.43,761.08\n4,88.85,7.61,81.24,679.84\n5,88.85,6.80,82.05,597.79\n6,88.85,5.98,82.87,514.92\n7,88.85,5.15,83.70,431.22\n8,88.85,4.31,84.54,346.68\n9,88.85,3.47,85.38,261.30\n10,88.85,2.61,86.24,175.06\n11,88.85,1.75,87.10,87.96\n12,88.84,0.88,87.96,0.00\nTotal interest: 66.19\nTotal paid: 1066.19\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "six_months",
+      "args": [
+        "5000",
+        "7.5",
+        "6"
+      ],
+      "stdin": "",
+      "expected_stdout": "Month,Payment,Interest,Principal,Balance\n1,851.66,31.25,820.41,4179.59\n2,851.66,26.12,825.54,3354.05\n3,851.66,20.96,830.70,2523.35\n4,851.66,15.77,835.89,1687.46\n5,851.66,10.55,841.11,846.35\n6,851.64,5.29,846.35,0.00\nTotal interest: 109.94\nTotal paid: 5109.94\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "zero_rate",
+      "args": [
+        "1000",
+        "0",
+        "3"
+      ],
+      "stdin": "",
+      "expected_stdout": "Month,Payment,Interest,Principal,Balance\n1,333.33,0.00,333.33,666.67\n2,333.33,0.00,333.33,333.34\n3,333.34,0.00,333.34,0.00\nTotal interest: 0.00\nTotal paid: 1000.00\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "single_payment",
+      "args": [
+        "250.50",
+        "5",
+        "1"
+      ],
+      "stdin": "",
+      "expected_stdout": "Month,Payment,Interest,Principal,Balance\n1,251.54,1.04,250.50,0.00\nTotal interest: 1.04\nTotal paid: 251.54\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "cents_principal",
+      "args": [
+        "1250.50",
+        "3.99",
+        "4"
+      ],
+      "stdin": "",
+      "expected_stdout": "Month,Payment,Interest,Principal,Balance\n1,315.23,4.16,311.07,939.43\n2,315.23,3.12,312.11,627.32\n3,315.23,2.09,313.14,314.18\n4,315.22,1.04,314.18,0.00\nTotal interest: 10.41\nTotal paid: 1260.91\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "bad_rate",
+      "args": [
+        "1000",
+        "abc",
+        "12"
+      ],
+      "stdin": "",
+      "expected_stdout": "ERROR: invalid input\n",
+      "expected_exit": 1
+    },
+    {
+      "name": "zero_months",
+      "args": [
+        "1000",
+        "5",
+        "0"
+      ],
+      "stdin": "",
+      "expected_stdout": "ERROR: invalid input\n",
+      "expected_exit": 1
+    },
+    {
+      "name": "negative_principal",
+      "args": [
+        "-5",
+        "5",
+        "12"
+      ],
+      "stdin": "",
+      "expected_stdout": "ERROR: invalid input\n",
+      "expected_exit": 1
+    },
+    {
+      "name": "missing_args",
+      "args": [
+        "1000",
+        "5"
+      ],
+      "stdin": "",
+      "expected_stdout": "ERROR: invalid input\n",
+      "expected_exit": 1
+    },
+    {
+      "name": "fractional_months",
+      "args": [
+        "1000",
+        "5",
+        "2.5"
+      ],
+      "stdin": "",
+      "expected_stdout": "ERROR: invalid input\n",
+      "expected_exit": 1
+    }
+  ]
+}

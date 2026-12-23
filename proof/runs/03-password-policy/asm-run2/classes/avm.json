@@ -1,0 +1,45 @@
+{
+  "avm": "0.1.0",
+  "name": "03-password-policy",
+  "main_class": "PasswordPolicyChecker",
+  "run": "java -cp proof/runs/03-password-policy/asm-run2/classes PasswordPolicyChecker",
+  "via": "direct bytecode (AVM-ASM)",
+  "requirement_sha256": "24bf8076391417689997003310f945fee3a0c730e52409bca2e160a990069f69",
+  "summary": "Reads candidate passwords from standard input, one per line, checks each against the five-rule company password policy, prints a verdict line for each, and ends with an accepted/rejected summary.",
+  "io_contract": "Input: standard input only; command-line arguments are ignored. Each line is one candidate password, used exactly as read (no trimming), apart from removing the line terminator (\\n or \\r\\n). Lines of zero length are skipped and not counted. A final line with no trailing newline is still processed.\n\nRules, in order:\n(1) length >= 8 characters, else reason 'too short'.\n(2) at least one A-Z, else 'no uppercase'.\n(3) at least one a-z, else 'no lowercase'.\n(4) at least one 0-9, else 'no digit'.\n(5) at least one character that is not an ASCII letter or ASCII digit, else 'no symbol'.\n\nOutput: standard output, one line per processed password, in input order. An accepted password prints '<password>: OK'. A rejected password prints '<password>: REJECTED (<reasons>)', with every failed rule's reason listed in rule order and joined by ', '. After all passwords, print exactly 'Summary: <n> accepted, <m> rejected'. Every line, including the summary, ends with '\\n'. With no passwords the only line is 'Summary: 0 accepted, 0 rejected'.\n\nExit code: always 0.",
+  "assumptions": [
+    "Passwords are not trimmed. Leading, trailing and inner spaces are part of the password, and a space counts as a symbol because it is not an ASCII letter or digit.",
+    "Only zero-length lines count as empty and are skipped. A trailing carriage return from CRLF input is stripped first.",
+    "Length is the number of characters in the line after removing the line terminator.",
+    "Characters outside ASCII (for example accented letters) count as symbols, not as uppercase or lowercase letters, because the rules name the ranges A-Z and a-z explicitly.",
+    "Empty input is not an error. It prints only the summary line and exits with 0.",
+    "Rejected passwords do not change the exit code. The program always exits 0, because it is a reporting tool.",
+    "Command-line arguments are not used and are ignored."
+  ],
+  "tests_source": "derived by analyst from requirement",
+  "tests_passed": 7,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": true,
+      "stage": null,
+      "tests_passed": 7,
+      "tests_total": 7
+    }
+  ],
+  "backend": "claude-cli",
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "llm_cost_usd": 0.1504,
+  "build_seconds": 51.1,
+  "classes": [
+    {
+      "file": "PasswordPolicyChecker.class",
+      "bytes": 2475,
+      "sha256": "00563fe941efa34c91baade47dddc5870f62cf0fb45104faa36f4f213f31f4a6",
+      "class_version": "49.0"
+    }
+  ],
+  "trace": "proof/runs/03-password-policy/asm-run2/trace/20261222-222645"
+}

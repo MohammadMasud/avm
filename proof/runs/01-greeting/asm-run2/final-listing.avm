@@ -1,0 +1,83 @@
+.class public Greeting
+.super java/lang/Object
+
+.method public static main([Ljava/lang/String;)V
+    ; local 0 = args, 1 = StringBuilder, 2 = i, 3 = name
+    new java/lang/StringBuilder
+    dup
+    invokespecial java/lang/StringBuilder/<init>()V
+    astore_1
+    iconst_0
+    istore_2
+JoinLoop:
+    iload_2
+    aload_0
+    arraylength
+    if_icmpge JoinDone
+    iload_2
+    ifeq NoSep
+    aload_1
+    ldc " "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    pop
+NoSep:
+    aload_1
+    aload_0
+    iload_2
+    aaload
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    pop
+    iinc 2 1
+    goto JoinLoop
+JoinDone:
+    aload_1
+    invokevirtual java/lang/StringBuilder/toString()Ljava/lang/String;
+    astore_3
+    aload_3
+    invokestatic Greeting/isBlank(Ljava/lang/String;)Z
+    ifeq HaveName
+    ldc "stranger"
+    astore_3
+HaveName:
+    getstatic java/lang/System/out Ljava/io/PrintStream;
+    new java/lang/StringBuilder
+    dup
+    invokespecial java/lang/StringBuilder/<init>()V
+    ldc "Hello, "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    aload_3
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    ldc "! Welcome to AVM.\n"
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invokevirtual java/lang/StringBuilder/toString()Ljava/lang/String;
+    invokevirtual java/io/PrintStream/print(Ljava/lang/String;)V
+    getstatic java/lang/System/out Ljava/io/PrintStream;
+    invokevirtual java/io/PrintStream/flush()V
+    return
+.end method
+
+.method private static isBlank(Ljava/lang/String;)Z
+    ; local 0 = s, 1 = i, 2 = length
+    iconst_0
+    istore_1
+    aload_0
+    invokevirtual java/lang/String/length()I
+    istore_2
+Loop:
+    iload_1
+    iload_2
+    if_icmpge AllBlank
+    aload_0
+    iload_1
+    invokevirtual java/lang/String/charAt(I)C
+    invokestatic java/lang/Character/isWhitespace(C)Z
+    ifeq NotBlank
+    iinc 1 1
+    goto Loop
+AllBlank:
+    iconst_1
+    ireturn
+NotBlank:
+    iconst_0
+    ireturn
+.end method

@@ -1,0 +1,619 @@
+Classfile proof/runs/06-word-frequency/asm-run1/classes/WordFrequencyReport.class
+  Last modified Dec 22, 2026; size 3158 bytes
+  MD5 checksum 9884f234e1b45f383144d8fefb005841
+  Compiled from "WordFrequencyReport.avm"
+public class WordFrequencyReport
+  minor version: 0
+  major version: 49
+  flags: ACC_PUBLIC, ACC_SUPER
+Constant pool:
+    #1 = Utf8               WordFrequencyReport
+    #2 = Class              #1            // WordFrequencyReport
+    #3 = Utf8               java/lang/Object
+    #4 = Class              #3            // java/lang/Object
+    #5 = Utf8               <init>
+    #6 = Utf8               ()V
+    #7 = NameAndType        #5:#6         // "<init>":()V
+    #8 = Methodref          #4.#7         // java/lang/Object."<init>":()V
+    #9 = Utf8               LineNumberTable
+   #10 = Utf8               Code
+   #11 = Utf8               java/lang/String
+   #12 = Class              #11           // java/lang/String
+   #13 = Utf8               trim
+   #14 = Utf8               ()Ljava/lang/String;
+   #15 = NameAndType        #13:#14       // trim:()Ljava/lang/String;
+   #16 = Methodref          #12.#15       // java/lang/String.trim:()Ljava/lang/String;
+   #17 = Utf8               java/lang/Integer
+   #18 = Class              #17           // java/lang/Integer
+   #19 = Utf8               parseInt
+   #20 = Utf8               (Ljava/lang/String;)I
+   #21 = NameAndType        #19:#20       // parseInt:(Ljava/lang/String;)I
+   #22 = Methodref          #18.#21       // java/lang/Integer.parseInt:(Ljava/lang/String;)I
+   #23 = Utf8               java/io/BufferedReader
+   #24 = Class              #23           // java/io/BufferedReader
+   #25 = Utf8               java/io/InputStreamReader
+   #26 = Class              #25           // java/io/InputStreamReader
+   #27 = Utf8               java/lang/System
+   #28 = Class              #27           // java/lang/System
+   #29 = Utf8               in
+   #30 = Utf8               Ljava/io/InputStream;
+   #31 = NameAndType        #29:#30       // in:Ljava/io/InputStream;
+   #32 = Fieldref           #28.#31       // java/lang/System.in:Ljava/io/InputStream;
+   #33 = Utf8               UTF-8
+   #34 = String             #33           // UTF-8
+   #35 = Utf8               (Ljava/io/InputStream;Ljava/lang/String;)V
+   #36 = NameAndType        #5:#35        // "<init>":(Ljava/io/InputStream;Ljava/lang/String;)V
+   #37 = Methodref          #26.#36       // java/io/InputStreamReader."<init>":(Ljava/io/InputStream;Ljava/lang/String;)V
+   #38 = Utf8               (Ljava/io/Reader;)V
+   #39 = NameAndType        #5:#38        // "<init>":(Ljava/io/Reader;)V
+   #40 = Methodref          #24.#39       // java/io/BufferedReader."<init>":(Ljava/io/Reader;)V
+   #41 = Utf8               java/util/HashMap
+   #42 = Class              #41           // java/util/HashMap
+   #43 = Methodref          #42.#7        // java/util/HashMap."<init>":()V
+   #44 = Utf8               java/lang/StringBuilder
+   #45 = Class              #44           // java/lang/StringBuilder
+   #46 = Methodref          #45.#7        // java/lang/StringBuilder."<init>":()V
+   #47 = Utf8               read
+   #48 = Utf8               ()I
+   #49 = NameAndType        #47:#48       // read:()I
+   #50 = Methodref          #24.#49       // java/io/BufferedReader.read:()I
+   #51 = Utf8               append
+   #52 = Utf8               (C)Ljava/lang/StringBuilder;
+   #53 = NameAndType        #51:#52       // append:(C)Ljava/lang/StringBuilder;
+   #54 = Methodref          #45.#53       // java/lang/StringBuilder.append:(C)Ljava/lang/StringBuilder;
+   #55 = Utf8               flush
+   #56 = Utf8               (Ljava/lang/StringBuilder;Ljava/util/HashMap;)I
+   #57 = NameAndType        #55:#56       // flush:(Ljava/lang/StringBuilder;Ljava/util/HashMap;)I
+   #58 = Methodref          #2.#57        // WordFrequencyReport.flush:(Ljava/lang/StringBuilder;Ljava/util/HashMap;)I
+   #59 = Utf8               out
+   #60 = Utf8               Ljava/io/PrintStream;
+   #61 = NameAndType        #59:#60       // out:Ljava/io/PrintStream;
+   #62 = Fieldref           #28.#61       // java/lang/System.out:Ljava/io/PrintStream;
+   #63 = Utf8               No words found.\n
+   #64 = String             #63           // No words found.\n
+   #65 = Utf8               java/io/PrintStream
+   #66 = Class              #65           // java/io/PrintStream
+   #67 = Utf8               print
+   #68 = Utf8               (Ljava/lang/String;)V
+   #69 = NameAndType        #67:#68       // print:(Ljava/lang/String;)V
+   #70 = Methodref          #66.#69       // java/io/PrintStream.print:(Ljava/lang/String;)V
+   #71 = NameAndType        #55:#6        // flush:()V
+   #72 = Methodref          #66.#71       // java/io/PrintStream.flush:()V
+   #73 = Utf8               java/util/ArrayList
+   #74 = Class              #73           // java/util/ArrayList
+   #75 = Utf8               entrySet
+   #76 = Utf8               ()Ljava/util/Set;
+   #77 = NameAndType        #75:#76       // entrySet:()Ljava/util/Set;
+   #78 = Methodref          #42.#77       // java/util/HashMap.entrySet:()Ljava/util/Set;
+   #79 = Utf8               (Ljava/util/Collection;)V
+   #80 = NameAndType        #5:#79        // "<init>":(Ljava/util/Collection;)V
+   #81 = Methodref          #74.#80       // java/util/ArrayList."<init>":(Ljava/util/Collection;)V
+   #82 = Utf8               ByCountThenWord
+   #83 = Class              #82           // ByCountThenWord
+   #84 = Methodref          #83.#7        // ByCountThenWord."<init>":()V
+   #85 = Utf8               java/util/Collections
+   #86 = Class              #85           // java/util/Collections
+   #87 = Utf8               sort
+   #88 = Utf8               (Ljava/util/List;Ljava/util/Comparator;)V
+   #89 = NameAndType        #87:#88       // sort:(Ljava/util/List;Ljava/util/Comparator;)V
+   #90 = Methodref          #86.#89       // java/util/Collections.sort:(Ljava/util/List;Ljava/util/Comparator;)V
+   #91 = Utf8               Total words:
+   #92 = String             #91           // Total words:
+   #93 = Utf8               (Ljava/lang/String;)Ljava/lang/StringBuilder;
+   #94 = NameAndType        #51:#93       // append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+   #95 = Methodref          #45.#94       // java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+   #96 = Utf8               (I)Ljava/lang/StringBuilder;
+   #97 = NameAndType        #51:#96       // append:(I)Ljava/lang/StringBuilder;
+   #98 = Methodref          #45.#97       // java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+   #99 = Utf8               , distinct:
+  #100 = String             #99           // , distinct:
+  #101 = Utf8               size
+  #102 = NameAndType        #101:#48      // size:()I
+  #103 = Methodref          #74.#102      // java/util/ArrayList.size:()I
+  #104 = Utf8               \n
+  #105 = String             #104          // \n
+  #106 = Utf8               toString
+  #107 = NameAndType        #106:#14      // toString:()Ljava/lang/String;
+  #108 = Methodref          #45.#107      // java/lang/StringBuilder.toString:()Ljava/lang/String;
+  #109 = Utf8               get
+  #110 = Utf8               (I)Ljava/lang/Object;
+  #111 = NameAndType        #109:#110     // get:(I)Ljava/lang/Object;
+  #112 = Methodref          #74.#111      // java/util/ArrayList.get:(I)Ljava/lang/Object;
+  #113 = Utf8               java/util/Map$Entry
+  #114 = Class              #113          // java/util/Map$Entry
+  #115 = Utf8               .
+  #116 = String             #115          // .
+  #117 = Utf8               getKey
+  #118 = Utf8               ()Ljava/lang/Object;
+  #119 = NameAndType        #117:#118     // getKey:()Ljava/lang/Object;
+  #120 = InterfaceMethodref #114.#119     // java/util/Map$Entry.getKey:()Ljava/lang/Object;
+  #121 = Utf8                (
+  #122 = String             #121          //  (
+  #123 = Utf8               getValue
+  #124 = NameAndType        #123:#118     // getValue:()Ljava/lang/Object;
+  #125 = InterfaceMethodref #114.#124     // java/util/Map$Entry.getValue:()Ljava/lang/Object;
+  #126 = Utf8               intValue
+  #127 = NameAndType        #126:#48      // intValue:()I
+  #128 = Methodref          #18.#127      // java/lang/Integer.intValue:()I
+  #129 = Utf8               )\n
+  #130 = String             #129          // )\n
+  #131 = Utf8               main
+  #132 = Utf8               ([Ljava/lang/String;)V
+  #133 = Utf8               length
+  #134 = NameAndType        #133:#48      // length:()I
+  #135 = Methodref          #45.#134      // java/lang/StringBuilder.length:()I
+  #136 = Utf8               setLength
+  #137 = Utf8               (I)V
+  #138 = NameAndType        #136:#137     // setLength:(I)V
+  #139 = Methodref          #45.#138      // java/lang/StringBuilder.setLength:(I)V
+  #140 = Utf8                the a an and or of to in is it
+  #141 = String             #140          //  the a an and or of to in is it
+  #142 = Utf8
+  #143 = String             #142          //
+  #144 = Utf8               indexOf
+  #145 = NameAndType        #144:#20      // indexOf:(Ljava/lang/String;)I
+  #146 = Methodref          #12.#145      // java/lang/String.indexOf:(Ljava/lang/String;)I
+  #147 = Utf8               (Ljava/lang/Object;)Ljava/lang/Object;
+  #148 = NameAndType        #109:#147     // get:(Ljava/lang/Object;)Ljava/lang/Object;
+  #149 = Methodref          #42.#148      // java/util/HashMap.get:(Ljava/lang/Object;)Ljava/lang/Object;
+  #150 = Utf8               valueOf
+  #151 = Utf8               (I)Ljava/lang/Integer;
+  #152 = NameAndType        #150:#151     // valueOf:(I)Ljava/lang/Integer;
+  #153 = Methodref          #18.#152      // java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+  #154 = Utf8               put
+  #155 = Utf8               (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+  #156 = NameAndType        #154:#155     // put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+  #157 = Methodref          #42.#156      // java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+  #158 = Utf8               WordFrequencyReport.avm
+  #159 = Utf8               SourceFile
+{
+  public WordFrequencyReport();
+    descriptor: ()V
+    flags: ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #8                  // Method java/lang/Object."<init>":()V
+         4: return
+      LineNumberTable:
+        line 1: 0
+
+  public static void main(java.lang.String[]);
+    descriptor: ([Ljava/lang/String;)V
+    flags: ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=6, locals=11, args_size=1
+         0: iconst_3
+         1: istore_1
+         2: aload_0
+         3: arraylength
+         4: ifle          17
+         7: aload_0
+         8: iconst_0
+         9: aaload
+        10: invokevirtual #16                 // Method java/lang/String.trim:()Ljava/lang/String;
+        13: invokestatic  #22                 // Method java/lang/Integer.parseInt:(Ljava/lang/String;)I
+        16: istore_1
+        17: new           #24                 // class java/io/BufferedReader
+        20: dup
+        21: new           #26                 // class java/io/InputStreamReader
+        24: dup
+        25: getstatic     #32                 // Field java/lang/System.in:Ljava/io/InputStream;
+        28: ldc           #34                 // String UTF-8
+        30: invokespecial #37                 // Method java/io/InputStreamReader."<init>":(Ljava/io/InputStream;Ljava/lang/String;)V
+        33: invokespecial #40                 // Method java/io/BufferedReader."<init>":(Ljava/io/Reader;)V
+        36: astore_2
+        37: new           #42                 // class java/util/HashMap
+        40: dup
+        41: invokespecial #43                 // Method java/util/HashMap."<init>":()V
+        44: astore_3
+        45: new           #45                 // class java/lang/StringBuilder
+        48: dup
+        49: invokespecial #46                 // Method java/lang/StringBuilder."<init>":()V
+        52: astore        4
+        54: iconst_0
+        55: istore        5
+        57: iconst_0
+        58: istore        6
+        60: aload_2
+        61: invokevirtual #50                 // Method java/io/BufferedReader.read:()I
+        64: istore        6
+        66: iload         6
+        68: iflt          140
+        71: iload         6
+        73: bipush        97
+        75: if_icmplt     97
+        78: iload         6
+        80: bipush        122
+        82: if_icmpgt     97
+        85: aload         4
+        87: iload         6
+        89: i2c
+        90: invokevirtual #54                 // Method java/lang/StringBuilder.append:(C)Ljava/lang/StringBuilder;
+        93: pop
+        94: goto          60
+        97: iload         6
+        99: bipush        65
+       101: if_icmplt     126
+       104: iload         6
+       106: bipush        90
+       108: if_icmpgt     126
+       111: aload         4
+       113: iload         6
+       115: bipush        32
+       117: iadd
+       118: i2c
+       119: invokevirtual #54                 // Method java/lang/StringBuilder.append:(C)Ljava/lang/StringBuilder;
+       122: pop
+       123: goto          60
+       126: iload         5
+       128: aload         4
+       130: aload_3
+       131: invokestatic  #58                 // Method flush:(Ljava/lang/StringBuilder;Ljava/util/HashMap;)I
+       134: iadd
+       135: istore        5
+       137: goto          60
+       140: iload         5
+       142: aload         4
+       144: aload_3
+       145: invokestatic  #58                 // Method flush:(Ljava/lang/StringBuilder;Ljava/util/HashMap;)I
+       148: iadd
+       149: istore        5
+       151: iload         5
+       153: ifne          171
+       156: getstatic     #62                 // Field java/lang/System.out:Ljava/io/PrintStream;
+       159: ldc           #64                 // String No words found.\n
+       161: invokevirtual #70                 // Method java/io/PrintStream.print:(Ljava/lang/String;)V
+       164: getstatic     #62                 // Field java/lang/System.out:Ljava/io/PrintStream;
+       167: invokevirtual #72                 // Method java/io/PrintStream.flush:()V
+       170: return
+       171: new           #74                 // class java/util/ArrayList
+       174: dup
+       175: aload_3
+       176: invokevirtual #78                 // Method java/util/HashMap.entrySet:()Ljava/util/Set;
+       179: invokespecial #81                 // Method java/util/ArrayList."<init>":(Ljava/util/Collection;)V
+       182: astore        7
+       184: aload         7
+       186: new           #83                 // class ByCountThenWord
+       189: dup
+       190: invokespecial #84                 // Method ByCountThenWord."<init>":()V
+       193: invokestatic  #90                 // Method java/util/Collections.sort:(Ljava/util/List;Ljava/util/Comparator;)V
+       196: getstatic     #62                 // Field java/lang/System.out:Ljava/io/PrintStream;
+       199: new           #45                 // class java/lang/StringBuilder
+       202: dup
+       203: invokespecial #46                 // Method java/lang/StringBuilder."<init>":()V
+       206: ldc           #92                 // String Total words:
+       208: invokevirtual #95                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       211: iload         5
+       213: invokevirtual #98                 // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+       216: ldc           #100                // String , distinct:
+       218: invokevirtual #95                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       221: aload         7
+       223: invokevirtual #103                // Method java/util/ArrayList.size:()I
+       226: invokevirtual #98                 // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+       229: ldc           #105                // String \n
+       231: invokevirtual #95                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       234: invokevirtual #108                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       237: invokevirtual #70                 // Method java/io/PrintStream.print:(Ljava/lang/String;)V
+       240: aload         7
+       242: invokevirtual #103                // Method java/util/ArrayList.size:()I
+       245: istore        8
+       247: iload_1
+       248: iload         8
+       250: if_icmpge     256
+       253: iload_1
+       254: istore        8
+       256: iconst_0
+       257: istore        9
+       259: iload         9
+       261: iload         8
+       263: if_icmpge     351
+       266: aload         7
+       268: iload         9
+       270: invokevirtual #112                // Method java/util/ArrayList.get:(I)Ljava/lang/Object;
+       273: checkcast     #114                // class java/util/Map$Entry
+       276: astore        10
+       278: getstatic     #62                 // Field java/lang/System.out:Ljava/io/PrintStream;
+       281: new           #45                 // class java/lang/StringBuilder
+       284: dup
+       285: invokespecial #46                 // Method java/lang/StringBuilder."<init>":()V
+       288: iload         9
+       290: iconst_1
+       291: iadd
+       292: invokevirtual #98                 // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+       295: ldc           #116                // String .
+       297: invokevirtual #95                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       300: aload         10
+       302: invokeinterface #120,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+       307: checkcast     #12                 // class java/lang/String
+       310: invokevirtual #95                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       313: ldc           #122                // String  (
+       315: invokevirtual #95                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       318: aload         10
+       320: invokeinterface #125,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+       325: checkcast     #18                 // class java/lang/Integer
+       328: invokevirtual #128                // Method java/lang/Integer.intValue:()I
+       331: invokevirtual #98                 // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+       334: ldc           #130                // String )\n
+       336: invokevirtual #95                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       339: invokevirtual #108                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       342: invokevirtual #70                 // Method java/io/PrintStream.print:(Ljava/lang/String;)V
+       345: iinc          9, 1
+       348: goto          259
+       351: getstatic     #62                 // Field java/lang/System.out:Ljava/io/PrintStream;
+       354: invokevirtual #72                 // Method java/io/PrintStream.flush:()V
+       357: return
+      LineNumberTable:
+        line 6: 0
+        line 7: 1
+        line 8: 2
+        line 9: 3
+        line 10: 4
+        line 11: 7
+        line 12: 8
+        line 13: 9
+        line 14: 10
+        line 15: 13
+        line 16: 16
+        line 18: 17
+        line 19: 20
+        line 20: 21
+        line 21: 24
+        line 22: 25
+        line 23: 28
+        line 24: 30
+        line 25: 33
+        line 26: 36
+        line 27: 37
+        line 28: 40
+        line 29: 41
+        line 30: 44
+        line 31: 45
+        line 32: 48
+        line 33: 49
+        line 34: 52
+        line 35: 54
+        line 36: 55
+        line 37: 57
+        line 38: 58
+        line 40: 60
+        line 41: 61
+        line 42: 64
+        line 43: 66
+        line 44: 68
+        line 45: 71
+        line 46: 73
+        line 47: 75
+        line 48: 78
+        line 49: 80
+        line 50: 82
+        line 51: 85
+        line 52: 87
+        line 53: 89
+        line 54: 90
+        line 55: 93
+        line 56: 94
+        line 58: 97
+        line 59: 99
+        line 60: 101
+        line 61: 104
+        line 62: 106
+        line 63: 108
+        line 64: 111
+        line 65: 113
+        line 66: 115
+        line 67: 117
+        line 68: 118
+        line 69: 119
+        line 70: 122
+        line 71: 123
+        line 73: 126
+        line 74: 128
+        line 75: 130
+        line 76: 131
+        line 77: 134
+        line 78: 135
+        line 79: 137
+        line 81: 140
+        line 82: 142
+        line 83: 144
+        line 84: 145
+        line 85: 148
+        line 86: 149
+        line 87: 151
+        line 88: 153
+        line 89: 156
+        line 90: 159
+        line 91: 161
+        line 92: 164
+        line 93: 167
+        line 94: 170
+        line 97: 171
+        line 98: 174
+        line 99: 175
+        line 100: 176
+        line 101: 179
+        line 102: 182
+        line 103: 184
+        line 104: 186
+        line 105: 189
+        line 106: 190
+        line 107: 193
+        line 109: 196
+        line 110: 199
+        line 111: 202
+        line 112: 203
+        line 113: 206
+        line 114: 208
+        line 115: 211
+        line 116: 213
+        line 117: 216
+        line 118: 218
+        line 119: 221
+        line 120: 223
+        line 121: 226
+        line 122: 229
+        line 123: 231
+        line 124: 234
+        line 125: 237
+        line 127: 240
+        line 128: 242
+        line 129: 245
+        line 130: 247
+        line 131: 248
+        line 132: 250
+        line 133: 253
+        line 134: 254
+        line 136: 256
+        line 137: 257
+        line 139: 259
+        line 140: 261
+        line 141: 263
+        line 142: 266
+        line 143: 268
+        line 144: 270
+        line 145: 273
+        line 146: 276
+        line 147: 278
+        line 148: 281
+        line 149: 284
+        line 150: 285
+        line 151: 288
+        line 152: 290
+        line 153: 291
+        line 154: 292
+        line 155: 295
+        line 156: 297
+        line 157: 300
+        line 158: 302
+        line 159: 307
+        line 160: 310
+        line 161: 313
+        line 162: 315
+        line 163: 318
+        line 164: 320
+        line 165: 325
+        line 166: 328
+        line 167: 331
+        line 168: 334
+        line 169: 336
+        line 170: 339
+        line 171: 342
+        line 172: 345
+        line 173: 348
+        line 175: 351
+        line 176: 354
+        line 177: 357
+
+  public static int flush(java.lang.StringBuilder, java.util.HashMap);
+    descriptor: (Ljava/lang/StringBuilder;Ljava/util/HashMap;)I
+    flags: ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=4, locals=4, args_size=2
+         0: aload_0
+         1: invokevirtual #135                // Method java/lang/StringBuilder.length:()I
+         4: ifne          9
+         7: iconst_0
+         8: ireturn
+         9: aload_0
+        10: invokevirtual #108                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        13: astore_2
+        14: aload_0
+        15: iconst_0
+        16: invokevirtual #139                // Method java/lang/StringBuilder.setLength:(I)V
+        19: ldc           #141                // String  the a an and or of to in is it
+        21: new           #45                 // class java/lang/StringBuilder
+        24: dup
+        25: invokespecial #46                 // Method java/lang/StringBuilder."<init>":()V
+        28: ldc           #143                // String
+        30: invokevirtual #95                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        33: aload_2
+        34: invokevirtual #95                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        37: ldc           #143                // String
+        39: invokevirtual #95                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        42: invokevirtual #108                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        45: invokevirtual #146                // Method java/lang/String.indexOf:(Ljava/lang/String;)I
+        48: iflt          53
+        51: iconst_0
+        52: ireturn
+        53: aload_1
+        54: aload_2
+        55: invokevirtual #149                // Method java/util/HashMap.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        58: astore_3
+        59: aload_3
+        60: ifnonnull     75
+        63: aload_1
+        64: aload_2
+        65: iconst_1
+        66: invokestatic  #153                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+        69: invokevirtual #157                // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        72: pop
+        73: iconst_1
+        74: ireturn
+        75: aload_1
+        76: aload_2
+        77: aload_3
+        78: checkcast     #18                 // class java/lang/Integer
+        81: invokevirtual #128                // Method java/lang/Integer.intValue:()I
+        84: iconst_1
+        85: iadd
+        86: invokestatic  #153                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+        89: invokevirtual #157                // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        92: pop
+        93: iconst_1
+        94: ireturn
+      LineNumberTable:
+        line 182: 0
+        line 183: 1
+        line 184: 4
+        line 185: 7
+        line 186: 8
+        line 188: 9
+        line 189: 10
+        line 190: 13
+        line 191: 14
+        line 192: 15
+        line 193: 16
+        line 194: 19
+        line 195: 21
+        line 196: 24
+        line 197: 25
+        line 198: 28
+        line 199: 30
+        line 200: 33
+        line 201: 34
+        line 202: 37
+        line 203: 39
+        line 204: 42
+        line 205: 45
+        line 206: 48
+        line 207: 51
+        line 208: 52
+        line 210: 53
+        line 211: 54
+        line 212: 55
+        line 213: 58
+        line 214: 59
+        line 215: 60
+        line 216: 63
+        line 217: 64
+        line 218: 65
+        line 219: 66
+        line 220: 69
+        line 221: 72
+        line 222: 73
+        line 223: 74
+        line 225: 75
+        line 226: 76
+        line 227: 77
+        line 228: 78
+        line 229: 81
+        line 230: 84
+        line 231: 85
+        line 232: 86
+        line 233: 89
+        line 234: 92
+        line 235: 93
+        line 236: 94
+}
+SourceFile: "WordFrequencyReport.avm"

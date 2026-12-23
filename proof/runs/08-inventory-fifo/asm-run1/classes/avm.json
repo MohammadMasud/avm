@@ -1,0 +1,50 @@
+{
+  "avm": "0.1.0",
+  "name": "08-inventory-fifo",
+  "main_class": "FifoInventoryTracker",
+  "run": "java -cp proof/runs/08-inventory-fifo/asm-run1/classes FifoInventoryTracker",
+  "via": "direct bytecode (AVM-ASM)",
+  "requirement_sha256": "f04178dfd81e75ee0c33e35cb526504d432b0450d01414514ee9bfba17f53e88",
+  "summary": "Reads BUY/SELL transactions from standard input, tracks stock per SKU using FIFO lot costing with exact decimal money, prints a result line per transaction, and finishes with an alphabetical inventory valuation and total profit.",
+  "io_contract": "Invocation: `java FifoInventoryTracker` with no command-line arguments. Input is read from standard input until EOF, one transaction per line. Lines that are empty or contain only whitespace are ignored and produce no output. A valid line has exactly 4 whitespace-separated tokens. Token 1 is the keyword `BUY` or `SELL`, case-sensitive. Token 2 is the SKU, any non-whitespace text. Token 3 is the quantity, a positive whole number matching [0-9]+ with value >= 1. Token 4 is the money amount, matching [0-9]+(\\.[0-9]{1,2})?, so it is non-negative with at most two decimals. All money arithmetic is exact decimal arithmetic, never floating point. Every money value is printed with exactly two decimals, and negative values get a leading '-'. For `BUY <sku> <qty> <cost>`: append a lot (qty, unit cost) to the end of that SKU's FIFO queue and print `BOUGHT <sku> <qty> @ <cost formatted to 2 decimals>`. For `SELL <sku> <qty> <price>`: if the SKU's units in stock (0 if never bought) are fewer than qty, change nothing and print `REJECTED <sku>: only <units in stock> in stock`. Otherwise take units from the oldest lots first, partially consuming a lot when needed. revenue = qty * price. cost = sum over consumed lots of (units taken * lot unit cost). profit = revenue - cost. Print `SOLD <sku> <qty> revenue=<revenue> cost=<cost> profit=<profit>` and add profit to the running total. Any other non-empty line prints `INVALID <line>`, where <line> is the input line exactly as read without its line terminator. After EOF, print `INVENTORY`, then one line per SKU that has ever had a successful BUY, sorted by ordinal (lexicographic) string comparison: `<sku>: <units> units, value <sum of remaining units * lot unit cost>`. Then print `TOTAL PROFIT: <sum of all sale profits>`. Every output line ends with a newline. Exit code is always 0.",
+  "assumptions": [
+    "The program takes no command-line arguments; all input comes from standard input.",
+    "Keywords BUY and SELL are case-sensitive, and a valid line has exactly four whitespace-separated tokens. Anything else is INVALID.",
+    "A quantity of 0, a negative number, or a non-integer quantity makes the line INVALID.",
+    "A money amount must be a non-negative decimal with at most two fractional digits (for example 2, 1.5, 1.25). A value with more decimals, a sign, or non-numeric text makes the line INVALID. A zero amount is accepted.",
+    "The unit cost in the BOUGHT line is normalized to exactly two decimals (1.5 prints as 1.50).",
+    "SELL for a SKU that was never bought is REJECTED with 'only 0 in stock'. That SKU is not listed in INVENTORY unless it is later bought.",
+    "A SKU whose stock is fully sold is still listed in INVENTORY, as '0 units, value 0.00'.",
+    "The 'units' wording is used even for a quantity of 1 (no singular form).",
+    "INVALID echoes the original line verbatim, without its line terminator.",
+    "Alphabetical sorting uses plain ordinal string comparison (case-sensitive).",
+    "With no transactions, the output is just INVENTORY followed by TOTAL PROFIT: 0.00.",
+    "The exit code is 0 in all cases, including when there are invalid lines."
+  ],
+  "tests_source": "derived by analyst from requirement",
+  "tests_passed": 6,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": true,
+      "stage": null,
+      "tests_passed": 6,
+      "tests_total": 6
+    }
+  ],
+  "backend": "claude-cli",
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "llm_cost_usd": 0.3266,
+  "build_seconds": 114.8,
+  "classes": [
+    {
+      "file": "FifoInventoryTracker.class",
+      "bytes": 5306,
+      "sha256": "5d902fa112bedc41ded142f12b191f30a7749802d32191d80ebf40627def415f",
+      "class_version": "49.0"
+    }
+  ],
+  "trace": "proof/runs/08-inventory-fifo/asm-run1/trace/20261222-223220"
+}

@@ -1,0 +1,11 @@
+AVM build: 02-shipping-cost  (via java, backend claude-cli)
+[1/5] analyzing requirement
+    analyze-1: 15s, $0.045
+      main class ParcelShippingCost, 8 acceptance tests (derived by analyst from requirement)
+[2/5] generating Java (attempt 1)
+    generate: 8s, $0.038
+[3/5] compiling
+[4/5] running 8 tests on the JVM
+      -> PASS (8/8 tests)
+done: 1 class file(s) in proof/runs/02-shipping-cost/java-run1/classes (1 attempt(s), 25s)
+run it with:  java -cp proof/runs/02-shipping-cost/java-run1/classes ParcelShippingCost

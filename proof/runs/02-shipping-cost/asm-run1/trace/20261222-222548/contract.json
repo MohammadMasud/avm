@@ -1,0 +1,108 @@
+{
+  "main_class": "ParcelShippingCost",
+  "summary": "Calculates the shipping cost of one parcel from its weight in kilograms and its destination zone (A, B or C), charging a base price for the first kilogram plus a per-kilogram rate for each additional started kilogram.",
+  "io_contract": "Input: exactly two command-line arguments, args[0] = weight in kilograms (decimal number using '.' as the decimal separator, e.g. 2.5) and args[1] = destination zone (A, B or C, case-insensitive). Standard input is not used.\n\nPricing: billable kg = weight rounded up to the next whole kilogram (minimum 1). Cost = base + (billable kg - 1) * additional rate. Zone A: base 5.00, additional 1.50. Zone B: base 8.00, additional 2.25. Zone C: base 12.00, additional 3.00.\n\nSuccess: print exactly one line `Shipping cost: $<amount>` to standard output, where <amount> has exactly two decimals and no thousands separator. Exit code 0.\n\nErrors: print exactly one line to standard output and exit with code 1. Checks run in this order:\n1. Argument count is not exactly 2: `ERROR: usage: <weight> <zone>` (printed literally).\n2. Weight is not a parseable number, or is <= 0: `ERROR: invalid weight`.\n3. Weight > 30: `ERROR: parcel too heavy (max 30 kg)`.\n4. Zone is not A/B/C (case-insensitive): `ERROR: unknown zone <zone exactly as given>`.\nThe weight is checked before the zone.",
+  "assumptions": [
+    "Error messages are printed to standard output, not standard error, because the requirement says only 'print the message'.",
+    "The argument-count check happens first, before any weight or zone validation.",
+    "The usage message is printed literally as `ERROR: usage: <weight> <zone>`, including the angle-bracket placeholders.",
+    "Weights above 0 and up to 1 kg (e.g. 0.5) round up to 1 billable kg and pay the base price only.",
+    "Exactly 30 kg is allowed. Only weights strictly greater than 30 are too heavy.",
+    "Non-finite values such as NaN or Infinity, and values that cannot be parsed as a decimal number, are treated as invalid weights.",
+    "The unknown-zone message echoes the zone argument exactly as the user typed it, without changing its case.",
+    "The zone must match a single letter A, B or C, ignoring case. Leading and trailing whitespace is not trimmed.",
+    "Amounts are calculated with exact decimal arithmetic. All results are naturally exact to two decimals, so no rounding ambiguity arises."
+  ],
+  "tests": [
+    {
+      "name": "example_1_2kg_zone_b_rounds_up",
+      "args": [
+        "1.2",
+        "B"
+      ],
+      "stdin": "",
+      "expected_stdout": "Shipping cost: $10.25\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "exactly_1kg_zone_a_base_only",
+      "args": [
+        "1.0",
+        "A"
+      ],
+      "stdin": "",
+      "expected_stdout": "Shipping cost: $5.00\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "lowercase_zone_c_2_5kg",
+      "args": [
+        "2.5",
+        "c"
+      ],
+      "stdin": "",
+      "expected_stdout": "Shipping cost: $18.00\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "max_weight_30kg_zone_a",
+      "args": [
+        "30",
+        "A"
+      ],
+      "stdin": "",
+      "expected_stdout": "Shipping cost: $48.50\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "too_heavy",
+      "args": [
+        "30.5",
+        "B"
+      ],
+      "stdin": "",
+      "expected_stdout": "ERROR: parcel too heavy (max 30 kg)\n",
+      "expected_exit": 1
+    },
+    {
+      "name": "zero_weight_checked_before_bad_zone",
+      "args": [
+        "0",
+        "X"
+      ],
+      "stdin": "",
+      "expected_stdout": "ERROR: invalid weight\n",
+      "expected_exit": 1
+    },
+    {
+      "name": "non_numeric_weight",
+      "args": [
+        "abc",
+        "A"
+      ],
+      "stdin": "",
+      "expected_stdout": "ERROR: invalid weight\n",
+      "expected_exit": 1
+    },
+    {
+      "name": "unknown_zone",
+      "args": [
+        "2",
+        "d"
+      ],
+      "stdin": "",
+      "expected_stdout": "ERROR: unknown zone d\n",
+      "expected_exit": 1
+    },
+    {
+      "name": "wrong_argument_count",
+      "args": [
+        "2.5"
+      ],
+      "stdin": "",
+      "expected_stdout": "ERROR: usage: <weight> <zone>\n",
+      "expected_exit": 1
+    }
+  ],
+  "tests_source": "derived by analyst from requirement"
+}

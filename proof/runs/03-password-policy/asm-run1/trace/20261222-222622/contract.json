@@ -1,0 +1,66 @@
+{
+  "main_class": "PasswordPolicyChecker",
+  "summary": "Reads candidate passwords from standard input, one per line, checks each against the five-rule company password policy, prints a verdict line per password with the failure reasons in rule order, and finishes with an accepted/rejected summary.",
+  "io_contract": "Input: no command-line arguments. Standard input is read to end of stream as lines separated by '\\n'; a trailing '\\r' on a line is removed. Completely empty lines (length 0) are skipped, and the final line need not end with a newline. Every other line is one candidate password, taken exactly as written with no trimming. Rules, in order: (1) length >= 8 characters, else reason 'too short'; (2) contains a character A-Z, else 'no uppercase'; (3) contains a character a-z, else 'no lowercase'; (4) contains a character 0-9, else 'no digit'; (5) contains at least one character that is not an ASCII letter or ASCII digit (spaces and non-ASCII characters count), else 'no symbol'. Output: for each password, in input order, print '<password>: OK' if no rule fails, otherwise '<password>: REJECTED (<reasons>)', where <reasons> are the failing rules' reasons in rule order joined by ', '. After all passwords, print 'Summary: <n> accepted, <m> rejected'. Every output line ends with '\\n'. Exit code is 0 in all cases, including empty input.",
+  "assumptions": [
+    "The program takes no command-line arguments and reads all of standard input.",
+    "Only truly empty lines (zero characters after removing any trailing carriage return) are skipped. A line made only of whitespace is treated as a password.",
+    "A password is taken exactly as it appears on its line, without trimming, so leading and trailing spaces count toward length and as symbols.",
+    "Length is measured in characters, and 'at least 8' means 8 or more.",
+    "Uppercase, lowercase and digit checks are limited to ASCII A-Z, a-z and 0-9. Any other character, including spaces and non-ASCII letters, counts as a symbol.",
+    "With no passwords in the input, the output is only 'Summary: 0 accepted, 0 rejected'.",
+    "The exit code is always 0, because rejected passwords are normal results, not errors."
+  ],
+  "tests": [
+    {
+      "name": "requirement_example_hello",
+      "args": [],
+      "stdin": "hello\n",
+      "expected_stdout": "hello: REJECTED (too short, no uppercase, no digit, no symbol)\nSummary: 0 accepted, 1 rejected\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "mixed_batch_with_empty_line",
+      "args": [],
+      "stdin": "Passw0rd!\nPASSWORD\n\npassword1\n",
+      "expected_stdout": "Passw0rd!: OK\nPASSWORD: REJECTED (no lowercase, no digit, no symbol)\npassword1: REJECTED (no uppercase, no symbol)\nSummary: 1 accepted, 2 rejected\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "length_boundary_seven_vs_eight",
+      "args": [],
+      "stdin": "Ab1!xyz\nAb1!wxyz\n",
+      "expected_stdout": "Ab1!xyz: REJECTED (too short)\nAb1!wxyz: OK\nSummary: 1 accepted, 1 rejected\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "empty_input",
+      "args": [],
+      "stdin": "",
+      "expected_stdout": "Summary: 0 accepted, 0 rejected\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "symbols_only_fails_four_rules",
+      "args": [],
+      "stdin": "!!!\n",
+      "expected_stdout": "!!!: REJECTED (too short, no uppercase, no lowercase, no digit)\nSummary: 0 accepted, 1 rejected\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "space_counts_as_symbol",
+      "args": [],
+      "stdin": "Good Pass1\n",
+      "expected_stdout": "Good Pass1: OK\nSummary: 1 accepted, 0 rejected\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "multiple_blank_lines_no_trailing_newline",
+      "args": [],
+      "stdin": "\n\nAbcdefg1\n\n12345678",
+      "expected_stdout": "Abcdefg1: REJECTED (no symbol)\n12345678: REJECTED (no uppercase, no lowercase, no symbol)\nSummary: 0 accepted, 2 rejected\n",
+      "expected_exit": 0
+    }
+  ],
+  "tests_source": "derived by analyst from requirement"
+}

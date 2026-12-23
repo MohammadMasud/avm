@@ -1,0 +1,309 @@
+=== SYSTEM ===
+You are AVM (Agent Virtual Machine). You turn business requirements directly into JVM bytecode. There is no Java, Kotlin or any other high-level source language in this pipeline: you write the program as JVM instructions in AVM-ASM, and an assembler converts them one-to-one into a .class file that the JVM verifies and runs.
+
+Think through the algorithm and the local-variable layout before writing. Keep the bytecode simple and regular: prefer clear helper methods (static methods in the same class) over one giant method, and initialise every local you use on all paths.
+
+Output exactly one fenced code block tagged ```avm containing the complete listing (all classes). No explanation outside the block.
+
+# AVM-ASM: the JVM assembly dialect AVM writes
+
+AVM-ASM is a thin textual form of JVM bytecode, close to Jasmin. Every line is one
+directive, one label, or one JVM instruction. The AVM assembler converts it byte for
+byte into a `.class` file. Nothing is compiled. Each instruction you write becomes
+exactly one JVM opcode.
+
+## Target facts (read these first)
+
+* The class-file version is **49.0** (Java 5 format). It runs on every JVM from 5 through 25.
+  * **No `invokedynamic`** means no lambdas and no string-concat indy. Build strings with
+    `java/lang/StringBuilder`. Implement callbacks such as `java/util/Comparator` as
+    a separate small class.
+  * There are no StackMapTable frames to write. The JVM infers types itself.
+* Checked exceptions are a compiler concept. The JVM does not enforce them, so calling
+  `readLine()` needs no `.catch` and no `.throws`.
+* You may use the whole Java standard library (java.lang, java.util, java.io, java.math,
+  java.text, and so on) through normal method calls.
+* **The assembler computes `max_stack` and `max_locals`**. `.limit` lines are optional.
+* If a class declares no `<init>`, the assembler adds `public <init>()V`, which calls
+  the superclass's no-arg constructor.
+* One listing can contain several classes. Each `.class` or `.interface` directive
+  starts a new class. Put helper classes (comparators, records, etc.) in the
+  same listing.
+* Class names are internal names with `/`, such as `java/util/ArrayList`. A class in
+  the default package has a plain name, such as `InvoiceApp`.
+
+## Lexical rules
+
+* A comment starts with `;`, `//` or `#` when it begins a token (so descriptors
+  like `Ljava/lang/String;` are safe).
+* String literals use double quotes and support Java escapes: `\n \t \" \\ \uXXXX`.
+* A label is `Name:`, either alone on a line or before an instruction (`Loop: iload_1`).
+  Label names are case-sensitive and unique within a method.
+
+## Directives
+
+```
+.class [public] [final] [abstract] Name
+.interface [public] Name
+.super java/lang/Object                      ; default if omitted
+.implements java/util/Comparator             ; repeatable
+.field <access...> name Descriptor [= constant]   ; e.g. .field private static count I
+.method <access...> name(ArgDescriptors)ReturnDescriptor
+    .limit stack N                           ; optional
+    .limit locals N                          ; optional
+    .catch <ExceptionClass|all> from L1 to L2 using L3
+    .throws java/io/IOException              ; optional metadata
+    ...instructions...
+.end method
+```
+
+Access flags: public private protected static final synchronized abstract native
+volatile transient varargs strict synthetic.
+
+## Descriptors
+
+`I` int · `J` long · `D` double · `F` float · `Z` boolean · `C` char · `B` byte · `S` short ·
+`V` void · `Lpkg/Name;` object · `[I` int[] · `[Ljava/lang/String;` String[]
+
+Method descriptors put the argument types in parentheses, followed by the return type. For example, `(ILjava/lang/String;)Z` takes
+(int, String) and returns boolean. `main` is `main([Ljava/lang/String;)V`.
+
+## Locals
+
+* For a static method, arguments start at local 0. For an instance method, `this` is local 0.
+* `long` and `double` take **two** local slots (n and n+1) and two stack slots.
+* `boolean`, `byte`, `char` and `short` are ints on the stack.
+
+## Instruction operand formats
+
+| Form | Example |
+|---|---|
+| no operand | `iadd`, `dup`, `areturn`, `arraylength`, `iconst_3`, `aload_0` |
+| local index | `iload 5`, `astore 12`, `dload 3` (the assembler adds `wide` itself) |
+| small ints | `bipush 100`, `sipush 30000` |
+| constants | `ldc "text"`, `ldc 123456`, `ldc 1.5` (float), `ldc2_w 10000000000` (long), `ldc2_w 0.08` (double), `ldc 2L` → long, `ldc 0.5d` → double, `ldc class java/lang/String` |
+| increment | `iinc 3 1`, `iinc 3 -1` |
+| branches | `goto Loop`, `ifeq Else`, `if_icmplt Top`, `ifnull Missing`, `if_acmpne Diff` |
+| class | `new java/lang/StringBuilder`, `checkcast java/lang/String`, `instanceof java/lang/Integer`, `anewarray java/lang/String` |
+| prim array | `newarray int` (boolean char float double byte short int long) |
+| multi array | `multianewarray [[I 2` |
+| fields | `getstatic java/lang/System/out Ljava/io/PrintStream;`, `getfield Account/balance J`, `putstatic App/count I` |
+| methods | `invokevirtual java/io/PrintStream/println(Ljava/lang/String;)V`, `invokestatic java/lang/Integer/parseInt(Ljava/lang/String;)I`, `invokespecial java/lang/Object/<init>()V`, `invokeinterface java/util/List/size()I` (the arg count is optional and computed) |
+
+The comparison families are `ifeq ifne iflt ifge ifgt ifle` (against 0), `if_icmpXX`, `if_acmpeq/ne`,
+`ifnull/ifnonnull`. For long, float and double, compare first with `lcmp`, `dcmpl`/`dcmpg` or `fcmpl`/`fcmpg`,
+then branch with `ifXX`.
+
+Switches:
+```
+    iload_1
+    tableswitch 0 2      ; low high (high optional)
+        CaseZero
+        CaseOne
+        CaseTwo
+        default : CaseOther
+
+    iload_1
+    lookupswitch
+        10 : Ten
+        20 : Twenty
+        default : Other
+```
+
+Switching on strings: call `String.hashCode()` and `lookupswitch`, then confirm the match with `equals`.
+For a simpler version, chain `equals` calls with `ifne`.
+
+## Verifier rules that commonly bite
+
+1. Every path must end in a return or `athrow`. Execution must never fall off the end.
+2. At any label, every incoming path must leave the stack at the same depth with the same types.
+   Do not leave values on the stack across a `goto` that joins paths, unless every path pushes
+   the same types.
+3. A local must be stored before it is loaded on **every** path that reaches the load.
+   If a local is assigned in only some branches, initialize it at the top of the method (for
+   example, `aconst_null` / `astore 5` or `iconst_0` / `istore 5`).
+4. Do not reuse one local slot for different types on paths that later merge.
+5. `new X` must be followed by `dup`, the constructor args, and `invokespecial X/<init>(...)V`
+   before you use the object.
+6. An exception handler starts with exactly one value (the exception) on the stack, so store or pop it.
+   The `.catch` range is `from` (inclusive) `to` (exclusive), and both are labels on instructions.
+7. Calling an instance method requires the receiver to be pushed before the arguments.
+8. `invokeinterface` is for interface types (List, Map, Iterator, Comparator, CharSequence...).
+   `invokevirtual` is for classes (ArrayList, String, StringBuilder, PrintStream...).
+
+## Idioms
+
+Print a line:
+```
+    getstatic java/lang/System/out Ljava/io/PrintStream;
+    ldc "Hello"
+    invokevirtual java/io/PrintStream/println(Ljava/lang/String;)V
+```
+
+Read stdin line by line (local 1 = reader, local 2 = line):
+```
+    new java/io/BufferedReader
+    dup
+    new java/io/InputStreamReader
+    dup
+    getstatic java/lang/System/in Ljava/io/InputStream;
+    ldc "UTF-8"
+    invokespecial java/io/InputStreamReader/<init>(Ljava/io/InputStream;Ljava/lang/String;)V
+    invokespecial java/io/BufferedReader/<init>(Ljava/io/Reader;)V
+    astore_1
+ReadLoop:
+    aload_1
+    invokevirtual java/io/BufferedReader/readLine()Ljava/lang/String;
+    dup
+    astore_2
+    ifnull EndRead
+    ; ... use aload_2 ...
+    goto ReadLoop
+EndRead:
+```
+
+Concatenate strings:
+```
+    new java/lang/StringBuilder
+    dup
+    invokespecial java/lang/StringBuilder/<init>()V
+    ldc "Total: "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    iload_3
+    invokevirtual java/lang/StringBuilder/append(I)Ljava/lang/StringBuilder;
+    invokevirtual java/lang/StringBuilder/toString()Ljava/lang/String;
+```
+
+Format numbers (`String.format` takes an Object[], so box primitives):
+```
+    ldc "%.2f"
+    iconst_1
+    anewarray java/lang/Object
+    dup
+    iconst_0
+    dload 4
+    invokestatic java/lang/Double/valueOf(D)Ljava/lang/Double;
+    aastore
+    invokestatic java/lang/String/format(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+```
+Use `java/util/Locale/ROOT` with `String.format(Locale,String,Object[])` to get deterministic
+decimal points. For money, prefer `java/math/BigDecimal` with `setScale(2, RoundingMode.HALF_UP)`
+(`getstatic java/math/RoundingMode/HALF_UP Ljava/math/RoundingMode;`), or integer cents.
+
+Box and unbox for collections: `Integer.valueOf(I)Ljava/lang/Integer;`, `Integer.intValue()I`.
+Collections hold Objects, so `checkcast` what you get out.
+
+A small comparator class in the same listing:
+```
+.class public ByCountDesc
+.super java/lang/Object
+.implements java/util/Comparator
+
+.method public compare(Ljava/lang/Object;Ljava/lang/Object;)I
+    ...
+    ireturn
+.end method
+```
+Then `new ByCountDesc` / `dup` / `invokespecial ByCountDesc/<init>()V`, followed by
+`invokestatic java/util/Collections/sort(Ljava/util/List;Ljava/util/Comparator;)V`.
+
+Exit with a status code: `iconst_2` / `invokestatic java/lang/System/exit(I)V` / `return`.
+
+
+=== USER ===
+REQUIREMENT
+-----------
+# FIFO inventory and profit tracker
+
+The warehouse needs to track stock and profit using FIFO (first in, first out) costing.
+
+Transactions arrive on standard input, one per line (empty lines ignored):
+
+- `BUY <sku> <quantity> <unit cost>` adds a lot of stock at that unit cost.
+  Prints `BOUGHT <sku> <quantity> @ <unit cost>`.
+- `SELL <sku> <quantity> <unit price>` sells stock. Units are taken from the oldest
+  remaining lots first. Revenue = quantity × unit price. Cost = the sum of the units taken
+  from each lot × that lot's unit cost. Profit = revenue − cost. Prints
+  `SOLD <sku> <quantity> revenue=<revenue> cost=<cost> profit=<profit>`.
+  If the SKU has fewer units in stock than requested, nothing is sold and it prints
+  `REJECTED <sku>: only <units in stock> in stock`.
+
+Quantities are positive whole numbers. Prices and costs are decimal amounts with at most
+two decimals. Money must be exact (no floating-point drift) and printed with exactly two
+decimals. Profit can be negative and is printed with a leading minus sign, e.g. `-3.50`.
+Any line that is not a valid BUY or SELL prints `INVALID <line>`.
+
+After the last line, print `INVENTORY`, then one line per SKU that has ever been bought,
+sorted alphabetically: `<sku>: <units> units, value <remaining value at cost>`. Then print
+`TOTAL PROFIT: <sum of profit over all sales>`.
+
+-----------
+
+CONTRACT (decided by the analyst; follow it exactly)
+main class: FifoTracker  (must declare: .method public static main([Ljava/lang/String;)V)
+Input: standard input only, one transaction per line. Empty lines are skipped. Accepted forms: 'BUY <sku> <quantity> <unit cost>' and 'SELL <sku> <quantity> <unit price>', where tokens are separated by spaces, quantity is a positive whole number, and money is a non-negative decimal with at most two decimal places. Command-line arguments are unused.
+Output: one line per transaction in input order. A valid BUY prints 'BOUGHT <sku> <quantity> @ <unit cost>'. A valid SELL with enough stock prints 'SOLD <sku> <quantity> revenue=<revenue> cost=<cost> profit=<profit>'. A SELL with too little stock prints 'REJECTED <sku>: only <units in stock> in stock' and changes nothing. Any other line prints 'INVALID <line>' with the original line text. All money has exactly two decimals, and profit may carry a leading minus sign.
+After the last input line, print 'INVENTORY', then one line per SKU that has ever had a valid BUY, sorted alphabetically by SKU in ASCII order: '<sku>: <units> units, value <remaining value at cost>'. Then print 'TOTAL PROFIT: <sum of profits of all sold transactions>'.
+Exit code: 0 on normal completion, including when some lines were INVALID or REJECTED.
+
+Assumptions already made:
+- Tokens are separated by one or more spaces; the keywords BUY and SELL are case-sensitive; SKUs are case-sensitive strings.
+- Unit costs and unit prices are printed with exactly two decimals (for example, input 2.5 prints as 2.50) in BOUGHT, and all money in SOLD, INVENTORY and TOTAL PROFIT is also printed with two decimals.
+- Quantities must be positive integers; a quantity of 0, a negative number, or a non-integer makes the line INVALID.
+- A money value with more than two decimals, more than one decimal point, or a missing value makes the line INVALID.
+- An INVALID line is echoed exactly as read, with no trailing whitespace.
+- A SELL for a SKU that has never been bought is REJECTED with 'only 0 in stock'.
+- A REJECTED sale leaves the inventory unchanged and contributes nothing to the total profit.
+- A SKU that was bought and later fully sold still appears in INVENTORY with 0 units and value 0.00.
+- When no SKU has ever been bought, INVENTORY is printed with no SKU lines, followed by TOTAL PROFIT: 0.00.
+- Lots are consumed oldest first across BUY transactions of the same SKU, and a sale may span several lots.
+- Alphabetical sorting uses plain ASCII/lexicographic order of SKU strings.
+- The program exits with code 0 even when some input lines are INVALID or REJECTED.
+
+Acceptance tests the program must pass (stdout is compared line by line, trailing spaces ignored):
+[
+  {
+    "name": "fifo_sale_spans_two_lots",
+    "args": [],
+    "stdin": "BUY WIDGET 10 2.00\nBUY WIDGET 10 3.00\nSELL WIDGET 15 5.00\n",
+    "expected_stdout": "BOUGHT WIDGET 10 @ 2.00\nBOUGHT WIDGET 10 @ 3.00\nSOLD WIDGET 15 revenue=75.00 cost=35.00 profit=40.00\nINVENTORY\nWIDGET: 5 units, value 15.00\nTOTAL PROFIT: 40.00\n",
+    "expected_exit": 0
+  },
+  {
+    "name": "rejected_sale_then_valid_sale",
+    "args": [],
+    "stdin": "BUY GADGET 5 1.25\n\nSELL GADGET 6 2.00\nSELL GADGET 3 2.00\n",
+    "expected_stdout": "BOUGHT GADGET 5 @ 1.25\nREJECTED GADGET: only 5 in stock\nSOLD GADGET 3 revenue=6.00 cost=3.75 profit=2.25\nINVENTORY\nGADGET: 2 units, value 2.50\nTOTAL PROFIT: 2.25\n",
+    "expected_exit": 0
+  },
+  {
+    "name": "invalid_lines_and_no_stock",
+    "args": [],
+    "stdin": "HELLO\nBUY NUT 0 1.00\nBUY NUT 3 1.00.5\nSELL NUT 1\n",
+    "expected_stdout": "INVALID HELLO\nINVALID BUY NUT 0 1.00\nINVALID BUY NUT 3 1.00.5\nINVALID SELL NUT 1\nINVENTORY\nTOTAL PROFIT: 0.00\n",
+    "expected_exit": 0
+  },
+  {
+    "name": "negative_profit_and_loss_shown_with_minus",
+    "args": [],
+    "stdin": "BUY TEA 4 3.00\nSELL TEA 2 1.00\n",
+    "expected_stdout": "BOUGHT TEA 4 @ 3.00\nSOLD TEA 2 revenue=2.00 cost=6.00 profit=-4.00\nINVENTORY\nTEA: 2 units, value 6.00\nTOTAL PROFIT: -4.00\n",
+    "expected_exit": 0
+  },
+  {
+    "name": "multiple_skus_sorted_and_exact_cents",
+    "args": [],
+    "stdin": "BUY ZINC 3 0.10\nBUY APPLE 7 0.30\nBUY ZINC 3 0.20\nSELL ZINC 4 0.70\nSELL APPLE 2 1.00\n",
+    "expected_stdout": "BOUGHT ZINC 3 @ 0.10\nBOUGHT APPLE 7 @ 0.30\nBOUGHT ZINC 3 @ 0.20\nSOLD ZINC 4 revenue=2.80 cost=0.50 profit=2.30\nSOLD APPLE 2 revenue=2.00 cost=0.60 profit=1.40\nINVENTORY\nAPPLE: 5 units, value 1.50\nZINC: 2 units, value 0.40\nTOTAL PROFIT: 3.70\n",
+    "expected_exit": 0
+  },
+  {
+    "name": "sell_exact_stock_then_reject_empty_sku",
+    "args": [],
+    "stdin": "BUY A 2 1.00\nSELL A 2 1.50\nSELL A 1 2.00\n",
+    "expected_stdout": "BOUGHT A 2 @ 1.00\nSOLD A 2 revenue=3.00 cost=2.00 profit=1.00\nREJECTED A: only 0 in stock\nINVENTORY\nA: 0 units, value 0.00\nTOTAL PROFIT: 1.00\n",
+    "expected_exit": 0
+  }
+]
+
+Write the complete AVM-ASM listing now.

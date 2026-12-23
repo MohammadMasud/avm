@@ -1,0 +1,64 @@
+```json
+{
+  "main_class": "BankLedger",
+  "summary": "A command-line ledger that reads banking commands from standard input, applies them with exact cent-based arithmetic, reports each result or error, and prints sorted final balances at the end.",
+  "io_contract": "Input: no command-line arguments are used. Standard input contains commands, one per line, split on single spaces. Lines that are empty are ignored. Output: standard output, UTF-8, every line terminated by \\n. Each command prints exactly one line on success or on error, as specified by the requirement. Amounts are always printed with exactly two decimals (e.g. 100 -> 100.00, 0.1 -> 0.10). After end of input, print '--- Final balances ---' then one line '<account>: <balance>' per account sorted by account name using case-sensitive ordering (uppercase letters sort before lowercase, as in String natural order). If no accounts exist, only the header line is printed. Errors are printed to standard output, not standard error. Exit code: 0 on normal completion, including when individual commands fail. Non-zero is used only for unexpected internal failures, which the tests do not exercise.",
+  "assumptions": [
+    "Command words are case-sensitive; only the uppercase words OPEN, DEPOSIT, WITHDRAW, TRANSFER and BALANCE are recognised. Any other word, such as 'open', is an invalid command.",
+    "A valid amount matches the pattern digits with an optional fractional part of one or two digits (e.g. 5, 5.0, 5.00). Forms with a leading plus sign, a leading decimal point (.5), a thousands separator, or more than two decimals (10.005) are not valid numbers and produce 'Error: amount must be positive' under rule 3.",
+    "An amount of zero or any negative value fails rule 3 with the same error message.",
+    "Check order for OPEN is: wrong word count, then account already exists (rule 2), then amount (rule 3). For DEPOSIT, WITHDRAW and BALANCE, the account must exist (rule 2) before the amount is checked (rule 3). For TRANSFER, the source account is checked first, then the destination account, then the amount.",
+    "A WITHDRAW or TRANSFER is rejected with 'insufficient funds' only if the amount is strictly greater than the current balance; withdrawing or transferring exactly the balance is allowed and leaves a balance of 0.00.",
+    "An account whose balance reaches 0.00 still exists and is listed in the final balances.",
+    "Amounts echoed in the success messages (Opened, Deposited, Withdrew, Transferred) are printed in the two-decimal format, not as typed by the user.",
+    "Account names are any non-empty token without spaces and are case-sensitive, so 'Alice' and 'alice' are different accounts.",
+    "A line with extra spaces or with a trailing carriage return is handled as follows: trailing carriage returns are stripped, and any other line is split exactly on single spaces, so extra spaces create empty words and the line is an invalid command.",
+    "Balances are held as exact integer cents or BigDecimal values, so no floating-point rounding error can occur.",
+    "There is no upper limit on the size of an amount or balance beyond what exact decimal arithmetic can hold."
+  ],
+  "tests": [
+    {
+      "name": "open_deposit_withdraw_balance",
+      "args": [],
+      "stdin": "OPEN alice 100\nDEPOSIT alice 50.5\nWITHDRAW alice 20.25\nBALANCE alice\n",
+      "expected_stdout": "Opened alice with 100.00\nDeposited 50.50 to alice. Balance: 150.50\nWithdrew 20.25 from alice. Balance: 130.25\nalice: 130.25\n--- Final balances ---\nalice: 130.25\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "transfer_and_case_sensitive_sort",
+      "args": [],
+      "stdin": "OPEN bob 10\nOPEN Alice 5\nTRANSFER bob Alice 2.5\n",
+      "expected_stdout": "Opened bob with 10.00\nOpened Alice with 5.00\nTransferred 2.50 from bob to Alice\n--- Final balances ---\nAlice: 7.50\nbob: 7.50\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "error_rules_in_order",
+      "args": [],
+      "stdin": "OPEN dave 20\nOPEN dave 30\nWITHDRAW dave 25\nWITHDRAW erin 1\nDEPOSIT dave -5\nDEPOSIT dave abc\nFOO dave 1\nDEPOSIT dave 0\nBALANCE dave\n",
+      "expected_stdout": "Opened dave with 20.00\nError: account dave already exists\nError: insufficient funds in dave\nError: unknown account erin\nError: amount must be positive\nError: amount must be positive\nError: invalid command\nError: amount must be positive\ndave: 20.00\n--- Final balances ---\ndave: 20.00\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "transfer_unknown_and_insufficient",
+      "args": [],
+      "stdin": "OPEN x 10\nOPEN y 10\nTRANSFER x y 15\nTRANSFER x z 1\nTRANSFER q z 1\nTRANSFER x y 10\n",
+      "expected_stdout": "Opened x with 10.00\nOpened y with 10.00\nError: insufficient funds in x\nError: unknown account z\nError: unknown account q\nTransferred 10.00 from x to y\n--- Final balances ---\nx: 0.00\ny: 20.00\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "exact_decimal_and_blank_lines",
+      "args": [],
+      "stdin": "OPEN m 0.1\n\nDEPOSIT m 0.2\nDEPOSIT m 10.005\nOPEN n 0.00\nBALANCE m\n",
+      "expected_stdout": "Opened m with 0.10\nDeposited 0.20 to m. Balance: 0.30\nError: amount must be positive\nError: amount must be positive\nm: 0.30\n--- Final balances ---\nm: 0.30\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "no_commands_prints_only_header",
+      "args": [],
+      "stdin": "",
+      "expected_stdout": "--- Final balances ---\n",
+      "expected_exit": 0
+    }
+  ]
+}
+```

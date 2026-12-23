@@ -1,0 +1,720 @@
+Classfile proof/runs/07-loan-schedule/java-run1/classes/LoanAmortizationSchedule.class
+  Last modified Dec 22, 2026; size 3974 bytes
+  MD5 checksum 5835000e072409a15f7a391e31723e38
+  Compiled from "LoanAmortizationSchedule.java"
+public class LoanAmortizationSchedule
+  minor version: 0
+  major version: 52
+  flags: ACC_PUBLIC, ACC_SUPER
+Constant pool:
+    #1 = Methodref          #66.#100      // java/lang/Object."<init>":()V
+    #2 = Methodref          #65.#101      // LoanAmortizationSchedule.run:([Ljava/lang/String;)Ljava/lang/String;
+    #3 = Class              #102          // java/lang/IllegalArgumentException
+    #4 = Fieldref           #103.#104     // java/lang/System.out:Ljava/io/PrintStream;
+    #5 = String             #105          // ERROR: invalid input\n
+    #6 = Methodref          #106.#107     // java/io/PrintStream.print:(Ljava/lang/String;)V
+    #7 = Methodref          #106.#108     // java/io/PrintStream.flush:()V
+    #8 = Methodref          #103.#109     // java/lang/System.exit:(I)V
+    #9 = String             #110          // argument count
+   #10 = Methodref          #3.#111       // java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;)V
+   #11 = Methodref          #65.#112      // LoanAmortizationSchedule.parseDecimal:(Ljava/lang/String;)Ljava/math/BigDecimal;
+   #12 = Fieldref           #113.#114     // java/math/RoundingMode.HALF_UP:Ljava/math/RoundingMode;
+   #13 = Methodref          #18.#115      // java/math/BigDecimal.setScale:(ILjava/math/RoundingMode;)Ljava/math/BigDecimal;
+   #14 = Methodref          #65.#116      // LoanAmortizationSchedule.parseMonths:(Ljava/lang/String;)I
+   #15 = Methodref          #18.#117      // java/math/BigDecimal.signum:()I
+   #16 = String             #118          // out of range
+   #17 = Methodref          #65.#119      // LoanAmortizationSchedule.regularPayment:(Ljava/math/BigDecimal;Ljava/math/BigDecimal;I)Ljava/math/BigDecimal;
+   #18 = Class              #120          // java/math/BigDecimal
+   #19 = String             #121          // 0.00
+   #20 = Methodref          #18.#111      // java/math/BigDecimal."<init>":(Ljava/lang/String;)V
+   #21 = Class              #122          // java/lang/StringBuilder
+   #22 = Methodref          #21.#100      // java/lang/StringBuilder."<init>":()V
+   #23 = String             #123          // Month,Payment,Interest,Principal,Balance\n
+   #24 = Methodref          #21.#124      // java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+   #25 = Methodref          #18.#125      // java/math/BigDecimal.multiply:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+   #26 = Fieldref           #65.#126      // LoanAmortizationSchedule.TWELVE_HUNDRED:Ljava/math/BigDecimal;
+   #27 = Methodref          #18.#127      // java/math/BigDecimal.divide:(Ljava/math/BigDecimal;ILjava/math/RoundingMode;)Ljava/math/BigDecimal;
+   #28 = Methodref          #18.#128      // java/math/BigDecimal.add:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+   #29 = Methodref          #18.#129      // java/math/BigDecimal.subtract:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+   #30 = Methodref          #21.#130      // java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+   #31 = Methodref          #21.#131      // java/lang/StringBuilder.append:(C)Ljava/lang/StringBuilder;
+   #32 = Methodref          #65.#132      // LoanAmortizationSchedule.money:(Ljava/math/BigDecimal;)Ljava/lang/String;
+   #33 = String             #133          // Total interest:
+   #34 = String             #134          // Total paid:
+   #35 = Methodref          #21.#135      // java/lang/StringBuilder.toString:()Ljava/lang/String;
+   #36 = Methodref          #18.#136      // java/math/BigDecimal.doubleValue:()D
+   #37 = Double             1200.0d
+   #39 = Methodref          #137.#138     // java/lang/Math.log1p:(D)D
+   #40 = Methodref          #137.#139     // java/lang/Math.expm1:(D)D
+   #41 = Methodref          #140.#141     // java/lang/Double.isNaN:(D)Z
+   #42 = Methodref          #140.#142     // java/lang/Double.isInfinite:(D)Z
+   #43 = Methodref          #18.#143      // java/math/BigDecimal.valueOf:(D)Ljava/math/BigDecimal;
+   #44 = Methodref          #18.#144      // java/math/BigDecimal."<init>":(I)V
+   #45 = Fieldref           #65.#145      // LoanAmortizationSchedule.DECIMAL:Ljava/util/regex/Pattern;
+   #46 = Methodref          #146.#147     // java/util/regex/Pattern.matcher:(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+   #47 = Methodref          #148.#149     // java/util/regex/Matcher.matches:()Z
+   #48 = String             #150          // not a decimal
+   #49 = Fieldref           #65.#151      // LoanAmortizationSchedule.INTEGER:Ljava/util/regex/Pattern;
+   #50 = String             #152          // not a whole number
+   #51 = Class              #153          // java/math/BigInteger
+   #52 = Methodref          #51.#111      // java/math/BigInteger."<init>":(Ljava/lang/String;)V
+   #53 = Methodref          #51.#117      // java/math/BigInteger.signum:()I
+   #54 = Fieldref           #65.#154      // LoanAmortizationSchedule.MAX_MONTHS:Ljava/math/BigInteger;
+   #55 = Methodref          #51.#155      // java/math/BigInteger.compareTo:(Ljava/math/BigInteger;)I
+   #56 = String             #156          // months out of range
+   #57 = Methodref          #51.#157      // java/math/BigInteger.intValue:()I
+   #58 = Methodref          #18.#158      // java/math/BigDecimal.toPlainString:()Ljava/lang/String;
+   #59 = String             #159          // [+-]?([0-9]+(\.[0-9]*)?|\.[0-9]+)
+   #60 = Methodref          #146.#160     // java/util/regex/Pattern.compile:(Ljava/lang/String;)Ljava/util/regex/Pattern;
+   #61 = String             #161          // [+-]?[0-9]+
+   #62 = Long               600l
+   #64 = Methodref          #51.#162      // java/math/BigInteger.valueOf:(J)Ljava/math/BigInteger;
+   #65 = Class              #163          // LoanAmortizationSchedule
+   #66 = Class              #164          // java/lang/Object
+   #67 = Utf8               DECIMAL
+   #68 = Utf8               Ljava/util/regex/Pattern;
+   #69 = Utf8               INTEGER
+   #70 = Utf8               TWELVE_HUNDRED
+   #71 = Utf8               Ljava/math/BigDecimal;
+   #72 = Utf8               MAX_MONTHS
+   #73 = Utf8               Ljava/math/BigInteger;
+   #74 = Utf8               <init>
+   #75 = Utf8               ()V
+   #76 = Utf8               Code
+   #77 = Utf8               LineNumberTable
+   #78 = Utf8               main
+   #79 = Utf8               ([Ljava/lang/String;)V
+   #80 = Utf8               StackMapTable
+   #81 = Class              #102          // java/lang/IllegalArgumentException
+   #82 = Class              #165          // java/lang/String
+   #83 = Utf8               run
+   #84 = Utf8               ([Ljava/lang/String;)Ljava/lang/String;
+   #85 = Class              #120          // java/math/BigDecimal
+   #86 = Class              #166          // "[Ljava/lang/String;"
+   #87 = Class              #122          // java/lang/StringBuilder
+   #88 = Utf8               regularPayment
+   #89 = Utf8               (Ljava/math/BigDecimal;Ljava/math/BigDecimal;I)Ljava/math/BigDecimal;
+   #90 = Utf8               parseDecimal
+   #91 = Utf8               (Ljava/lang/String;)Ljava/math/BigDecimal;
+   #92 = Utf8               parseMonths
+   #93 = Utf8               (Ljava/lang/String;)I
+   #94 = Class              #153          // java/math/BigInteger
+   #95 = Utf8               money
+   #96 = Utf8               (Ljava/math/BigDecimal;)Ljava/lang/String;
+   #97 = Utf8               <clinit>
+   #98 = Utf8               SourceFile
+   #99 = Utf8               LoanAmortizationSchedule.java
+  #100 = NameAndType        #74:#75       // "<init>":()V
+  #101 = NameAndType        #83:#84       // run:([Ljava/lang/String;)Ljava/lang/String;
+  #102 = Utf8               java/lang/IllegalArgumentException
+  #103 = Class              #167          // java/lang/System
+  #104 = NameAndType        #168:#169     // out:Ljava/io/PrintStream;
+  #105 = Utf8               ERROR: invalid input\n
+  #106 = Class              #170          // java/io/PrintStream
+  #107 = NameAndType        #171:#172     // print:(Ljava/lang/String;)V
+  #108 = NameAndType        #173:#75      // flush:()V
+  #109 = NameAndType        #174:#175     // exit:(I)V
+  #110 = Utf8               argument count
+  #111 = NameAndType        #74:#172      // "<init>":(Ljava/lang/String;)V
+  #112 = NameAndType        #90:#91       // parseDecimal:(Ljava/lang/String;)Ljava/math/BigDecimal;
+  #113 = Class              #176          // java/math/RoundingMode
+  #114 = NameAndType        #177:#178     // HALF_UP:Ljava/math/RoundingMode;
+  #115 = NameAndType        #179:#180     // setScale:(ILjava/math/RoundingMode;)Ljava/math/BigDecimal;
+  #116 = NameAndType        #92:#93       // parseMonths:(Ljava/lang/String;)I
+  #117 = NameAndType        #181:#182     // signum:()I
+  #118 = Utf8               out of range
+  #119 = NameAndType        #88:#89       // regularPayment:(Ljava/math/BigDecimal;Ljava/math/BigDecimal;I)Ljava/math/BigDecimal;
+  #120 = Utf8               java/math/BigDecimal
+  #121 = Utf8               0.00
+  #122 = Utf8               java/lang/StringBuilder
+  #123 = Utf8               Month,Payment,Interest,Principal,Balance\n
+  #124 = NameAndType        #183:#184     // append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  #125 = NameAndType        #185:#186     // multiply:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+  #126 = NameAndType        #70:#71       // TWELVE_HUNDRED:Ljava/math/BigDecimal;
+  #127 = NameAndType        #187:#188     // divide:(Ljava/math/BigDecimal;ILjava/math/RoundingMode;)Ljava/math/BigDecimal;
+  #128 = NameAndType        #189:#186     // add:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+  #129 = NameAndType        #190:#186     // subtract:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+  #130 = NameAndType        #183:#191     // append:(I)Ljava/lang/StringBuilder;
+  #131 = NameAndType        #183:#192     // append:(C)Ljava/lang/StringBuilder;
+  #132 = NameAndType        #95:#96       // money:(Ljava/math/BigDecimal;)Ljava/lang/String;
+  #133 = Utf8               Total interest:
+  #134 = Utf8               Total paid:
+  #135 = NameAndType        #193:#194     // toString:()Ljava/lang/String;
+  #136 = NameAndType        #195:#196     // doubleValue:()D
+  #137 = Class              #197          // java/lang/Math
+  #138 = NameAndType        #198:#199     // log1p:(D)D
+  #139 = NameAndType        #200:#199     // expm1:(D)D
+  #140 = Class              #201          // java/lang/Double
+  #141 = NameAndType        #202:#203     // isNaN:(D)Z
+  #142 = NameAndType        #204:#203     // isInfinite:(D)Z
+  #143 = NameAndType        #205:#206     // valueOf:(D)Ljava/math/BigDecimal;
+  #144 = NameAndType        #74:#175      // "<init>":(I)V
+  #145 = NameAndType        #67:#68       // DECIMAL:Ljava/util/regex/Pattern;
+  #146 = Class              #207          // java/util/regex/Pattern
+  #147 = NameAndType        #208:#209     // matcher:(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+  #148 = Class              #210          // java/util/regex/Matcher
+  #149 = NameAndType        #211:#212     // matches:()Z
+  #150 = Utf8               not a decimal
+  #151 = NameAndType        #69:#68       // INTEGER:Ljava/util/regex/Pattern;
+  #152 = Utf8               not a whole number
+  #153 = Utf8               java/math/BigInteger
+  #154 = NameAndType        #72:#73       // MAX_MONTHS:Ljava/math/BigInteger;
+  #155 = NameAndType        #213:#214     // compareTo:(Ljava/math/BigInteger;)I
+  #156 = Utf8               months out of range
+  #157 = NameAndType        #215:#182     // intValue:()I
+  #158 = NameAndType        #216:#194     // toPlainString:()Ljava/lang/String;
+  #159 = Utf8               [+-]?([0-9]+(\.[0-9]*)?|\.[0-9]+)
+  #160 = NameAndType        #217:#218     // compile:(Ljava/lang/String;)Ljava/util/regex/Pattern;
+  #161 = Utf8               [+-]?[0-9]+
+  #162 = NameAndType        #205:#219     // valueOf:(J)Ljava/math/BigInteger;
+  #163 = Utf8               LoanAmortizationSchedule
+  #164 = Utf8               java/lang/Object
+  #165 = Utf8               java/lang/String
+  #166 = Utf8               [Ljava/lang/String;
+  #167 = Utf8               java/lang/System
+  #168 = Utf8               out
+  #169 = Utf8               Ljava/io/PrintStream;
+  #170 = Utf8               java/io/PrintStream
+  #171 = Utf8               print
+  #172 = Utf8               (Ljava/lang/String;)V
+  #173 = Utf8               flush
+  #174 = Utf8               exit
+  #175 = Utf8               (I)V
+  #176 = Utf8               java/math/RoundingMode
+  #177 = Utf8               HALF_UP
+  #178 = Utf8               Ljava/math/RoundingMode;
+  #179 = Utf8               setScale
+  #180 = Utf8               (ILjava/math/RoundingMode;)Ljava/math/BigDecimal;
+  #181 = Utf8               signum
+  #182 = Utf8               ()I
+  #183 = Utf8               append
+  #184 = Utf8               (Ljava/lang/String;)Ljava/lang/StringBuilder;
+  #185 = Utf8               multiply
+  #186 = Utf8               (Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+  #187 = Utf8               divide
+  #188 = Utf8               (Ljava/math/BigDecimal;ILjava/math/RoundingMode;)Ljava/math/BigDecimal;
+  #189 = Utf8               add
+  #190 = Utf8               subtract
+  #191 = Utf8               (I)Ljava/lang/StringBuilder;
+  #192 = Utf8               (C)Ljava/lang/StringBuilder;
+  #193 = Utf8               toString
+  #194 = Utf8               ()Ljava/lang/String;
+  #195 = Utf8               doubleValue
+  #196 = Utf8               ()D
+  #197 = Utf8               java/lang/Math
+  #198 = Utf8               log1p
+  #199 = Utf8               (D)D
+  #200 = Utf8               expm1
+  #201 = Utf8               java/lang/Double
+  #202 = Utf8               isNaN
+  #203 = Utf8               (D)Z
+  #204 = Utf8               isInfinite
+  #205 = Utf8               valueOf
+  #206 = Utf8               (D)Ljava/math/BigDecimal;
+  #207 = Utf8               java/util/regex/Pattern
+  #208 = Utf8               matcher
+  #209 = Utf8               (Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+  #210 = Utf8               java/util/regex/Matcher
+  #211 = Utf8               matches
+  #212 = Utf8               ()Z
+  #213 = Utf8               compareTo
+  #214 = Utf8               (Ljava/math/BigInteger;)I
+  #215 = Utf8               intValue
+  #216 = Utf8               toPlainString
+  #217 = Utf8               compile
+  #218 = Utf8               (Ljava/lang/String;)Ljava/util/regex/Pattern;
+  #219 = Utf8               (J)Ljava/math/BigInteger;
+{
+  private static final java.util.regex.Pattern DECIMAL;
+    descriptor: Ljava/util/regex/Pattern;
+    flags: ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+
+  private static final java.util.regex.Pattern INTEGER;
+    descriptor: Ljava/util/regex/Pattern;
+    flags: ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+
+  private static final java.math.BigDecimal TWELVE_HUNDRED;
+    descriptor: Ljava/math/BigDecimal;
+    flags: ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+
+  private static final java.math.BigInteger MAX_MONTHS;
+    descriptor: Ljava/math/BigInteger;
+    flags: ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+
+  public LoanAmortizationSchedule();
+    descriptor: ()V
+    flags: ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: return
+      LineNumberTable:
+        line 7: 0
+
+  public static void main(java.lang.String[]);
+    descriptor: ([Ljava/lang/String;)V
+    flags: ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=2, locals=3, args_size=1
+         0: aload_0
+         1: invokestatic  #2                  // Method run:([Ljava/lang/String;)Ljava/lang/String;
+         4: astore_1
+         5: goto          28
+         8: astore_2
+         9: getstatic     #4                  // Field java/lang/System.out:Ljava/io/PrintStream;
+        12: ldc           #5                  // String ERROR: invalid input\n
+        14: invokevirtual #6                  // Method java/io/PrintStream.print:(Ljava/lang/String;)V
+        17: getstatic     #4                  // Field java/lang/System.out:Ljava/io/PrintStream;
+        20: invokevirtual #7                  // Method java/io/PrintStream.flush:()V
+        23: iconst_1
+        24: invokestatic  #8                  // Method java/lang/System.exit:(I)V
+        27: return
+        28: getstatic     #4                  // Field java/lang/System.out:Ljava/io/PrintStream;
+        31: astore_2
+        32: aload_2
+        33: aload_1
+        34: invokevirtual #6                  // Method java/io/PrintStream.print:(Ljava/lang/String;)V
+        37: aload_2
+        38: invokevirtual #7                  // Method java/io/PrintStream.flush:()V
+        41: return
+      Exception table:
+         from    to  target type
+             0     5     8   Class java/lang/IllegalArgumentException
+      LineNumberTable:
+        line 18: 0
+        line 24: 5
+        line 19: 8
+        line 20: 9
+        line 21: 17
+        line 22: 23
+        line 23: 27
+        line 25: 28
+        line 26: 32
+        line 27: 37
+        line 28: 41
+      StackMapTable: number_of_entries = 2
+        frame_type = 72 /* same_locals_1_stack_item */
+          stack = [ class java/lang/IllegalArgumentException ]
+        frame_type = 252 /* append */
+          offset_delta = 19
+          locals = [ class java/lang/String ]
+
+  private static java.lang.String run(java.lang.String[]);
+    descriptor: ([Ljava/lang/String;)Ljava/lang/String;
+    flags: ACC_PRIVATE, ACC_STATIC
+    Code:
+      stack=4, locals=13, args_size=1
+         0: aload_0
+         1: arraylength
+         2: iconst_3
+         3: if_icmpeq     16
+         6: new           #3                  // class java/lang/IllegalArgumentException
+         9: dup
+        10: ldc           #9                  // String argument count
+        12: invokespecial #10                 // Method java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;)V
+        15: athrow
+        16: aload_0
+        17: iconst_0
+        18: aaload
+        19: invokestatic  #11                 // Method parseDecimal:(Ljava/lang/String;)Ljava/math/BigDecimal;
+        22: iconst_2
+        23: getstatic     #12                 // Field java/math/RoundingMode.HALF_UP:Ljava/math/RoundingMode;
+        26: invokevirtual #13                 // Method java/math/BigDecimal.setScale:(ILjava/math/RoundingMode;)Ljava/math/BigDecimal;
+        29: astore_1
+        30: aload_0
+        31: iconst_1
+        32: aaload
+        33: invokestatic  #11                 // Method parseDecimal:(Ljava/lang/String;)Ljava/math/BigDecimal;
+        36: astore_2
+        37: aload_0
+        38: iconst_2
+        39: aaload
+        40: invokestatic  #14                 // Method parseMonths:(Ljava/lang/String;)I
+        43: istore_3
+        44: aload_1
+        45: invokevirtual #15                 // Method java/math/BigDecimal.signum:()I
+        48: ifle          58
+        51: aload_2
+        52: invokevirtual #15                 // Method java/math/BigDecimal.signum:()I
+        55: ifge          68
+        58: new           #3                  // class java/lang/IllegalArgumentException
+        61: dup
+        62: ldc           #16                 // String out of range
+        64: invokespecial #10                 // Method java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;)V
+        67: athrow
+        68: aload_1
+        69: aload_2
+        70: iload_3
+        71: invokestatic  #17                 // Method regularPayment:(Ljava/math/BigDecimal;Ljava/math/BigDecimal;I)Ljava/math/BigDecimal;
+        74: astore        4
+        76: aload_1
+        77: astore        5
+        79: new           #18                 // class java/math/BigDecimal
+        82: dup
+        83: ldc           #19                 // String 0.00
+        85: invokespecial #20                 // Method java/math/BigDecimal."<init>":(Ljava/lang/String;)V
+        88: astore        6
+        90: new           #18                 // class java/math/BigDecimal
+        93: dup
+        94: ldc           #19                 // String 0.00
+        96: invokespecial #20                 // Method java/math/BigDecimal."<init>":(Ljava/lang/String;)V
+        99: astore        7
+       101: new           #21                 // class java/lang/StringBuilder
+       104: dup
+       105: invokespecial #22                 // Method java/lang/StringBuilder."<init>":()V
+       108: astore        8
+       110: aload         8
+       112: ldc           #23                 // String Month,Payment,Interest,Principal,Balance\n
+       114: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       117: pop
+       118: iconst_1
+       119: istore        9
+       121: iload         9
+       123: iload_3
+       124: if_icmpgt     278
+       127: aload         5
+       129: aload_2
+       130: invokevirtual #25                 // Method java/math/BigDecimal.multiply:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+       133: getstatic     #26                 // Field TWELVE_HUNDRED:Ljava/math/BigDecimal;
+       136: iconst_2
+       137: getstatic     #12                 // Field java/math/RoundingMode.HALF_UP:Ljava/math/RoundingMode;
+       140: invokevirtual #27                 // Method java/math/BigDecimal.divide:(Ljava/math/BigDecimal;ILjava/math/RoundingMode;)Ljava/math/BigDecimal;
+       143: astore        10
+       145: iload         9
+       147: iload_3
+       148: if_icmpne     167
+       151: aload         5
+       153: astore        12
+       155: aload         5
+       157: aload         10
+       159: invokevirtual #28                 // Method java/math/BigDecimal.add:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+       162: astore        11
+       164: goto          180
+       167: aload         4
+       169: astore        11
+       171: aload         11
+       173: aload         10
+       175: invokevirtual #29                 // Method java/math/BigDecimal.subtract:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+       178: astore        12
+       180: aload         5
+       182: aload         12
+       184: invokevirtual #29                 // Method java/math/BigDecimal.subtract:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+       187: astore        5
+       189: aload         6
+       191: aload         10
+       193: invokevirtual #28                 // Method java/math/BigDecimal.add:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+       196: astore        6
+       198: aload         7
+       200: aload         11
+       202: invokevirtual #28                 // Method java/math/BigDecimal.add:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+       205: astore        7
+       207: aload         8
+       209: iload         9
+       211: invokevirtual #30                 // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+       214: bipush        44
+       216: invokevirtual #31                 // Method java/lang/StringBuilder.append:(C)Ljava/lang/StringBuilder;
+       219: aload         11
+       221: invokestatic  #32                 // Method money:(Ljava/math/BigDecimal;)Ljava/lang/String;
+       224: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       227: bipush        44
+       229: invokevirtual #31                 // Method java/lang/StringBuilder.append:(C)Ljava/lang/StringBuilder;
+       232: aload         10
+       234: invokestatic  #32                 // Method money:(Ljava/math/BigDecimal;)Ljava/lang/String;
+       237: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       240: bipush        44
+       242: invokevirtual #31                 // Method java/lang/StringBuilder.append:(C)Ljava/lang/StringBuilder;
+       245: aload         12
+       247: invokestatic  #32                 // Method money:(Ljava/math/BigDecimal;)Ljava/lang/String;
+       250: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       253: bipush        44
+       255: invokevirtual #31                 // Method java/lang/StringBuilder.append:(C)Ljava/lang/StringBuilder;
+       258: aload         5
+       260: invokestatic  #32                 // Method money:(Ljava/math/BigDecimal;)Ljava/lang/String;
+       263: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       266: bipush        10
+       268: invokevirtual #31                 // Method java/lang/StringBuilder.append:(C)Ljava/lang/StringBuilder;
+       271: pop
+       272: iinc          9, 1
+       275: goto          121
+       278: aload         8
+       280: ldc           #33                 // String Total interest:
+       282: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       285: aload         6
+       287: invokestatic  #32                 // Method money:(Ljava/math/BigDecimal;)Ljava/lang/String;
+       290: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       293: bipush        10
+       295: invokevirtual #31                 // Method java/lang/StringBuilder.append:(C)Ljava/lang/StringBuilder;
+       298: pop
+       299: aload         8
+       301: ldc           #34                 // String Total paid:
+       303: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       306: aload         7
+       308: invokestatic  #32                 // Method money:(Ljava/math/BigDecimal;)Ljava/lang/String;
+       311: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       314: bipush        10
+       316: invokevirtual #31                 // Method java/lang/StringBuilder.append:(C)Ljava/lang/StringBuilder;
+       319: pop
+       320: aload         8
+       322: invokevirtual #35                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       325: areturn
+      LineNumberTable:
+        line 31: 0
+        line 32: 6
+        line 34: 16
+        line 35: 30
+        line 36: 37
+        line 37: 44
+        line 38: 58
+        line 41: 68
+        line 42: 76
+        line 43: 79
+        line 44: 90
+        line 46: 101
+        line 47: 110
+        line 48: 118
+        line 49: 127
+        line 50: 140
+        line 53: 145
+        line 54: 151
+        line 55: 155
+        line 57: 167
+        line 58: 171
+        line 60: 180
+        line 61: 189
+        line 62: 198
+        line 64: 207
+        line 65: 221
+        line 66: 234
+        line 67: 247
+        line 68: 260
+        line 48: 272
+        line 70: 278
+        line 71: 299
+        line 72: 320
+      StackMapTable: number_of_entries = 7
+        frame_type = 16 /* same */
+        frame_type = 254 /* append */
+          offset_delta = 41
+          locals = [ class java/math/BigDecimal, class java/math/BigDecimal, int ]
+        frame_type = 9 /* same */
+        frame_type = 255 /* full_frame */
+          offset_delta = 52
+          locals = [ class "[Ljava/lang/String;", class java/math/BigDecimal, class java/math/BigDecimal, int, class java/math/BigDecimal, class java/math/BigDecimal, class java/math/BigDecimal, class java/math/BigDecimal, class java/lang/StringBuilder, int ]
+          stack = []
+        frame_type = 252 /* append */
+          offset_delta = 45
+          locals = [ class java/math/BigDecimal ]
+        frame_type = 253 /* append */
+          offset_delta = 12
+          locals = [ class java/math/BigDecimal, class java/math/BigDecimal ]
+        frame_type = 255 /* full_frame */
+          offset_delta = 97
+          locals = [ class "[Ljava/lang/String;", class java/math/BigDecimal, class java/math/BigDecimal, int, class java/math/BigDecimal, class java/math/BigDecimal, class java/math/BigDecimal, class java/math/BigDecimal, class java/lang/StringBuilder ]
+          stack = []
+
+  private static java.math.BigDecimal regularPayment(java.math.BigDecimal, java.math.BigDecimal, int);
+    descriptor: (Ljava/math/BigDecimal;Ljava/math/BigDecimal;I)Ljava/math/BigDecimal;
+    flags: ACC_PRIVATE, ACC_STATIC
+    Code:
+      stack=4, locals=9, args_size=3
+         0: aload_1
+         1: invokevirtual #15                 // Method java/math/BigDecimal.signum:()I
+         4: ifle          99
+         7: aload_1
+         8: invokevirtual #36                 // Method java/math/BigDecimal.doubleValue:()D
+        11: ldc2_w        #37                 // double 1200.0d
+        14: ddiv
+        15: dstore_3
+        16: iload_2
+        17: ineg
+        18: i2d
+        19: dload_3
+        20: invokestatic  #39                 // Method java/lang/Math.log1p:(D)D
+        23: dmul
+        24: invokestatic  #40                 // Method java/lang/Math.expm1:(D)D
+        27: dneg
+        28: dstore        5
+        30: aload_0
+        31: invokevirtual #36                 // Method java/math/BigDecimal.doubleValue:()D
+        34: dload_3
+        35: dmul
+        36: dload         5
+        38: ddiv
+        39: dstore        7
+        41: dload         7
+        43: invokestatic  #41                 // Method java/lang/Double.isNaN:(D)Z
+        46: ifne          57
+        49: dload         7
+        51: invokestatic  #42                 // Method java/lang/Double.isInfinite:(D)Z
+        54: ifeq          79
+        57: dload_3
+        58: dconst_1
+        59: dcmpl
+        60: ifle          99
+        63: aload_0
+        64: aload_1
+        65: invokevirtual #25                 // Method java/math/BigDecimal.multiply:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+        68: getstatic     #26                 // Field TWELVE_HUNDRED:Ljava/math/BigDecimal;
+        71: iconst_2
+        72: getstatic     #12                 // Field java/math/RoundingMode.HALF_UP:Ljava/math/RoundingMode;
+        75: invokevirtual #27                 // Method java/math/BigDecimal.divide:(Ljava/math/BigDecimal;ILjava/math/RoundingMode;)Ljava/math/BigDecimal;
+        78: areturn
+        79: dload         7
+        81: dconst_0
+        82: dcmpl
+        83: ifle          99
+        86: dload         7
+        88: invokestatic  #43                 // Method java/math/BigDecimal.valueOf:(D)Ljava/math/BigDecimal;
+        91: iconst_2
+        92: getstatic     #12                 // Field java/math/RoundingMode.HALF_UP:Ljava/math/RoundingMode;
+        95: invokevirtual #13                 // Method java/math/BigDecimal.setScale:(ILjava/math/RoundingMode;)Ljava/math/BigDecimal;
+        98: areturn
+        99: aload_0
+       100: new           #18                 // class java/math/BigDecimal
+       103: dup
+       104: iload_2
+       105: invokespecial #44                 // Method java/math/BigDecimal."<init>":(I)V
+       108: iconst_2
+       109: getstatic     #12                 // Field java/math/RoundingMode.HALF_UP:Ljava/math/RoundingMode;
+       112: invokevirtual #27                 // Method java/math/BigDecimal.divide:(Ljava/math/BigDecimal;ILjava/math/RoundingMode;)Ljava/math/BigDecimal;
+       115: areturn
+      LineNumberTable:
+        line 76: 0
+        line 77: 7
+        line 79: 16
+        line 80: 30
+        line 81: 41
+        line 82: 57
+        line 84: 63
+        line 85: 75
+        line 84: 78
+        line 87: 79
+        line 88: 86
+        line 92: 99
+      StackMapTable: number_of_entries = 3
+        frame_type = 254 /* append */
+          offset_delta = 57
+          locals = [ double, double, double ]
+        frame_type = 21 /* same */
+        frame_type = 248 /* chop */
+          offset_delta = 19
+
+  private static java.math.BigDecimal parseDecimal(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/math/BigDecimal;
+    flags: ACC_PRIVATE, ACC_STATIC
+    Code:
+      stack=3, locals=1, args_size=1
+         0: getstatic     #45                 // Field DECIMAL:Ljava/util/regex/Pattern;
+         3: aload_0
+         4: invokevirtual #46                 // Method java/util/regex/Pattern.matcher:(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+         7: invokevirtual #47                 // Method java/util/regex/Matcher.matches:()Z
+        10: ifne          23
+        13: new           #3                  // class java/lang/IllegalArgumentException
+        16: dup
+        17: ldc           #48                 // String not a decimal
+        19: invokespecial #10                 // Method java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;)V
+        22: athrow
+        23: new           #18                 // class java/math/BigDecimal
+        26: dup
+        27: aload_0
+        28: invokespecial #20                 // Method java/math/BigDecimal."<init>":(Ljava/lang/String;)V
+        31: areturn
+      LineNumberTable:
+        line 96: 0
+        line 97: 13
+        line 99: 23
+      StackMapTable: number_of_entries = 1
+        frame_type = 23 /* same */
+
+  private static int parseMonths(java.lang.String);
+    descriptor: (Ljava/lang/String;)I
+    flags: ACC_PRIVATE, ACC_STATIC
+    Code:
+      stack=3, locals=2, args_size=1
+         0: getstatic     #49                 // Field INTEGER:Ljava/util/regex/Pattern;
+         3: aload_0
+         4: invokevirtual #46                 // Method java/util/regex/Pattern.matcher:(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+         7: invokevirtual #47                 // Method java/util/regex/Matcher.matches:()Z
+        10: ifne          23
+        13: new           #3                  // class java/lang/IllegalArgumentException
+        16: dup
+        17: ldc           #50                 // String not a whole number
+        19: invokespecial #10                 // Method java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;)V
+        22: athrow
+        23: new           #51                 // class java/math/BigInteger
+        26: dup
+        27: aload_0
+        28: invokespecial #52                 // Method java/math/BigInteger."<init>":(Ljava/lang/String;)V
+        31: astore_1
+        32: aload_1
+        33: invokevirtual #53                 // Method java/math/BigInteger.signum:()I
+        36: ifle          49
+        39: aload_1
+        40: getstatic     #54                 // Field MAX_MONTHS:Ljava/math/BigInteger;
+        43: invokevirtual #55                 // Method java/math/BigInteger.compareTo:(Ljava/math/BigInteger;)I
+        46: ifle          59
+        49: new           #3                  // class java/lang/IllegalArgumentException
+        52: dup
+        53: ldc           #56                 // String months out of range
+        55: invokespecial #10                 // Method java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;)V
+        58: athrow
+        59: aload_1
+        60: invokevirtual #57                 // Method java/math/BigInteger.intValue:()I
+        63: ireturn
+      LineNumberTable:
+        line 103: 0
+        line 104: 13
+        line 106: 23
+        line 107: 32
+        line 108: 49
+        line 110: 59
+      StackMapTable: number_of_entries = 3
+        frame_type = 23 /* same */
+        frame_type = 252 /* append */
+          offset_delta = 25
+          locals = [ class java/math/BigInteger ]
+        frame_type = 9 /* same */
+
+  private static java.lang.String money(java.math.BigDecimal);
+    descriptor: (Ljava/math/BigDecimal;)Ljava/lang/String;
+    flags: ACC_PRIVATE, ACC_STATIC
+    Code:
+      stack=3, locals=1, args_size=1
+         0: aload_0
+         1: iconst_2
+         2: getstatic     #12                 // Field java/math/RoundingMode.HALF_UP:Ljava/math/RoundingMode;
+         5: invokevirtual #13                 // Method java/math/BigDecimal.setScale:(ILjava/math/RoundingMode;)Ljava/math/BigDecimal;
+         8: invokevirtual #58                 // Method java/math/BigDecimal.toPlainString:()Ljava/lang/String;
+        11: areturn
+      LineNumberTable:
+        line 114: 0
+
+  static {};
+    descriptor: ()V
+    flags: ACC_STATIC
+    Code:
+      stack=3, locals=0, args_size=0
+         0: ldc           #59                 // String [+-]?([0-9]+(\.[0-9]*)?|\.[0-9]+)
+         2: invokestatic  #60                 // Method java/util/regex/Pattern.compile:(Ljava/lang/String;)Ljava/util/regex/Pattern;
+         5: putstatic     #45                 // Field DECIMAL:Ljava/util/regex/Pattern;
+         8: ldc           #61                 // String [+-]?[0-9]+
+        10: invokestatic  #60                 // Method java/util/regex/Pattern.compile:(Ljava/lang/String;)Ljava/util/regex/Pattern;
+        13: putstatic     #49                 // Field INTEGER:Ljava/util/regex/Pattern;
+        16: new           #18                 // class java/math/BigDecimal
+        19: dup
+        20: sipush        1200
+        23: invokespecial #44                 // Method java/math/BigDecimal."<init>":(I)V
+        26: putstatic     #26                 // Field TWELVE_HUNDRED:Ljava/math/BigDecimal;
+        29: ldc2_w        #62                 // long 600l
+        32: invokestatic  #64                 // Method java/math/BigInteger.valueOf:(J)Ljava/math/BigInteger;
+        35: putstatic     #54                 // Field MAX_MONTHS:Ljava/math/BigInteger;
+        38: return
+      LineNumberTable:
+        line 9: 0
+        line 10: 2
+        line 11: 8
+        line 12: 16
+        line 13: 29
+}
+SourceFile: "LoanAmortizationSchedule.java"

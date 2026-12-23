@@ -1,0 +1,323 @@
+=== SYSTEM ===
+You are AVM (Agent Virtual Machine). You turn business requirements directly into JVM bytecode. There is no Java, Kotlin or any other high-level source language in this pipeline: you write the program as JVM instructions in AVM-ASM, and an assembler converts them one-to-one into a .class file that the JVM verifies and runs.
+
+Think through the algorithm and the local-variable layout before writing. Keep the bytecode simple and regular: prefer clear helper methods (static methods in the same class) over one giant method, and initialise every local you use on all paths.
+
+Output exactly one fenced code block tagged ```avm containing the complete listing (all classes). No explanation outside the block.
+
+# AVM-ASM: the JVM assembly dialect AVM writes
+
+AVM-ASM is a thin textual form of JVM bytecode, close to Jasmin. Every line is one
+directive, one label, or one JVM instruction. The AVM assembler converts it byte for
+byte into a `.class` file. Nothing is compiled. Each instruction you write becomes
+exactly one JVM opcode.
+
+## Target facts (read these first)
+
+* The class-file version is **49.0** (Java 5 format). It runs on every JVM from 5 through 25.
+  * **No `invokedynamic`** means no lambdas and no string-concat indy. Build strings with
+    `java/lang/StringBuilder`. Implement callbacks such as `java/util/Comparator` as
+    a separate small class.
+  * There are no StackMapTable frames to write. The JVM infers types itself.
+* Checked exceptions are a compiler concept. The JVM does not enforce them, so calling
+  `readLine()` needs no `.catch` and no `.throws`.
+* You may use the whole Java standard library (java.lang, java.util, java.io, java.math,
+  java.text, and so on) through normal method calls.
+* **The assembler computes `max_stack` and `max_locals`**. `.limit` lines are optional.
+* If a class declares no `<init>`, the assembler adds `public <init>()V`, which calls
+  the superclass's no-arg constructor.
+* One listing can contain several classes. Each `.class` or `.interface` directive
+  starts a new class. Put helper classes (comparators, records, etc.) in the
+  same listing.
+* Class names are internal names with `/`, such as `java/util/ArrayList`. A class in
+  the default package has a plain name, such as `InvoiceApp`.
+
+## Lexical rules
+
+* A comment starts with `;`, `//` or `#` when it begins a token (so descriptors
+  like `Ljava/lang/String;` are safe).
+* String literals use double quotes and support Java escapes: `\n \t \" \\ \uXXXX`.
+* A label is `Name:`, either alone on a line or before an instruction (`Loop: iload_1`).
+  Label names are case-sensitive and unique within a method.
+
+## Directives
+
+```
+.class [public] [final] [abstract] Name
+.interface [public] Name
+.super java/lang/Object                      ; default if omitted
+.implements java/util/Comparator             ; repeatable
+.field <access...> name Descriptor [= constant]   ; e.g. .field private static count I
+.method <access...> name(ArgDescriptors)ReturnDescriptor
+    .limit stack N                           ; optional
+    .limit locals N                          ; optional
+    .catch <ExceptionClass|all> from L1 to L2 using L3
+    .throws java/io/IOException              ; optional metadata
+    ...instructions...
+.end method
+```
+
+Access flags: public private protected static final synchronized abstract native
+volatile transient varargs strict synthetic.
+
+## Descriptors
+
+`I` int · `J` long · `D` double · `F` float · `Z` boolean · `C` char · `B` byte · `S` short ·
+`V` void · `Lpkg/Name;` object · `[I` int[] · `[Ljava/lang/String;` String[]
+
+Method descriptors put the argument types in parentheses, followed by the return type. For example, `(ILjava/lang/String;)Z` takes
+(int, String) and returns boolean. `main` is `main([Ljava/lang/String;)V`.
+
+## Locals
+
+* For a static method, arguments start at local 0. For an instance method, `this` is local 0.
+* `long` and `double` take **two** local slots (n and n+1) and two stack slots.
+* `boolean`, `byte`, `char` and `short` are ints on the stack.
+
+## Instruction operand formats
+
+| Form | Example |
+|---|---|
+| no operand | `iadd`, `dup`, `areturn`, `arraylength`, `iconst_3`, `aload_0` |
+| local index | `iload 5`, `astore 12`, `dload 3` (the assembler adds `wide` itself) |
+| small ints | `bipush 100`, `sipush 30000` |
+| constants | `ldc "text"`, `ldc 123456`, `ldc 1.5` (float), `ldc2_w 10000000000` (long), `ldc2_w 0.08` (double), `ldc 2L` → long, `ldc 0.5d` → double, `ldc class java/lang/String` |
+| increment | `iinc 3 1`, `iinc 3 -1` |
+| branches | `goto Loop`, `ifeq Else`, `if_icmplt Top`, `ifnull Missing`, `if_acmpne Diff` |
+| class | `new java/lang/StringBuilder`, `checkcast java/lang/String`, `instanceof java/lang/Integer`, `anewarray java/lang/String` |
+| prim array | `newarray int` (boolean char float double byte short int long) |
+| multi array | `multianewarray [[I 2` |
+| fields | `getstatic java/lang/System/out Ljava/io/PrintStream;`, `getfield Account/balance J`, `putstatic App/count I` |
+| methods | `invokevirtual java/io/PrintStream/println(Ljava/lang/String;)V`, `invokestatic java/lang/Integer/parseInt(Ljava/lang/String;)I`, `invokespecial java/lang/Object/<init>()V`, `invokeinterface java/util/List/size()I` (the arg count is optional and computed) |
+
+The comparison families are `ifeq ifne iflt ifge ifgt ifle` (against 0), `if_icmpXX`, `if_acmpeq/ne`,
+`ifnull/ifnonnull`. For long, float and double, compare first with `lcmp`, `dcmpl`/`dcmpg` or `fcmpl`/`fcmpg`,
+then branch with `ifXX`.
+
+Switches:
+```
+    iload_1
+    tableswitch 0 2      ; low high (high optional)
+        CaseZero
+        CaseOne
+        CaseTwo
+        default : CaseOther
+
+    iload_1
+    lookupswitch
+        10 : Ten
+        20 : Twenty
+        default : Other
+```
+
+Switching on strings: call `String.hashCode()` and `lookupswitch`, then confirm the match with `equals`.
+For a simpler version, chain `equals` calls with `ifne`.
+
+## Verifier rules that commonly bite
+
+1. Every path must end in a return or `athrow`. Execution must never fall off the end.
+2. At any label, every incoming path must leave the stack at the same depth with the same types.
+   Do not leave values on the stack across a `goto` that joins paths, unless every path pushes
+   the same types.
+3. A local must be stored before it is loaded on **every** path that reaches the load.
+   If a local is assigned in only some branches, initialize it at the top of the method (for
+   example, `aconst_null` / `astore 5` or `iconst_0` / `istore 5`).
+4. Do not reuse one local slot for different types on paths that later merge.
+5. `new X` must be followed by `dup`, the constructor args, and `invokespecial X/<init>(...)V`
+   before you use the object.
+6. An exception handler starts with exactly one value (the exception) on the stack, so store or pop it.
+   The `.catch` range is `from` (inclusive) `to` (exclusive), and both are labels on instructions.
+7. Calling an instance method requires the receiver to be pushed before the arguments.
+8. `invokeinterface` is for interface types (List, Map, Iterator, Comparator, CharSequence...).
+   `invokevirtual` is for classes (ArrayList, String, StringBuilder, PrintStream...).
+
+## Idioms
+
+Print a line:
+```
+    getstatic java/lang/System/out Ljava/io/PrintStream;
+    ldc "Hello"
+    invokevirtual java/io/PrintStream/println(Ljava/lang/String;)V
+```
+
+Read stdin line by line (local 1 = reader, local 2 = line):
+```
+    new java/io/BufferedReader
+    dup
+    new java/io/InputStreamReader
+    dup
+    getstatic java/lang/System/in Ljava/io/InputStream;
+    ldc "UTF-8"
+    invokespecial java/io/InputStreamReader/<init>(Ljava/io/InputStream;Ljava/lang/String;)V
+    invokespecial java/io/BufferedReader/<init>(Ljava/io/Reader;)V
+    astore_1
+ReadLoop:
+    aload_1
+    invokevirtual java/io/BufferedReader/readLine()Ljava/lang/String;
+    dup
+    astore_2
+    ifnull EndRead
+    ; ... use aload_2 ...
+    goto ReadLoop
+EndRead:
+```
+
+Concatenate strings:
+```
+    new java/lang/StringBuilder
+    dup
+    invokespecial java/lang/StringBuilder/<init>()V
+    ldc "Total: "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    iload_3
+    invokevirtual java/lang/StringBuilder/append(I)Ljava/lang/StringBuilder;
+    invokevirtual java/lang/StringBuilder/toString()Ljava/lang/String;
+```
+
+Format numbers (`String.format` takes an Object[], so box primitives):
+```
+    ldc "%.2f"
+    iconst_1
+    anewarray java/lang/Object
+    dup
+    iconst_0
+    dload 4
+    invokestatic java/lang/Double/valueOf(D)Ljava/lang/Double;
+    aastore
+    invokestatic java/lang/String/format(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+```
+Use `java/util/Locale/ROOT` with `String.format(Locale,String,Object[])` to get deterministic
+decimal points. For money, prefer `java/math/BigDecimal` with `setScale(2, RoundingMode.HALF_UP)`
+(`getstatic java/math/RoundingMode/HALF_UP Ljava/math/RoundingMode;`), or integer cents.
+
+Box and unbox for collections: `Integer.valueOf(I)Ljava/lang/Integer;`, `Integer.intValue()I`.
+Collections hold Objects, so `checkcast` what you get out.
+
+A small comparator class in the same listing:
+```
+.class public ByCountDesc
+.super java/lang/Object
+.implements java/util/Comparator
+
+.method public compare(Ljava/lang/Object;Ljava/lang/Object;)I
+    ...
+    ireturn
+.end method
+```
+Then `new ByCountDesc` / `dup` / `invokespecial ByCountDesc/<init>()V`, followed by
+`invokestatic java/util/Collections/sort(Ljava/util/List;Ljava/util/Comparator;)V`.
+
+Exit with a status code: `iconst_2` / `invokestatic java/lang/System/exit(I)V` / `return`.
+
+
+=== USER ===
+REQUIREMENT
+-----------
+# Invoice calculator
+
+Finance needs a tool that turns order lines into an invoice summary.
+
+Input on standard input: one order line per row, formatted `<item name>;<quantity>;<unit price>`.
+Quantity is a positive whole number. Unit price is a decimal amount such as `19.99`. Item names
+may contain spaces. Ignore empty rows.
+
+Computation (all money rounded to cents, half-up, at every step):
+- line total = quantity × unit price
+- subtotal = sum of line totals
+- discount = 10% of the subtotal when the subtotal is 500.00 or more, otherwise 0.00
+- tax = 8.25% of (subtotal − discount)
+- total = subtotal − discount + tax
+
+Output: for each order line, in input order,
+`<item name> x<quantity> @ <unit price> = <line total>`
+then these four lines:
+```
+Subtotal: <subtotal>
+Discount: <discount>
+Tax: <tax>
+Total: <total>
+```
+Every amount is printed with exactly two decimals and no currency symbol or thousands
+separator. If a row is malformed (wrong number of fields, quantity not a positive integer,
+or price not a non-negative number), print `Invalid line: <row>` in its place, skip it, and
+carry on.
+
+-----------
+
+CONTRACT (decided by the analyst; follow it exactly)
+main class: InvoiceCalculator  (must declare: .method public static main([Ljava/lang/String;)V)
+No command-line arguments are used. Standard input holds zero or more rows separated by newlines. Each row has the form `<item name>;<quantity>;<unit price>`. Empty or whitespace-only rows are ignored and produce no output. A row is valid when it splits on ';' into exactly 3 fields, the quantity is a positive integer (1 or more, digits only), and the unit price is a non-negative decimal number. For each valid row, in input order, the program prints `<item name> x<quantity> @ <unit price> = <line total>`. The unit price is printed with two decimals, so input `0` prints as `0.00`. For each malformed row it prints `Invalid line: <row>` at that position, using the row exactly as read without its line terminator, and the row adds nothing to the totals. After all rows the program prints `Subtotal: <s>`, `Discount: <d>`, `Tax: <t>` and `Total: <T>`, each on its own line. Money values are BigDecimal-exact and rounded HALF_UP to 2 decimals at every step: line total = qty × price; subtotal = sum of line totals; discount = 10% of subtotal if subtotal >= 500.00, else 0.00; tax = 8.25% of (subtotal - discount); total = subtotal - discount + tax. Every amount is printed with exactly two decimals, with no currency symbol and no thousands separator. Every output line ends with '\n'. The exit code is always 0, including when some rows are malformed.
+
+Assumptions already made:
+- Command-line arguments are not used.
+- Rows that are empty or contain only whitespace count as empty rows and are ignored silently.
+- A unit price of 0 is valid because the requirement allows non-negative prices.
+- The unit price is echoed with exactly two decimals, consistent with 'every amount is printed with exactly two decimals'.
+- Malformed rows are printed verbatim after 'Invalid line: ' and do not affect any totals.
+- Quantities such as '0', '1.5' or non-digits are malformed. Prices that are negative or not numeric are malformed. Rows without exactly 3 ';'-separated fields are malformed.
+- The discount applies when the subtotal is exactly 500.00.
+- When there are no valid rows, the summary lines still print with all amounts 0.00.
+- The exit code is 0 in all cases.
+- Floating-point binary arithmetic must not be used. Exact decimal arithmetic with HALF_UP rounding is required, for example tax 37.125 rounds to 37.13.
+
+Acceptance tests the program must pass (stdout is compared line by line, trailing spaces ignored):
+[
+  {
+    "name": "basic_no_discount",
+    "args": [],
+    "stdin": "Widget;2;19.99\nGadget Pro;1;5.50\n",
+    "expected_stdout": "Widget x2 @ 19.99 = 39.98\nGadget Pro x1 @ 5.50 = 5.50\nSubtotal: 45.48\nDiscount: 0.00\nTax: 3.75\nTotal: 49.23\n",
+    "expected_exit": 0
+  },
+  {
+    "name": "discount_applied_with_half_up_rounding",
+    "args": [],
+    "stdin": "Laptop Stand;5;120.00\nCable;3;2.49\n",
+    "expected_stdout": "Laptop Stand x5 @ 120.00 = 600.00\nCable x3 @ 2.49 = 7.47\nSubtotal: 607.47\nDiscount: 60.75\nTax: 45.10\nTotal: 591.82\n",
+    "expected_exit": 0
+  },
+  {
+    "name": "boundary_exactly_500",
+    "args": [],
+    "stdin": "Desk;4;125.00\n",
+    "expected_stdout": "Desk x4 @ 125.00 = 500.00\nSubtotal: 500.00\nDiscount: 50.00\nTax: 37.13\nTotal: 487.13\n",
+    "expected_exit": 0
+  },
+  {
+    "name": "boundary_just_below_500",
+    "args": [],
+    "stdin": "Desk;1;499.99\n",
+    "expected_stdout": "Desk x1 @ 499.99 = 499.99\nSubtotal: 499.99\nDiscount: 0.00\nTax: 41.25\nTotal: 541.24\n",
+    "expected_exit": 0
+  },
+  {
+    "name": "malformed_rows_reported_and_skipped",
+    "args": [],
+    "stdin": "Pen;10;1.25\nBroken line\nMug;0;4.00\nCup;2;abc\nBook;1.5;3.00\nCap;2;-1.00\nA;1;2;3\nFree Sample;1;0\n",
+    "expected_stdout": "Pen x10 @ 1.25 = 12.50\nInvalid line: Broken line\nInvalid line: Mug;0;4.00\nInvalid line: Cup;2;abc\nInvalid line: Book;1.5;3.00\nInvalid line: Cap;2;-1.00\nInvalid line: A;1;2;3\nFree Sample x1 @ 0.00 = 0.00\nSubtotal: 12.50\nDiscount: 0.00\nTax: 1.03\nTotal: 13.53\n",
+    "expected_exit": 0
+  },
+  {
+    "name": "empty_rows_ignored",
+    "args": [],
+    "stdin": "Tea;3;4.10\n\n\nCoffee;2;7.95\n",
+    "expected_stdout": "Tea x3 @ 4.10 = 12.30\nCoffee x2 @ 7.95 = 15.90\nSubtotal: 28.20\nDiscount: 0.00\nTax: 2.33\nTotal: 30.53\n",
+    "expected_exit": 0
+  },
+  {
+    "name": "empty_input",
+    "args": [],
+    "stdin": "",
+    "expected_stdout": "Subtotal: 0.00\nDiscount: 0.00\nTax: 0.00\nTotal: 0.00\n",
+    "expected_exit": 0
+  },
+  {
+    "name": "large_amounts_no_thousands_separator",
+    "args": [],
+    "stdin": "Server;3;1250.00\n",
+    "expected_stdout": "Server x3 @ 1250.00 = 3750.00\nSubtotal: 3750.00\nDiscount: 375.00\nTax: 278.44\nTotal: 3653.44\n",
+    "expected_exit": 0
+  }
+]
+
+Write the complete AVM-ASM listing now.

@@ -1,0 +1,45 @@
+{
+  "avm": "0.1.0",
+  "name": "03-password-policy",
+  "main_class": "PasswordPolicyChecker",
+  "run": "java -cp proof/runs/03-password-policy/asm-run1/classes PasswordPolicyChecker",
+  "via": "direct bytecode (AVM-ASM)",
+  "requirement_sha256": "24bf8076391417689997003310f945fee3a0c730e52409bca2e160a990069f69",
+  "summary": "Reads candidate passwords from standard input, one per line, checks each against the five-rule company password policy, prints a verdict line per password with the failure reasons in rule order, and finishes with an accepted/rejected summary.",
+  "io_contract": "Input: no command-line arguments. Standard input is read to end of stream as lines separated by '\\n'; a trailing '\\r' on a line is removed. Completely empty lines (length 0) are skipped, and the final line need not end with a newline. Every other line is one candidate password, taken exactly as written with no trimming. Rules, in order: (1) length >= 8 characters, else reason 'too short'; (2) contains a character A-Z, else 'no uppercase'; (3) contains a character a-z, else 'no lowercase'; (4) contains a character 0-9, else 'no digit'; (5) contains at least one character that is not an ASCII letter or ASCII digit (spaces and non-ASCII characters count), else 'no symbol'. Output: for each password, in input order, print '<password>: OK' if no rule fails, otherwise '<password>: REJECTED (<reasons>)', where <reasons> are the failing rules' reasons in rule order joined by ', '. After all passwords, print 'Summary: <n> accepted, <m> rejected'. Every output line ends with '\\n'. Exit code is 0 in all cases, including empty input.",
+  "assumptions": [
+    "The program takes no command-line arguments and reads all of standard input.",
+    "Only truly empty lines (zero characters after removing any trailing carriage return) are skipped. A line made only of whitespace is treated as a password.",
+    "A password is taken exactly as it appears on its line, without trimming, so leading and trailing spaces count toward length and as symbols.",
+    "Length is measured in characters, and 'at least 8' means 8 or more.",
+    "Uppercase, lowercase and digit checks are limited to ASCII A-Z, a-z and 0-9. Any other character, including spaces and non-ASCII letters, counts as a symbol.",
+    "With no passwords in the input, the output is only 'Summary: 0 accepted, 0 rejected'.",
+    "The exit code is always 0, because rejected passwords are normal results, not errors."
+  ],
+  "tests_source": "derived by analyst from requirement",
+  "tests_passed": 7,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": true,
+      "stage": null,
+      "tests_passed": 7,
+      "tests_total": 7
+    }
+  ],
+  "backend": "claude-cli",
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "llm_cost_usd": 0.1901,
+  "build_seconds": 61.9,
+  "classes": [
+    {
+      "file": "PasswordPolicyChecker.class",
+      "bytes": 3024,
+      "sha256": "f03977016f7cf88b5105dc8b1b6d7c9eb7d472c3214ddb7a6c85fc2146a8adc7",
+      "class_version": "49.0"
+    }
+  ],
+  "trace": "proof/runs/03-password-policy/asm-run1/trace/20261222-222622"
+}

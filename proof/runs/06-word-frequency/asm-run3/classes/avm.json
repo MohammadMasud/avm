@@ -1,0 +1,50 @@
+{
+  "avm": "0.1.0",
+  "name": "06-word-frequency",
+  "main_class": "WordFrequencyReport",
+  "run": "java -cp proof/runs/06-word-frequency/asm-run3/classes WordFrequencyReport",
+  "via": "direct bytecode (AVM-ASM)",
+  "requirement_sha256": "c57c0b46e5819f457738d1cab63876639c26f77137c5e924e04da3ffc4659d9e",
+  "summary": "Reads text from standard input, counts case-insensitive ASCII-letter words excluding stop words, and prints the totals followed by the top N most frequent words.",
+  "io_contract": "Input: all of standard input is read as text. Optional first command-line argument N is a positive integer giving how many top words to show (default 3). A word is a maximal run of ASCII letters [A-Za-z]. Every other character, including digits, apostrophes, punctuation, whitespace and non-ASCII characters, separates words. Words are lowercased. These stop words are discarded after lowercasing: the, a, an, and, or, of, to, in, is, it. Output to stdout: if no words remain, print exactly 'No words found.' followed by a newline. Otherwise print 'Total words: <T>, distinct: <D>' where T is the number of remaining word occurrences and D is the number of distinct remaining words. Then print up to N lines formatted as '<rank>. <word> (<count>)'. These lines are sorted by count descending, then alphabetically ascending for equal counts. Ranks run sequentially from 1. If fewer than N distinct words exist, all of them are listed. Every line ends with '\\n'. Exit code is 0 on success.",
+  "assumptions": [
+    "Ranks are sequential positions (1, 2, 3, ...) even when counts are tied; tied words are not given a shared rank.",
+    "Alphabetical ordering for ties uses plain lowercase string comparison.",
+    "Non-ASCII letters (e.g. accented characters) are separators, not word characters, per the 'ASCII letters' definition.",
+    "Every output line, including the last, is terminated by a single newline.",
+    "The requirement does not define behaviour for an invalid N (non-numeric, zero or negative). A reasonable choice is to print an error message to stderr and exit with code 1. This case is not covered by the tests because the requirement does not specify it.",
+    "Extra command-line arguments beyond the first are ignored."
+  ],
+  "tests_source": "derived by analyst from requirement",
+  "tests_passed": 7,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": true,
+      "stage": null,
+      "tests_passed": 7,
+      "tests_total": 7
+    }
+  ],
+  "backend": "claude-cli",
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "llm_cost_usd": 0.1958,
+  "build_seconds": 71.2,
+  "classes": [
+    {
+      "file": "WordFrequencyComparator.class",
+      "bytes": 727,
+      "sha256": "0e55e501aed9a009e6edc3c6833a62b8b2c835719ba79e670c8aa2cae9a760cb",
+      "class_version": "49.0"
+    },
+    {
+      "file": "WordFrequencyReport.class",
+      "bytes": 4180,
+      "sha256": "960ffc8fdc4d60ac8ac2e926160ad985e25cc682e69e4e4e23febeab4c9bdb5c",
+      "class_version": "49.0"
+    }
+  ],
+  "trace": "proof/runs/06-word-frequency/asm-run3/trace/20261222-223014"
+}

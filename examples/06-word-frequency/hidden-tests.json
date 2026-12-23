@@ -1,0 +1,53 @@
+{
+  "description": "Hidden acceptance tests written by a human from the requirement. The AVM agent never sees these.",
+  "tests": [
+    {
+      "name": "default_top3",
+      "args": [],
+      "stdin": "The cat and the hat. The cat sat on the mat; a cat is happy!\n",
+      "expected_stdout": "Total words: 8, distinct: 6\n1. cat (3)\n2. happy (1)\n3. hat (1)\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "top5_ties",
+      "args": [
+        "5"
+      ],
+      "stdin": "beta alpha gamma beta alpha delta\nBeta? ALPHA! epsilon\n",
+      "expected_stdout": "Total words: 9, distinct: 5\n1. alpha (3)\n2. beta (3)\n3. delta (1)\n4. epsilon (1)\n5. gamma (1)\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "fewer_than_n",
+      "args": [
+        "10"
+      ],
+      "stdin": "Hello hello world\n",
+      "expected_stdout": "Total words: 3, distinct: 2\n1. hello (2)\n2. world (1)\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "only_stopwords",
+      "args": [],
+      "stdin": "The and of a an it is in to or\n",
+      "expected_stdout": "No words found.\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "punctuation_digits",
+      "args": [
+        "2"
+      ],
+      "stdin": "don't stop-believing 4ever, don't STOP!\n",
+      "expected_stdout": "Total words: 8, distinct: 5\n1. don (2)\n2. stop (2)\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "empty",
+      "args": [],
+      "stdin": "",
+      "expected_stdout": "No words found.\n",
+      "expected_exit": 0
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+=== SYSTEM ===
+You are a code generator used as a baseline for AVM. Write a complete Java 8 program (standard library only) that satisfies the requirement and contract. Put everything in a single compilation unit: one public class with the given main class name; helper classes must be non-public top-level or nested classes. Output exactly one ```java fenced block, no explanation.
+
+=== USER ===
+REQUIREMENT
+-----------
+# Bank ledger
+
+Build a small ledger that processes banking commands read from standard input, one
+command per line. Amounts are in dollars with at most two decimals and must be handled
+exactly. Floating-point rounding errors are not acceptable. Print every amount with
+exactly two decimals.
+
+Commands (words separated by single spaces; empty lines are ignored):
+
+- `OPEN <account> <amount>` opens an account with an initial deposit.
+  Prints `Opened <account> with <amount>`.
+- `DEPOSIT <account> <amount>` prints `Deposited <amount> to <account>. Balance: <balance>`.
+- `WITHDRAW <account> <amount>` prints `Withdrew <amount> from <account>. Balance: <balance>`.
+- `TRANSFER <from> <to> <amount>` prints `Transferred <amount> from <from> to <to>`.
+- `BALANCE <account>` prints `<account>: <balance>`.
+
+Rules, checked in this order. The first failing rule prints its error, and the command
+has no effect:
+1. Unknown command word or wrong number of words: `Error: invalid command`
+2. OPEN for an account that already exists: `Error: account <account> already exists`.
+   Any other command naming an account that does not exist:
+   `Error: unknown account <account>` (for TRANSFER, check `<from>` first, then `<to>`).
+3. Amount not a valid number, or not greater than zero: `Error: amount must be positive`
+4. WITHDRAW or TRANSFER of more than the available balance:
+   `Error: insufficient funds in <account>`. Overdrafts are never allowed.
+
+At the end of the input, print `--- Final balances ---` followed by one line
+`<account>: <balance>` per account, sorted by account name (alphabetical, case-sensitive).
+If no accounts exist, print only the header line.
+
+-----------
+
+CONTRACT (decided by the analyst; follow it exactly)
+main class: BankLedger  (must declare: .method public static main([Ljava/lang/String;)V)
+Command-line arguments: none are used. Input: standard input is read line by line until end of input, one command per line, with words separated by single spaces; empty lines are ignored and produce no output. Command words are case-sensitive and uppercase: OPEN <account> <amount> (3 words), DEPOSIT <account> <amount> (3 words), WITHDRAW <account> <amount> (3 words), TRANSFER <from> <to> <amount> (4 words), BALANCE <account> (2 words). Output: each non-empty line produces exactly one line on standard output, in input order. Success lines are: 'Opened <account> with <amount>'; 'Deposited <amount> to <account>. Balance: <balance>'; 'Withdrew <amount> from <account>. Balance: <balance>'; 'Transferred <amount> from <from> to <to>'; '<account>: <balance>'. Validation is performed in this order, and the first failure prints its error and leaves all state unchanged: (1) unknown command word or wrong number of words: 'Error: invalid command'; (2) OPEN of an existing account: 'Error: account <account> already exists', or any other command naming a missing account: 'Error: unknown account <account>' (TRANSFER checks <from> first, then <to>); (3) amount not a valid number with at most two decimals, or not greater than zero: 'Error: amount must be positive'; (4) WITHDRAW or TRANSFER of more than the available balance: 'Error: insufficient funds in <account>', where <account> is the account being debited. At end of input, print '--- Final balances ---' followed by one line '<account>: <balance>' per account, sorted by account name in case-sensitive character-code order (uppercase before lowercase). If no accounts exist, only the header line is printed. All amounts are handled exactly (no binary floating point) and printed with exactly two decimals, a '.' decimal separator, no currency symbol and no thousands separators. Every output line ends with a newline. All errors are written to standard output, not standard error. Exit code: always 0, even when commands produce errors.
+
+Assumptions already made:
+- The exit code is 0 even when individual commands fail, because errors are reported per command and processing continues.
+- Error messages are printed to standard output in sequence with the other results.
+- Command words are case-sensitive, so 'deposit' is an invalid command.
+- An amount with more than two decimals is not a valid amount and yields 'Error: amount must be positive'; it is not rounded.
+- The positive-amount rule also applies to OPEN, so an account cannot be opened with 0.
+- Withdrawing or transferring exactly the full balance is allowed and leaves 0.00.
+- Account names are case-sensitive and may be any text without spaces.
+- Alphabetical, case-sensitive sorting means character-code order, so uppercase letters sort before lowercase letters and 'acc10' sorts before 'acc2'.
+- A transfer from an account to itself is allowed if funds are sufficient and leaves the balance unchanged, since the requirement does not forbid it.
+- There is no upper limit on amounts or balances.
+
+Acceptance tests the program must pass (stdout is compared line by line, trailing spaces ignored):
+[
+  {
+    "name": "normal_path_all_commands",
+    "args": [],
+    "stdin": "OPEN alice 100.00\nOPEN bob 50.5\nDEPOSIT alice 25.25\nWITHDRAW bob 20\nTRANSFER alice bob 75.15\nBALANCE alice\nBALANCE bob\n",
+    "expected_stdout": "Opened alice with 100.00\nOpened bob with 50.50\nDeposited 25.25 to alice. Balance: 125.25\nWithdrew 20.00 from bob. Balance: 30.50\nTransferred 75.15 from alice to bob\nalice: 50.10\nbob: 105.65\n--- Final balances ---\nalice: 50.10\nbob: 105.65\n",
+    "expected_exit": 0
+  },
+  {
+    "name": "exact_decimal_arithmetic",
+    "args": [],
+    "stdin": "OPEN a 0.10\nDEPOSIT a 0.20\nWITHDRAW a 0.30\nOPEN big 9007199254740993.01\nDEPOSIT big 0.01\n",
+    "expected_stdout": "Opened a with 0.10\nDeposited 0.20 to a. Balance: 0.30\nWithdrew 0.30 from a. Balance: 0.00\nOpened big with 9007199254740993.01\nDeposited 0.01 to big. Balance: 9007199254740993.02\n--- Final balances ---\na: 0.00\nbig: 9007199254740993.02\n",
+    "expected_exit": 0
+  },
+  {
+    "name": "invalid_commands_and_empty_lines",
+    "args": [],
+    "stdin": "OPEN alice 10\n\nCLOSE alice\nOPEN bob\nBALANCE alice extra\n\nTRANSFER alice 5\nBALANCE alice\n",
+    "expected_stdout": "Opened alice with 10.00\nError: invalid command\nError: invalid command\nError: invalid command\nError: invalid command\nalice: 10.00\n--- Final balances ---\nalice: 10.00\n",
+    "expected_exit": 0
+  },
+  {
+    "name": "account_errors_checked_before_amount",
+    "args": [],
+    "stdin": "OPEN alice 10\nOPEN alice -5\nDEPOSIT bob abc\nWITHDRAW bob 5\nBALANCE bob\nTRANSFER carl dave 5\nTRANSFER alice dave 500\n",
+    "expected_stdout": "Opened alice with 10.00\nError: account alice already exists\nError: unknown account bob\nError: unknown account bob\nError: unknown account bob\nError: unknown account carl\nError: unknown account dave\n--- Final balances ---\nalice: 10.00\n",
+    "expected_exit": 0
+  },
+  {
+    "name": "invalid_or_non_positive_amounts",
+    "args": [],
+    "stdin": "OPEN alice 0\nOPEN alice 20\nOPEN bob 5\nDEPOSIT alice abc\nDEPOSIT alice -1\nWITHDRAW alice 0.00\nTRANSFER alice bob -100\nDEPOSIT alice 1.005\n",
+    "expected_stdout": "Error: amount must be positive\nOpened alice with 20.00\nOpened bob with 5.00\nError: amount must be positive\nError: amount must be positive\nError: amount must be positive\nError: amount must be positive\nError: amount must be positive\n--- Final balances ---\nalice: 20.00\nbob: 5.00\n",
+    "expected_exit": 0
+  },
+  {
+    "name": "insufficient_funds_boundary",
+    "args": [],
+    "stdin": "OPEN alice 50\nOPEN bob 10\nWITHDRAW alice 50.01\nTRANSFER bob alice 10.01\nTRANSFER bob alice 10\nWITHDRAW alice 60\nWITHDRAW alice 0.01\n",
+    "expected_stdout": "Opened alice with 50.00\nOpened bob with 10.00\nError: insufficient funds in alice\nError: insufficient funds in bob\nTransferred 10.00 from bob to alice\nWithdrew 60.00 from alice. Balance: 0.00\nError: insufficient funds in alice\n--- Final balances ---\nalice: 0.00\nbob: 0.00\n",
+    "expected_exit": 0
+  },
+  {
+    "name": "final_balances_case_sensitive_sort",
+    "args": [],
+    "stdin": "OPEN adam 1\nOPEN acc2 2\nOPEN Zed 3\nOPEN acc10 4\nOPEN Bob 5\n",
+    "expected_stdout": "Opened adam with 1.00\nOpened acc2 with 2.00\nOpened Zed with 3.00\nOpened acc10 with 4.00\nOpened Bob with 5.00\n--- Final balances ---\nBob: 5.00\nZed: 3.00\nacc10: 4.00\nacc2: 2.00\nadam: 1.00\n",
+    "expected_exit": 0
+  },
+  {
+    "name": "empty_input_prints_header_only",
+    "args": [],
+    "stdin": "",
+    "expected_stdout": "--- Final balances ---\n",
+    "expected_exit": 0
+  }
+]
+
+Write the complete Java source now.

@@ -1,0 +1,11 @@
+AVM build: 06-word-frequency  (via asm, backend claude-cli)
+[1/5] analyzing requirement
+    analyze-1: 21s, $0.046
+      main class WordFrequencyReport, 7 acceptance tests (derived by analyst from requirement)
+[2/5] generating bytecode (attempt 1)
+    generate: 47s, $0.150
+[3/5] assembling
+[4/5] running 7 tests on the JVM
+      -> PASS (7/7 tests)
+done: 2 class file(s) in proof/runs/06-word-frequency/asm-run3/classes (1 attempt(s), 71s)
+run it with:  java -cp proof/runs/06-word-frequency/asm-run3/classes WordFrequencyReport

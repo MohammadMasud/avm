@@ -1,0 +1,17 @@
+TEST small_order: PASS
+
+TEST discount_threshold: PASS
+
+TEST below_threshold: PASS
+
+TEST half_up_tax: PASS
+
+TEST half_up_discount: PASS
+
+TEST float_trap: PASS
+
+TEST invalid_rows: PASS
+
+TEST big_order: PASS
+
+TEST empty: PASS

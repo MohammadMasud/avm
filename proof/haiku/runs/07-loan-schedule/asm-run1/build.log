@@ -1,0 +1,35 @@
+AVM build: 07-loan-schedule  (via asm, backend claude-cli)
+[1/5] analyzing requirement
+    analyze-1: 20s, $0.002
+      main class LoanAmortization, 7 acceptance tests (derived by analyst from requirement)
+[2/5] generating bytecode (attempt 1)
+    generate: 69s, $0.011
+[3/5] assembling
+[4/5] running 7 tests on the JVM
+      -> acceptance tests (JVM): 1 of 7 tests failed.
+[5/5] repairing (attempt 2) after acceptance tests (JVM) failure
+    repair: 58s, $0.009
+[3/5] assembling
+[4/5] running 7 tests on the JVM
+      -> acceptance tests (JVM): 1 of 7 tests failed.
+[5/5] repairing (attempt 3) after acceptance tests (JVM) failure
+    repair: 29s, $0.006
+[3/5] assembling
+[4/5] running 7 tests on the JVM
+      -> acceptance tests (JVM): 1 of 7 tests failed.
+[5/5] repairing (attempt 4) after acceptance tests (JVM) failure
+    repair: 27s, $0.005
+[3/5] assembling
+[4/5] running 7 tests on the JVM
+      -> acceptance tests (JVM): 1 of 7 tests failed.
+[5/5] repairing (attempt 5) after acceptance tests (JVM) failure
+    repair: 29s, $0.006
+[3/5] assembling
+[4/5] running 7 tests on the JVM
+      -> acceptance tests (JVM): 1 of 7 tests failed.
+[5/5] repairing (attempt 6) after acceptance tests (JVM) failure
+    repair: 27s, $0.005
+[3/5] assembling
+[4/5] running 7 tests on the JVM
+      -> acceptance tests (JVM): 1 of 7 tests failed.
+BUILD FAILED: no passing program after 6 attempts; see trace proof/haiku/runs/07-loan-schedule/asm-run1/trace/20261222-223727

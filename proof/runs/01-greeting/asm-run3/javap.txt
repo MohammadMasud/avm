@@ -1,0 +1,203 @@
+Classfile proof/runs/01-greeting/asm-run3/classes/Greeting.class
+  Last modified Dec 22, 2026; size 1081 bytes
+  MD5 checksum c9023652d449c9877f21bfacbdc0cc16
+  Compiled from "Greeting.avm"
+public class Greeting
+  minor version: 0
+  major version: 49
+  flags: ACC_PUBLIC, ACC_SUPER
+Constant pool:
+   #1 = Utf8               Greeting
+   #2 = Class              #1             // Greeting
+   #3 = Utf8               java/lang/Object
+   #4 = Class              #3             // java/lang/Object
+   #5 = Utf8               <init>
+   #6 = Utf8               ()V
+   #7 = NameAndType        #5:#6          // "<init>":()V
+   #8 = Methodref          #4.#7          // java/lang/Object."<init>":()V
+   #9 = Utf8               LineNumberTable
+  #10 = Utf8               Code
+  #11 = Utf8               java/lang/StringBuilder
+  #12 = Class              #11            // java/lang/StringBuilder
+  #13 = Methodref          #12.#7         // java/lang/StringBuilder."<init>":()V
+  #14 = Utf8
+  #15 = String             #14            //
+  #16 = Utf8               append
+  #17 = Utf8               (Ljava/lang/String;)Ljava/lang/StringBuilder;
+  #18 = NameAndType        #16:#17        // append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  #19 = Methodref          #12.#18        // java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  #20 = Utf8               toString
+  #21 = Utf8               ()Ljava/lang/String;
+  #22 = NameAndType        #20:#21        // toString:()Ljava/lang/String;
+  #23 = Methodref          #12.#22        // java/lang/StringBuilder.toString:()Ljava/lang/String;
+  #24 = Utf8               java/lang/String
+  #25 = Class              #24            // java/lang/String
+  #26 = Utf8               trim
+  #27 = NameAndType        #26:#21        // trim:()Ljava/lang/String;
+  #28 = Methodref          #25.#27        // java/lang/String.trim:()Ljava/lang/String;
+  #29 = Utf8               joinArgs
+  #30 = Utf8               ([Ljava/lang/String;)Ljava/lang/String;
+  #31 = NameAndType        #29:#30        // joinArgs:([Ljava/lang/String;)Ljava/lang/String;
+  #32 = Methodref          #2.#31         // Greeting.joinArgs:([Ljava/lang/String;)Ljava/lang/String;
+  #33 = Utf8               length
+  #34 = Utf8               ()I
+  #35 = NameAndType        #33:#34        // length:()I
+  #36 = Methodref          #25.#35        // java/lang/String.length:()I
+  #37 = Utf8               stranger
+  #38 = String             #37            // stranger
+  #39 = Utf8               Hello,
+  #40 = String             #39            // Hello,
+  #41 = Utf8               ! Welcome to AVM.\n
+  #42 = String             #41            // ! Welcome to AVM.\n
+  #43 = Utf8               java/lang/System
+  #44 = Class              #43            // java/lang/System
+  #45 = Utf8               out
+  #46 = Utf8               Ljava/io/PrintStream;
+  #47 = NameAndType        #45:#46        // out:Ljava/io/PrintStream;
+  #48 = Fieldref           #44.#47        // java/lang/System.out:Ljava/io/PrintStream;
+  #49 = Utf8               java/io/PrintStream
+  #50 = Class              #49            // java/io/PrintStream
+  #51 = Utf8               print
+  #52 = Utf8               (Ljava/lang/String;)V
+  #53 = NameAndType        #51:#52        // print:(Ljava/lang/String;)V
+  #54 = Methodref          #50.#53        // java/io/PrintStream.print:(Ljava/lang/String;)V
+  #55 = Utf8               flush
+  #56 = NameAndType        #55:#6         // flush:()V
+  #57 = Methodref          #50.#56        // java/io/PrintStream.flush:()V
+  #58 = Utf8               main
+  #59 = Utf8               ([Ljava/lang/String;)V
+  #60 = Utf8               Greeting.avm
+  #61 = Utf8               SourceFile
+{
+  public Greeting();
+    descriptor: ()V
+    flags: ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #8                  // Method java/lang/Object."<init>":()V
+         4: return
+      LineNumberTable:
+        line 1: 0
+
+  public static java.lang.String joinArgs(java.lang.String[]);
+    descriptor: ([Ljava/lang/String;)Ljava/lang/String;
+    flags: ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=3, locals=3, args_size=1
+         0: new           #12                 // class java/lang/StringBuilder
+         3: dup
+         4: invokespecial #13                 // Method java/lang/StringBuilder."<init>":()V
+         7: astore_1
+         8: iconst_0
+         9: istore_2
+        10: iload_2
+        11: aload_0
+        12: arraylength
+        13: if_icmpge     41
+        16: iload_2
+        17: ifeq          27
+        20: aload_1
+        21: ldc           #15                 // String
+        23: invokevirtual #19                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        26: pop
+        27: aload_1
+        28: aload_0
+        29: iload_2
+        30: aaload
+        31: invokevirtual #19                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        34: pop
+        35: iinc          2, 1
+        38: goto          10
+        41: aload_1
+        42: invokevirtual #23                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        45: invokevirtual #28                 // Method java/lang/String.trim:()Ljava/lang/String;
+        48: areturn
+      LineNumberTable:
+        line 5: 0
+        line 6: 3
+        line 7: 4
+        line 8: 7
+        line 9: 8
+        line 10: 9
+        line 12: 10
+        line 13: 11
+        line 14: 12
+        line 15: 13
+        line 16: 16
+        line 17: 17
+        line 18: 20
+        line 19: 21
+        line 20: 23
+        line 21: 26
+        line 23: 27
+        line 24: 28
+        line 25: 29
+        line 26: 30
+        line 27: 31
+        line 28: 34
+        line 29: 35
+        line 30: 38
+        line 32: 41
+        line 33: 42
+        line 34: 45
+        line 35: 48
+
+  public static void main(java.lang.String[]);
+    descriptor: ([Ljava/lang/String;)V
+    flags: ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=2, locals=3, args_size=1
+         0: aload_0
+         1: invokestatic  #32                 // Method joinArgs:([Ljava/lang/String;)Ljava/lang/String;
+         4: astore_1
+         5: aload_1
+         6: invokevirtual #36                 // Method java/lang/String.length:()I
+         9: ifne          15
+        12: ldc           #38                 // String stranger
+        14: astore_1
+        15: new           #12                 // class java/lang/StringBuilder
+        18: dup
+        19: invokespecial #13                 // Method java/lang/StringBuilder."<init>":()V
+        22: ldc           #40                 // String Hello,
+        24: invokevirtual #19                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        27: aload_1
+        28: invokevirtual #19                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        31: ldc           #42                 // String ! Welcome to AVM.\n
+        33: invokevirtual #19                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        36: invokevirtual #23                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        39: astore_2
+        40: getstatic     #48                 // Field java/lang/System.out:Ljava/io/PrintStream;
+        43: aload_2
+        44: invokevirtual #54                 // Method java/io/PrintStream.print:(Ljava/lang/String;)V
+        47: getstatic     #48                 // Field java/lang/System.out:Ljava/io/PrintStream;
+        50: invokevirtual #57                 // Method java/io/PrintStream.flush:()V
+        53: return
+      LineNumberTable:
+        line 39: 0
+        line 40: 1
+        line 41: 4
+        line 42: 5
+        line 43: 6
+        line 44: 9
+        line 45: 12
+        line 46: 14
+        line 48: 15
+        line 49: 18
+        line 50: 19
+        line 51: 22
+        line 52: 24
+        line 53: 27
+        line 54: 28
+        line 55: 31
+        line 56: 33
+        line 57: 36
+        line 58: 39
+        line 59: 40
+        line 60: 43
+        line 61: 44
+        line 62: 47
+        line 63: 50
+        line 64: 53
+}
+SourceFile: "Greeting.avm"

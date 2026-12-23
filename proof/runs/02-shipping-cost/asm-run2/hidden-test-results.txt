@@ -1,0 +1,23 @@
+TEST half_kg_a: PASS
+
+TEST exact_1kg: PASS
+
+TEST started_kg_b: PASS
+
+TEST ten_kg_c: PASS
+
+TEST max_weight: PASS
+
+TEST lowercase_zone: PASS
+
+TEST too_heavy: PASS
+
+TEST zero_weight: PASS
+
+TEST bad_weight: PASS
+
+TEST unknown_zone: PASS
+
+TEST missing_arg: PASS
+
+TEST heavy_before_zone: PASS

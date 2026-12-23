@@ -1,0 +1,408 @@
+Classfile proof/runs/02-shipping-cost/java-run1/classes/ParcelShippingCost.class
+  Last modified Dec 22, 2026; size 2145 bytes
+  MD5 checksum 34b611b866960e8385db6bef8264f94a
+  Compiled from "ParcelShippingCost.java"
+public class ParcelShippingCost
+  minor version: 0
+  major version: 52
+  flags: ACC_PUBLIC, ACC_SUPER
+Constant pool:
+    #1 = Methodref          #46.#64       // java/lang/Object."<init>":()V
+    #2 = String             #65           // ERROR: usage: <weight> <zone>
+    #3 = Methodref          #45.#66       // ParcelShippingCost.fail:(Ljava/lang/String;)V
+    #4 = Class              #67           // java/math/BigDecimal
+    #5 = Methodref          #4.#68        // java/math/BigDecimal."<init>":(Ljava/lang/String;)V
+    #6 = Class              #69           // java/lang/NumberFormatException
+    #7 = String             #70           // ERROR: invalid weight
+    #8 = Methodref          #4.#71        // java/math/BigDecimal.signum:()I
+    #9 = Fieldref           #45.#72       // ParcelShippingCost.MAX_WEIGHT:Ljava/math/BigDecimal;
+   #10 = Methodref          #4.#73        // java/math/BigDecimal.compareTo:(Ljava/math/BigDecimal;)I
+   #11 = String             #74           // ERROR: parcel too heavy (max 30 kg)
+   #12 = String             #75           // A
+   #13 = Methodref          #76.#77       // java/lang/String.equals:(Ljava/lang/Object;)Z
+   #14 = String             #78           // a
+   #15 = String             #79           // 5.00
+   #16 = String             #80           // 1.50
+   #17 = String             #81           // B
+   #18 = String             #82           // b
+   #19 = String             #83           // 8.00
+   #20 = String             #84           // 2.25
+   #21 = String             #85           // C
+   #22 = String             #86           // c
+   #23 = String             #87           // 12.00
+   #24 = String             #88           // 3.00
+   #25 = Class              #89           // java/lang/StringBuilder
+   #26 = Methodref          #25.#64       // java/lang/StringBuilder."<init>":()V
+   #27 = String             #90           // ERROR: unknown zone
+   #28 = Methodref          #25.#91       // java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+   #29 = Methodref          #25.#92       // java/lang/StringBuilder.toString:()Ljava/lang/String;
+   #30 = Fieldref           #4.#93        // java/math/BigDecimal.ONE:Ljava/math/BigDecimal;
+   #31 = Fieldref           #94.#95       // java/math/RoundingMode.CEILING:Ljava/math/RoundingMode;
+   #32 = Methodref          #4.#96        // java/math/BigDecimal.setScale:(ILjava/math/RoundingMode;)Ljava/math/BigDecimal;
+   #33 = Methodref          #4.#97        // java/math/BigDecimal.intValueExact:()I
+   #34 = Methodref          #4.#98        // java/math/BigDecimal.valueOf:(J)Ljava/math/BigDecimal;
+   #35 = Methodref          #4.#99        // java/math/BigDecimal.multiply:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+   #36 = Methodref          #4.#100       // java/math/BigDecimal.add:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+   #37 = Fieldref           #101.#102     // java/lang/System.out:Ljava/io/PrintStream;
+   #38 = String             #103          // Shipping cost: $
+   #39 = Fieldref           #94.#104      // java/math/RoundingMode.UNNECESSARY:Ljava/math/RoundingMode;
+   #40 = Methodref          #4.#105       // java/math/BigDecimal.toPlainString:()Ljava/lang/String;
+   #41 = Methodref          #106.#107     // java/io/PrintStream.println:(Ljava/lang/String;)V
+   #42 = Methodref          #106.#108     // java/io/PrintStream.flush:()V
+   #43 = Methodref          #101.#109     // java/lang/System.exit:(I)V
+   #44 = String             #110          // 30
+   #45 = Class              #111          // ParcelShippingCost
+   #46 = Class              #112          // java/lang/Object
+   #47 = Utf8               MAX_WEIGHT
+   #48 = Utf8               Ljava/math/BigDecimal;
+   #49 = Utf8               <init>
+   #50 = Utf8               ()V
+   #51 = Utf8               Code
+   #52 = Utf8               LineNumberTable
+   #53 = Utf8               main
+   #54 = Utf8               ([Ljava/lang/String;)V
+   #55 = Utf8               StackMapTable
+   #56 = Class              #69           // java/lang/NumberFormatException
+   #57 = Class              #67           // java/math/BigDecimal
+   #58 = Class              #113          // java/lang/String
+   #59 = Utf8               fail
+   #60 = Utf8               (Ljava/lang/String;)V
+   #61 = Utf8               <clinit>
+   #62 = Utf8               SourceFile
+   #63 = Utf8               ParcelShippingCost.java
+   #64 = NameAndType        #49:#50       // "<init>":()V
+   #65 = Utf8               ERROR: usage: <weight> <zone>
+   #66 = NameAndType        #59:#60       // fail:(Ljava/lang/String;)V
+   #67 = Utf8               java/math/BigDecimal
+   #68 = NameAndType        #49:#60       // "<init>":(Ljava/lang/String;)V
+   #69 = Utf8               java/lang/NumberFormatException
+   #70 = Utf8               ERROR: invalid weight
+   #71 = NameAndType        #114:#115     // signum:()I
+   #72 = NameAndType        #47:#48       // MAX_WEIGHT:Ljava/math/BigDecimal;
+   #73 = NameAndType        #116:#117     // compareTo:(Ljava/math/BigDecimal;)I
+   #74 = Utf8               ERROR: parcel too heavy (max 30 kg)
+   #75 = Utf8               A
+   #76 = Class              #113          // java/lang/String
+   #77 = NameAndType        #118:#119     // equals:(Ljava/lang/Object;)Z
+   #78 = Utf8               a
+   #79 = Utf8               5.00
+   #80 = Utf8               1.50
+   #81 = Utf8               B
+   #82 = Utf8               b
+   #83 = Utf8               8.00
+   #84 = Utf8               2.25
+   #85 = Utf8               C
+   #86 = Utf8               c
+   #87 = Utf8               12.00
+   #88 = Utf8               3.00
+   #89 = Utf8               java/lang/StringBuilder
+   #90 = Utf8               ERROR: unknown zone
+   #91 = NameAndType        #120:#121     // append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+   #92 = NameAndType        #122:#123     // toString:()Ljava/lang/String;
+   #93 = NameAndType        #124:#48      // ONE:Ljava/math/BigDecimal;
+   #94 = Class              #125          // java/math/RoundingMode
+   #95 = NameAndType        #126:#127     // CEILING:Ljava/math/RoundingMode;
+   #96 = NameAndType        #128:#129     // setScale:(ILjava/math/RoundingMode;)Ljava/math/BigDecimal;
+   #97 = NameAndType        #130:#115     // intValueExact:()I
+   #98 = NameAndType        #131:#132     // valueOf:(J)Ljava/math/BigDecimal;
+   #99 = NameAndType        #133:#134     // multiply:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+  #100 = NameAndType        #135:#134     // add:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+  #101 = Class              #136          // java/lang/System
+  #102 = NameAndType        #137:#138     // out:Ljava/io/PrintStream;
+  #103 = Utf8               Shipping cost: $
+  #104 = NameAndType        #139:#127     // UNNECESSARY:Ljava/math/RoundingMode;
+  #105 = NameAndType        #140:#123     // toPlainString:()Ljava/lang/String;
+  #106 = Class              #141          // java/io/PrintStream
+  #107 = NameAndType        #142:#60      // println:(Ljava/lang/String;)V
+  #108 = NameAndType        #143:#50      // flush:()V
+  #109 = NameAndType        #144:#145     // exit:(I)V
+  #110 = Utf8               30
+  #111 = Utf8               ParcelShippingCost
+  #112 = Utf8               java/lang/Object
+  #113 = Utf8               java/lang/String
+  #114 = Utf8               signum
+  #115 = Utf8               ()I
+  #116 = Utf8               compareTo
+  #117 = Utf8               (Ljava/math/BigDecimal;)I
+  #118 = Utf8               equals
+  #119 = Utf8               (Ljava/lang/Object;)Z
+  #120 = Utf8               append
+  #121 = Utf8               (Ljava/lang/String;)Ljava/lang/StringBuilder;
+  #122 = Utf8               toString
+  #123 = Utf8               ()Ljava/lang/String;
+  #124 = Utf8               ONE
+  #125 = Utf8               java/math/RoundingMode
+  #126 = Utf8               CEILING
+  #127 = Utf8               Ljava/math/RoundingMode;
+  #128 = Utf8               setScale
+  #129 = Utf8               (ILjava/math/RoundingMode;)Ljava/math/BigDecimal;
+  #130 = Utf8               intValueExact
+  #131 = Utf8               valueOf
+  #132 = Utf8               (J)Ljava/math/BigDecimal;
+  #133 = Utf8               multiply
+  #134 = Utf8               (Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+  #135 = Utf8               add
+  #136 = Utf8               java/lang/System
+  #137 = Utf8               out
+  #138 = Utf8               Ljava/io/PrintStream;
+  #139 = Utf8               UNNECESSARY
+  #140 = Utf8               toPlainString
+  #141 = Utf8               java/io/PrintStream
+  #142 = Utf8               println
+  #143 = Utf8               flush
+  #144 = Utf8               exit
+  #145 = Utf8               (I)V
+{
+  private static final java.math.BigDecimal MAX_WEIGHT;
+    descriptor: Ljava/math/BigDecimal;
+    flags: ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+
+  public ParcelShippingCost();
+    descriptor: ()V
+    flags: ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: return
+      LineNumberTable:
+        line 4: 0
+
+  public static void main(java.lang.String[]);
+    descriptor: ([Ljava/lang/String;)V
+    flags: ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=6, locals=7, args_size=1
+         0: aload_0
+         1: arraylength
+         2: iconst_2
+         3: if_icmpeq     12
+         6: ldc           #2                  // String ERROR: usage: <weight> <zone>
+         8: invokestatic  #3                  // Method fail:(Ljava/lang/String;)V
+        11: return
+        12: new           #4                  // class java/math/BigDecimal
+        15: dup
+        16: aload_0
+        17: iconst_0
+        18: aaload
+        19: invokespecial #5                  // Method java/math/BigDecimal."<init>":(Ljava/lang/String;)V
+        22: astore_1
+        23: goto          33
+        26: astore_2
+        27: ldc           #7                  // String ERROR: invalid weight
+        29: invokestatic  #3                  // Method fail:(Ljava/lang/String;)V
+        32: return
+        33: aload_1
+        34: invokevirtual #8                  // Method java/math/BigDecimal.signum:()I
+        37: ifgt          46
+        40: ldc           #7                  // String ERROR: invalid weight
+        42: invokestatic  #3                  // Method fail:(Ljava/lang/String;)V
+        45: return
+        46: aload_1
+        47: getstatic     #9                  // Field MAX_WEIGHT:Ljava/math/BigDecimal;
+        50: invokevirtual #10                 // Method java/math/BigDecimal.compareTo:(Ljava/math/BigDecimal;)I
+        53: ifle          62
+        56: ldc           #11                 // String ERROR: parcel too heavy (max 30 kg)
+        58: invokestatic  #3                  // Method fail:(Ljava/lang/String;)V
+        61: return
+        62: aload_0
+        63: iconst_1
+        64: aaload
+        65: astore_2
+        66: aload_2
+        67: ldc           #12                 // String A
+        69: invokevirtual #13                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        72: ifne          84
+        75: aload_2
+        76: ldc           #14                 // String a
+        78: invokevirtual #13                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        81: ifeq          108
+        84: new           #4                  // class java/math/BigDecimal
+        87: dup
+        88: ldc           #15                 // String 5.00
+        90: invokespecial #5                  // Method java/math/BigDecimal."<init>":(Ljava/lang/String;)V
+        93: astore_3
+        94: new           #4                  // class java/math/BigDecimal
+        97: dup
+        98: ldc           #16                 // String 1.50
+       100: invokespecial #5                  // Method java/math/BigDecimal."<init>":(Ljava/lang/String;)V
+       103: astore        4
+       105: goto          215
+       108: aload_2
+       109: ldc           #17                 // String B
+       111: invokevirtual #13                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       114: ifne          126
+       117: aload_2
+       118: ldc           #18                 // String b
+       120: invokevirtual #13                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       123: ifeq          150
+       126: new           #4                  // class java/math/BigDecimal
+       129: dup
+       130: ldc           #19                 // String 8.00
+       132: invokespecial #5                  // Method java/math/BigDecimal."<init>":(Ljava/lang/String;)V
+       135: astore_3
+       136: new           #4                  // class java/math/BigDecimal
+       139: dup
+       140: ldc           #20                 // String 2.25
+       142: invokespecial #5                  // Method java/math/BigDecimal."<init>":(Ljava/lang/String;)V
+       145: astore        4
+       147: goto          215
+       150: aload_2
+       151: ldc           #21                 // String C
+       153: invokevirtual #13                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       156: ifne          168
+       159: aload_2
+       160: ldc           #22                 // String c
+       162: invokevirtual #13                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       165: ifeq          192
+       168: new           #4                  // class java/math/BigDecimal
+       171: dup
+       172: ldc           #23                 // String 12.00
+       174: invokespecial #5                  // Method java/math/BigDecimal."<init>":(Ljava/lang/String;)V
+       177: astore_3
+       178: new           #4                  // class java/math/BigDecimal
+       181: dup
+       182: ldc           #24                 // String 3.00
+       184: invokespecial #5                  // Method java/math/BigDecimal."<init>":(Ljava/lang/String;)V
+       187: astore        4
+       189: goto          215
+       192: new           #25                 // class java/lang/StringBuilder
+       195: dup
+       196: invokespecial #26                 // Method java/lang/StringBuilder."<init>":()V
+       199: ldc           #27                 // String ERROR: unknown zone
+       201: invokevirtual #28                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       204: aload_2
+       205: invokevirtual #28                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       208: invokevirtual #29                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       211: invokestatic  #3                  // Method fail:(Ljava/lang/String;)V
+       214: return
+       215: aload_1
+       216: getstatic     #30                 // Field java/math/BigDecimal.ONE:Ljava/math/BigDecimal;
+       219: invokevirtual #10                 // Method java/math/BigDecimal.compareTo:(Ljava/math/BigDecimal;)I
+       222: ifgt          229
+       225: iconst_1
+       226: goto          240
+       229: aload_1
+       230: iconst_0
+       231: getstatic     #31                 // Field java/math/RoundingMode.CEILING:Ljava/math/RoundingMode;
+       234: invokevirtual #32                 // Method java/math/BigDecimal.setScale:(ILjava/math/RoundingMode;)Ljava/math/BigDecimal;
+       237: invokevirtual #33                 // Method java/math/BigDecimal.intValueExact:()I
+       240: istore        5
+       242: aload_3
+       243: aload         4
+       245: iload         5
+       247: i2l
+       248: lconst_1
+       249: lsub
+       250: invokestatic  #34                 // Method java/math/BigDecimal.valueOf:(J)Ljava/math/BigDecimal;
+       253: invokevirtual #35                 // Method java/math/BigDecimal.multiply:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+       256: invokevirtual #36                 // Method java/math/BigDecimal.add:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+       259: astore        6
+       261: getstatic     #37                 // Field java/lang/System.out:Ljava/io/PrintStream;
+       264: new           #25                 // class java/lang/StringBuilder
+       267: dup
+       268: invokespecial #26                 // Method java/lang/StringBuilder."<init>":()V
+       271: ldc           #38                 // String Shipping cost: $
+       273: invokevirtual #28                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       276: aload         6
+       278: iconst_2
+       279: getstatic     #39                 // Field java/math/RoundingMode.UNNECESSARY:Ljava/math/RoundingMode;
+       282: invokevirtual #32                 // Method java/math/BigDecimal.setScale:(ILjava/math/RoundingMode;)Ljava/math/BigDecimal;
+       285: invokevirtual #40                 // Method java/math/BigDecimal.toPlainString:()Ljava/lang/String;
+       288: invokevirtual #28                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       291: invokevirtual #29                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       294: invokevirtual #41                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+       297: return
+      Exception table:
+         from    to  target type
+            12    23    26   Class java/lang/NumberFormatException
+      LineNumberTable:
+        line 9: 0
+        line 10: 6
+        line 11: 11
+        line 16: 12
+        line 20: 23
+        line 17: 26
+        line 18: 27
+        line 19: 32
+        line 21: 33
+        line 22: 40
+        line 23: 45
+        line 25: 46
+        line 26: 56
+        line 27: 61
+        line 30: 62
+        line 33: 66
+        line 34: 84
+        line 35: 94
+        line 36: 108
+        line 37: 126
+        line 38: 136
+        line 39: 150
+        line 40: 168
+        line 41: 178
+        line 43: 192
+        line 44: 214
+        line 48: 215
+        line 50: 234
+        line 52: 242
+        line 53: 261
+        line 54: 297
+      StackMapTable: number_of_entries = 14
+        frame_type = 12 /* same */
+        frame_type = 77 /* same_locals_1_stack_item */
+          stack = [ class java/lang/NumberFormatException ]
+        frame_type = 252 /* append */
+          offset_delta = 6
+          locals = [ class java/math/BigDecimal ]
+        frame_type = 12 /* same */
+        frame_type = 15 /* same */
+        frame_type = 252 /* append */
+          offset_delta = 21
+          locals = [ class java/lang/String ]
+        frame_type = 23 /* same */
+        frame_type = 17 /* same */
+        frame_type = 23 /* same */
+        frame_type = 17 /* same */
+        frame_type = 23 /* same */
+        frame_type = 253 /* append */
+          offset_delta = 22
+          locals = [ class java/math/BigDecimal, class java/math/BigDecimal ]
+        frame_type = 13 /* same */
+        frame_type = 74 /* same_locals_1_stack_item */
+          stack = [ int ]
+
+  private static void fail(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+    flags: ACC_PRIVATE, ACC_STATIC
+    Code:
+      stack=2, locals=1, args_size=1
+         0: getstatic     #37                 // Field java/lang/System.out:Ljava/io/PrintStream;
+         3: aload_0
+         4: invokevirtual #41                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+         7: getstatic     #37                 // Field java/lang/System.out:Ljava/io/PrintStream;
+        10: invokevirtual #42                 // Method java/io/PrintStream.flush:()V
+        13: iconst_1
+        14: invokestatic  #43                 // Method java/lang/System.exit:(I)V
+        17: return
+      LineNumberTable:
+        line 57: 0
+        line 58: 7
+        line 59: 13
+        line 60: 17
+
+  static {};
+    descriptor: ()V
+    flags: ACC_STATIC
+    Code:
+      stack=3, locals=0, args_size=0
+         0: new           #4                  // class java/math/BigDecimal
+         3: dup
+         4: ldc           #44                 // String 30
+         6: invokespecial #5                  // Method java/math/BigDecimal."<init>":(Ljava/lang/String;)V
+         9: putstatic     #9                  // Field MAX_WEIGHT:Ljava/math/BigDecimal;
+        12: return
+      LineNumberTable:
+        line 6: 0
+}
+SourceFile: "ParcelShippingCost.java"

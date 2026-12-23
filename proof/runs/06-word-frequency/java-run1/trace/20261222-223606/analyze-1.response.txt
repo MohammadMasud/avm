@@ -1,0 +1,69 @@
+```json
+{
+  "main_class": "WordFrequencyReport",
+  "summary": "Reads customer feedback text from standard input and prints the total and distinct word counts, followed by the top N most frequent non-stop words.",
+  "io_contract": "Arguments: optional first argument N, a positive decimal integer giving the maximum number of top words to show; default 3 when absent. Standard input: all text is read until end of file and may be empty or span multiple lines. A word is a maximal run of ASCII letters (a-z, A-Z); every other character, including digits, apostrophes, hyphens, underscores, whitespace and non-ASCII letters, is a separator. Words are converted to lowercase (locale-independent), then the stop words the, a, an, and, or, of, to, in, is, it are removed. Standard output, when at least one word remains: the first line is 'Total words: <count>, distinct: <count>', where both counts are taken after stop-word removal and cover all remaining words, not only the top N. It is followed by min(N, distinct) lines formatted '<rank>. <word> (<count>)', with rank starting at 1 and increasing by 1 per line, sorted by count descending and then by word alphabetically ascending. When no words remain, the only output is the line 'No words found.'. Every output line ends with a newline, with no blank lines or extra spaces. Exit code: 0 on success, including when no words are found. If N is not a positive integer, print an error message to standard error, print nothing to standard output, and exit with code 1.",
+  "assumptions": [
+    "Apostrophes, hyphens, digits and underscores split words, so \"don't\" yields the words 'don' and 't'.",
+    "Non-ASCII letters are separators, so 'café' yields the word 'caf'.",
+    "Stop words are matched case-insensitively, after lowercasing.",
+    "The total and distinct counts cover all words remaining after stop-word removal, regardless of N.",
+    "Tied words receive consecutive ranks rather than a shared rank.",
+    "The requirement does not define behaviour for an invalid N (non-numeric, zero or negative); it is treated as an error with a message on standard error, no standard output and exit code 1. This is not covered by the tests.",
+    "Command-line arguments after the first are ignored.",
+    "Finding no words is a normal outcome and exits with code 0.",
+    "Each output line, including the last, ends with a newline."
+  ],
+  "tests": [
+    {
+      "name": "default_top_three",
+      "args": [],
+      "stdin": "The app is great. Great support, and the app is fast!\nSupport was great.\n",
+      "expected_stdout": "Total words: 9, distinct: 5\n1. great (3)\n2. app (2)\n3. support (2)\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "explicit_n_with_alphabetical_ties",
+      "args": ["2"],
+      "stdin": "pear apple fig pear apple kiwi\n",
+      "expected_stdout": "Total words: 6, distinct: 4\n1. apple (2)\n2. pear (2)\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "fewer_distinct_words_than_n",
+      "args": ["10"],
+      "stdin": "Slow delivery, SLOW refund\n",
+      "expected_stdout": "Total words: 4, distinct: 3\n1. slow (2)\n2. delivery (1)\n3. refund (1)\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "non_letters_separate_words",
+      "args": ["10"],
+      "stdin": "don't re-order item42b item_b\n",
+      "expected_stdout": "Total words: 8, distinct: 6\n1. b (2)\n2. item (2)\n3. don (1)\n4. order (1)\n5. re (1)\n6. t (1)\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "non_ascii_letters_separate_words",
+      "args": ["1"],
+      "stdin": "Café café cafe\n",
+      "expected_stdout": "Total words: 3, distinct: 2\n1. caf (2)\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "empty_input",
+      "args": [],
+      "stdin": "",
+      "expected_stdout": "No words found.\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "only_stop_words_and_symbols",
+      "args": ["5"],
+      "stdin": "The AN and, OR of to in IS it a 123 !!!\n",
+      "expected_stdout": "No words found.\n",
+      "expected_exit": 0
+    }
+  ]
+}
+```

@@ -1,0 +1,71 @@
+{
+  "main_class": "BankLedger",
+  "summary": "A command-line ledger that reads banking commands from standard input, applies exact two-decimal arithmetic with overdraft protection, and prints per-command results followed by sorted final balances.",
+  "io_contract": "Input: the program reads standard input line by line. Each line is one command, with words separated by single spaces. Empty lines are ignored. The program takes no command-line arguments.\nCommands: OPEN <account> <amount> | DEPOSIT <account> <amount> | WITHDRAW <account> <amount> | TRANSFER <from> <to> <amount> | BALANCE <account>.\nAmount grammar: one or more ASCII digits, optionally followed by '.' and one or two digits (e.g. 5, 5.5, 5.50, 0.05). Anything else is invalid, including signs, exponents, leading '.', trailing '.', and more than two decimals.\nOutput: standard output only, one line per event, each terminated by '\\n'. Every amount and balance is printed with exactly two decimals (e.g. 100.00). Success lines: 'Opened <account> with <amount>', 'Deposited <amount> to <account>. Balance: <balance>', 'Withdrew <amount> from <account>. Balance: <balance>', 'Transferred <amount> from <from> to <to>', '<account>: <balance>' for BALANCE. Error lines are printed to standard output with the exact texts 'Error: invalid command', 'Error: account <account> already exists', 'Error: unknown account <account>', 'Error: amount must be positive', 'Error: insufficient funds in <account>'. A failing command has no effect on balances.\nAt end of input, print '--- Final balances ---' then one line '<account>: <balance>' per account, sorted by account name using case-sensitive ordinal (Java String natural) order. If no accounts exist, only the header line is printed.\nExit code: 0 for all normal runs, including runs where commands produced error lines. Non-zero only on an internal failure such as an unreadable standard input.",
+  "assumptions": [
+    "Account names are single space-free tokens and are case-sensitive ('Alice' and 'alice' are different accounts).",
+    "The command word must match exactly in uppercase; 'open' is an invalid command.",
+    "Rule 2 (account existence) is checked before rule 3 (amount validity), so DEPOSIT to an unknown account with a bad amount reports 'unknown account'.",
+    "Malformed amounts (signs, exponents, more than two decimals, '.5', '5.') are treated as 'not a valid number' and report 'Error: amount must be positive', as the requirement assigns both cases to that message.",
+    "Amounts such as '5' and '5.5' are accepted and printed with two decimals ('5.00', '5.50').",
+    "Amounts of exactly zero are rejected by rule 3. Withdrawing or transferring exactly the available balance is allowed.",
+    "A line containing only whitespace is treated the same as an empty line and ignored.",
+    "Error messages go to standard output, not standard error, and do not change the exit code.",
+    "For TRANSFER, the source account is checked before the destination account, and both are checked before the amount rules, consistent with the stated order.",
+    "A TRANSFER where from and to are the same account is not specified by the requirement and is not tested; it follows the normal rules.",
+    "Balances are unbounded and exact (for example, arbitrary-precision decimal or integer cents), so no overflow handling is needed for the tested cases.",
+    "Each output line ends with a newline, including the final header or balance line."
+  ],
+  "tests": [
+    {
+      "name": "basic_open_deposit_withdraw_balance",
+      "args": [],
+      "stdin": "OPEN alice 100\nDEPOSIT alice 25.5\nWITHDRAW alice 30.25\nBALANCE alice\n",
+      "expected_stdout": "Opened alice with 100.00\nDeposited 25.50 to alice. Balance: 125.50\nWithdrew 30.25 from alice. Balance: 95.25\nalice: 95.25\n--- Final balances ---\nalice: 95.25\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "transfer_and_case_sensitive_sorting",
+      "args": [],
+      "stdin": "OPEN bob 50\nOPEN Alice 20\nTRANSFER bob Alice 12.5\n",
+      "expected_stdout": "Opened bob with 50.00\nOpened Alice with 20.00\nTransferred 12.50 from bob to Alice\n--- Final balances ---\nAlice: 32.50\nbob: 37.50\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "error_rules_checked_in_order",
+      "args": [],
+      "stdin": "OPEN carol 10\nOPEN carol 5\nDEPOSIT dave 5\nDEPOSIT carol -3\nDEPOSIT carol 0\nDEPOSIT carol 1.005\nWITHDRAW carol 10.01\nWITHDRAW carol 10\nBALANCE carol\n",
+      "expected_stdout": "Opened carol with 10.00\nError: account carol already exists\nError: unknown account dave\nError: amount must be positive\nError: amount must be positive\nError: amount must be positive\nError: insufficient funds in carol\nWithdrew 10.00 from carol. Balance: 0.00\ncarol: 0.00\n--- Final balances ---\ncarol: 0.00\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "invalid_commands_and_blank_line_ignored",
+      "args": [],
+      "stdin": "open x 5\nDEPOSIT x\nFOO a b\n\nOPEN x 5\nBALANCE y\n",
+      "expected_stdout": "Error: invalid command\nError: invalid command\nError: invalid command\nOpened x with 5.00\nError: unknown account y\n--- Final balances ---\nx: 5.00\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "exact_decimal_arithmetic_no_float_drift",
+      "args": [],
+      "stdin": "OPEN a 0.1\nDEPOSIT a 0.2\nWITHDRAW a 0.3\n",
+      "expected_stdout": "Opened a with 0.10\nDeposited 0.20 to a. Balance: 0.30\nWithdrew 0.30 from a. Balance: 0.00\n--- Final balances ---\na: 0.00\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "transfer_unknown_accounts_and_insufficient_funds",
+      "args": [],
+      "stdin": "OPEN p 10\nOPEN q 5\nTRANSFER p zz 1\nTRANSFER zz p 1\nTRANSFER p q 10.01\nTRANSFER p q 10\n",
+      "expected_stdout": "Opened p with 10.00\nOpened q with 5.00\nError: unknown account zz\nError: unknown account zz\nError: insufficient funds in p\nTransferred 10.00 from p to q\n--- Final balances ---\np: 0.00\nq: 15.00\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "empty_input_prints_only_header",
+      "args": [],
+      "stdin": "",
+      "expected_stdout": "--- Final balances ---\n",
+      "expected_exit": 0
+    }
+  ],
+  "tests_source": "derived by analyst from requirement"
+}

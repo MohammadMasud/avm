@@ -1,0 +1,49 @@
+{
+  "avm": "0.1.0",
+  "name": "04-bank-ledger",
+  "main_class": "BankLedger",
+  "run": "java -cp proof/haiku/runs/04-bank-ledger/asm-run1/classes BankLedger",
+  "via": "direct bytecode (AVM-ASM)",
+  "requirement_sha256": "3def394a6eb97a0c6768d009f1aea132d1a5ea9886d4f85cf9a76ff81f5bade8",
+  "summary": "A command-line ledger that reads banking commands from standard input, applies them with exact cent-based arithmetic, reports each result or error, and prints sorted final balances at the end.",
+  "io_contract": "Input: no command-line arguments are used. Standard input contains commands, one per line, split on single spaces. Lines that are empty are ignored. Output: standard output, UTF-8, every line terminated by \\n. Each command prints exactly one line on success or on error, as specified by the requirement. Amounts are always printed with exactly two decimals (e.g. 100 -> 100.00, 0.1 -> 0.10). After end of input, print '--- Final balances ---' then one line '<account>: <balance>' per account sorted by account name using case-sensitive ordering (uppercase letters sort before lowercase, as in String natural order). If no accounts exist, only the header line is printed. Errors are printed to standard output, not standard error. Exit code: 0 on normal completion, including when individual commands fail. Non-zero is used only for unexpected internal failures, which the tests do not exercise.",
+  "assumptions": [
+    "Command words are case-sensitive; only the uppercase words OPEN, DEPOSIT, WITHDRAW, TRANSFER and BALANCE are recognised. Any other word, such as 'open', is an invalid command.",
+    "A valid amount matches the pattern digits with an optional fractional part of one or two digits (e.g. 5, 5.0, 5.00). Forms with a leading plus sign, a leading decimal point (.5), a thousands separator, or more than two decimals (10.005) are not valid numbers and produce 'Error: amount must be positive' under rule 3.",
+    "An amount of zero or any negative value fails rule 3 with the same error message.",
+    "Check order for OPEN is: wrong word count, then account already exists (rule 2), then amount (rule 3). For DEPOSIT, WITHDRAW and BALANCE, the account must exist (rule 2) before the amount is checked (rule 3). For TRANSFER, the source account is checked first, then the destination account, then the amount.",
+    "A WITHDRAW or TRANSFER is rejected with 'insufficient funds' only if the amount is strictly greater than the current balance; withdrawing or transferring exactly the balance is allowed and leaves a balance of 0.00.",
+    "An account whose balance reaches 0.00 still exists and is listed in the final balances.",
+    "Amounts echoed in the success messages (Opened, Deposited, Withdrew, Transferred) are printed in the two-decimal format, not as typed by the user.",
+    "Account names are any non-empty token without spaces and are case-sensitive, so 'Alice' and 'alice' are different accounts.",
+    "A line with extra spaces or with a trailing carriage return is handled as follows: trailing carriage returns are stripped, and any other line is split exactly on single spaces, so extra spaces create empty words and the line is an invalid command.",
+    "Balances are held as exact integer cents or BigDecimal values, so no floating-point rounding error can occur.",
+    "There is no upper limit on the size of an amount or balance beyond what exact decimal arithmetic can hold."
+  ],
+  "tests_source": "derived by analyst from requirement",
+  "tests_passed": 6,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": true,
+      "stage": null,
+      "tests_passed": 6,
+      "tests_total": 6
+    }
+  ],
+  "backend": "claude-cli",
+  "models": [
+    "claude-haiku-5-5"
+  ],
+  "llm_cost_usd": 0.0151,
+  "build_seconds": 104.5,
+  "classes": [
+    {
+      "file": "BankLedger.class",
+      "bytes": 6427,
+      "sha256": "61c0065a54842316407d2929ef3b8816550ca566509f59873c2834c8e3d3a1d3",
+      "class_version": "49.0"
+    }
+  ],
+  "trace": "proof/haiku/runs/04-bank-ledger/asm-run1/trace/20261222-223727"
+}

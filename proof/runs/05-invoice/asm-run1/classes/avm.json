@@ -1,0 +1,48 @@
+{
+  "avm": "0.1.0",
+  "name": "05-invoice",
+  "main_class": "InvoiceCalculator",
+  "run": "java -cp proof/runs/05-invoice/asm-run1/classes InvoiceCalculator",
+  "via": "direct bytecode (AVM-ASM)",
+  "requirement_sha256": "347fa2092986af3c40fbdc561f0c4f7bf7390b9122b6f689efe089c4ec8d9b38",
+  "summary": "Reads order lines of the form name;quantity;unit price from standard input and prints each line total followed by subtotal, discount, tax and total, rounding money half-up to cents at every step.",
+  "io_contract": "No command-line arguments are used. Standard input holds zero or more rows separated by newlines. Each row has the form `<item name>;<quantity>;<unit price>`. Empty or whitespace-only rows are ignored and produce no output. A row is valid when it splits on ';' into exactly 3 fields, the quantity is a positive integer (1 or more, digits only), and the unit price is a non-negative decimal number. For each valid row, in input order, the program prints `<item name> x<quantity> @ <unit price> = <line total>`. The unit price is printed with two decimals, so input `0` prints as `0.00`. For each malformed row it prints `Invalid line: <row>` at that position, using the row exactly as read without its line terminator, and the row adds nothing to the totals. After all rows the program prints `Subtotal: <s>`, `Discount: <d>`, `Tax: <t>` and `Total: <T>`, each on its own line. Money values are BigDecimal-exact and rounded HALF_UP to 2 decimals at every step: line total = qty × price; subtotal = sum of line totals; discount = 10% of subtotal if subtotal >= 500.00, else 0.00; tax = 8.25% of (subtotal - discount); total = subtotal - discount + tax. Every amount is printed with exactly two decimals, with no currency symbol and no thousands separator. Every output line ends with '\\n'. The exit code is always 0, including when some rows are malformed.",
+  "assumptions": [
+    "Command-line arguments are not used.",
+    "Rows that are empty or contain only whitespace count as empty rows and are ignored silently.",
+    "A unit price of 0 is valid because the requirement allows non-negative prices.",
+    "The unit price is echoed with exactly two decimals, consistent with 'every amount is printed with exactly two decimals'.",
+    "Malformed rows are printed verbatim after 'Invalid line: ' and do not affect any totals.",
+    "Quantities such as '0', '1.5' or non-digits are malformed. Prices that are negative or not numeric are malformed. Rows without exactly 3 ';'-separated fields are malformed.",
+    "The discount applies when the subtotal is exactly 500.00.",
+    "When there are no valid rows, the summary lines still print with all amounts 0.00.",
+    "The exit code is 0 in all cases.",
+    "Floating-point binary arithmetic must not be used. Exact decimal arithmetic with HALF_UP rounding is required, for example tax 37.125 rounds to 37.13."
+  ],
+  "tests_source": "derived by analyst from requirement",
+  "tests_passed": 8,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": true,
+      "stage": null,
+      "tests_passed": 8,
+      "tests_total": 8
+    }
+  ],
+  "backend": "claude-cli",
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "llm_cost_usd": 0.2273,
+  "build_seconds": 74.6,
+  "classes": [
+    {
+      "file": "InvoiceCalculator.class",
+      "bytes": 3078,
+      "sha256": "23a69a72b97a2018afd5fd42f33cfbb8905893667db7e3929dd216d640c0e3b3",
+      "class_version": "49.0"
+    }
+  ],
+  "trace": "proof/runs/05-invoice/asm-run1/trace/20261222-222755"
+}

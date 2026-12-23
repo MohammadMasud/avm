@@ -1,0 +1,1150 @@
+Classfile proof/runs/08-inventory-fifo/asm-run1/classes/FifoInventoryTracker.class
+  Last modified Dec 22, 2026; size 5306 bytes
+  MD5 checksum 0ea2d78dad0561567da9e93a71163a9b
+  Compiled from "FifoInventoryTracker.avm"
+public class FifoInventoryTracker
+  minor version: 0
+  major version: 49
+  flags: ACC_PUBLIC, ACC_SUPER
+Constant pool:
+    #1 = Utf8               FifoInventoryTracker
+    #2 = Class              #1            // FifoInventoryTracker
+    #3 = Utf8               java/lang/Object
+    #4 = Class              #3            // java/lang/Object
+    #5 = Utf8               <init>
+    #6 = Utf8               ()V
+    #7 = NameAndType        #5:#6         // "<init>":()V
+    #8 = Methodref          #4.#7         // java/lang/Object."<init>":()V
+    #9 = Utf8               LineNumberTable
+   #10 = Utf8               Code
+   #11 = Utf8               java/io/BufferedReader
+   #12 = Class              #11           // java/io/BufferedReader
+   #13 = Utf8               java/io/InputStreamReader
+   #14 = Class              #13           // java/io/InputStreamReader
+   #15 = Utf8               java/lang/System
+   #16 = Class              #15           // java/lang/System
+   #17 = Utf8               in
+   #18 = Utf8               Ljava/io/InputStream;
+   #19 = NameAndType        #17:#18       // in:Ljava/io/InputStream;
+   #20 = Fieldref           #16.#19       // java/lang/System.in:Ljava/io/InputStream;
+   #21 = Utf8               UTF-8
+   #22 = String             #21           // UTF-8
+   #23 = Utf8               (Ljava/io/InputStream;Ljava/lang/String;)V
+   #24 = NameAndType        #5:#23        // "<init>":(Ljava/io/InputStream;Ljava/lang/String;)V
+   #25 = Methodref          #14.#24       // java/io/InputStreamReader."<init>":(Ljava/io/InputStream;Ljava/lang/String;)V
+   #26 = Utf8               (Ljava/io/Reader;)V
+   #27 = NameAndType        #5:#26        // "<init>":(Ljava/io/Reader;)V
+   #28 = Methodref          #12.#27       // java/io/BufferedReader."<init>":(Ljava/io/Reader;)V
+   #29 = Utf8               java/util/TreeMap
+   #30 = Class              #29           // java/util/TreeMap
+   #31 = Methodref          #30.#7        // java/util/TreeMap."<init>":()V
+   #32 = Utf8               readLine
+   #33 = Utf8               ()Ljava/lang/String;
+   #34 = NameAndType        #32:#33       // readLine:()Ljava/lang/String;
+   #35 = Methodref          #12.#34       // java/io/BufferedReader.readLine:()Ljava/lang/String;
+   #36 = Utf8               process
+   #37 = Utf8               (Ljava/lang/String;Ljava/util/TreeMap;)J
+   #38 = NameAndType        #36:#37       // process:(Ljava/lang/String;Ljava/util/TreeMap;)J
+   #39 = Methodref          #2.#38        // FifoInventoryTracker.process:(Ljava/lang/String;Ljava/util/TreeMap;)J
+   #40 = Utf8               out
+   #41 = Utf8               Ljava/io/PrintStream;
+   #42 = NameAndType        #40:#41       // out:Ljava/io/PrintStream;
+   #43 = Fieldref           #16.#42       // java/lang/System.out:Ljava/io/PrintStream;
+   #44 = Utf8               INVENTORY
+   #45 = String             #44           // INVENTORY
+   #46 = Utf8               java/io/PrintStream
+   #47 = Class              #46           // java/io/PrintStream
+   #48 = Utf8               println
+   #49 = Utf8               (Ljava/lang/String;)V
+   #50 = NameAndType        #48:#49       // println:(Ljava/lang/String;)V
+   #51 = Methodref          #47.#50       // java/io/PrintStream.println:(Ljava/lang/String;)V
+   #52 = Utf8               entrySet
+   #53 = Utf8               ()Ljava/util/Set;
+   #54 = NameAndType        #52:#53       // entrySet:()Ljava/util/Set;
+   #55 = Methodref          #30.#54       // java/util/TreeMap.entrySet:()Ljava/util/Set;
+   #56 = Utf8               java/util/Set
+   #57 = Class              #56           // java/util/Set
+   #58 = Utf8               iterator
+   #59 = Utf8               ()Ljava/util/Iterator;
+   #60 = NameAndType        #58:#59       // iterator:()Ljava/util/Iterator;
+   #61 = InterfaceMethodref #57.#60       // java/util/Set.iterator:()Ljava/util/Iterator;
+   #62 = Utf8               java/util/Iterator
+   #63 = Class              #62           // java/util/Iterator
+   #64 = Utf8               hasNext
+   #65 = Utf8               ()Z
+   #66 = NameAndType        #64:#65       // hasNext:()Z
+   #67 = InterfaceMethodref #63.#66       // java/util/Iterator.hasNext:()Z
+   #68 = Utf8               next
+   #69 = Utf8               ()Ljava/lang/Object;
+   #70 = NameAndType        #68:#69       // next:()Ljava/lang/Object;
+   #71 = InterfaceMethodref #63.#70       // java/util/Iterator.next:()Ljava/lang/Object;
+   #72 = Utf8               java/util/Map$Entry
+   #73 = Class              #72           // java/util/Map$Entry
+   #74 = Utf8               java/lang/StringBuilder
+   #75 = Class              #74           // java/lang/StringBuilder
+   #76 = Methodref          #75.#7        // java/lang/StringBuilder."<init>":()V
+   #77 = Utf8               getKey
+   #78 = NameAndType        #77:#69       // getKey:()Ljava/lang/Object;
+   #79 = InterfaceMethodref #73.#78       // java/util/Map$Entry.getKey:()Ljava/lang/Object;
+   #80 = Utf8               java/lang/String
+   #81 = Class              #80           // java/lang/String
+   #82 = Utf8               append
+   #83 = Utf8               (Ljava/lang/String;)Ljava/lang/StringBuilder;
+   #84 = NameAndType        #82:#83       // append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+   #85 = Methodref          #75.#84       // java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+   #86 = Utf8               :
+   #87 = String             #86           // :
+   #88 = Utf8               getValue
+   #89 = NameAndType        #88:#69       // getValue:()Ljava/lang/Object;
+   #90 = InterfaceMethodref #73.#89       // java/util/Map$Entry.getValue:()Ljava/lang/Object;
+   #91 = Utf8               java/util/ArrayList
+   #92 = Class              #91           // java/util/ArrayList
+   #93 = Utf8               stock
+   #94 = Utf8               (Ljava/util/ArrayList;)J
+   #95 = NameAndType        #93:#94       // stock:(Ljava/util/ArrayList;)J
+   #96 = Methodref          #2.#95        // FifoInventoryTracker.stock:(Ljava/util/ArrayList;)J
+   #97 = Utf8               (J)Ljava/lang/StringBuilder;
+   #98 = NameAndType        #82:#97       // append:(J)Ljava/lang/StringBuilder;
+   #99 = Methodref          #75.#98       // java/lang/StringBuilder.append:(J)Ljava/lang/StringBuilder;
+  #100 = Utf8                units, value
+  #101 = String             #100          //  units, value
+  #102 = Utf8               value
+  #103 = NameAndType        #102:#94      // value:(Ljava/util/ArrayList;)J
+  #104 = Methodref          #2.#103       // FifoInventoryTracker.value:(Ljava/util/ArrayList;)J
+  #105 = Utf8               fmt
+  #106 = Utf8               (J)Ljava/lang/String;
+  #107 = NameAndType        #105:#106     // fmt:(J)Ljava/lang/String;
+  #108 = Methodref          #2.#107       // FifoInventoryTracker.fmt:(J)Ljava/lang/String;
+  #109 = Utf8               toString
+  #110 = NameAndType        #109:#33      // toString:()Ljava/lang/String;
+  #111 = Methodref          #75.#110      // java/lang/StringBuilder.toString:()Ljava/lang/String;
+  #112 = Utf8               TOTAL PROFIT:
+  #113 = String             #112          // TOTAL PROFIT:
+  #114 = Utf8               flush
+  #115 = NameAndType        #114:#6       // flush:()V
+  #116 = Methodref          #47.#115      // java/io/PrintStream.flush:()V
+  #117 = Utf8               main
+  #118 = Utf8               ([Ljava/lang/String;)V
+  #119 = Utf8               trim
+  #120 = NameAndType        #119:#33      // trim:()Ljava/lang/String;
+  #121 = Methodref          #81.#120      // java/lang/String.trim:()Ljava/lang/String;
+  #122 = Utf8               isEmpty
+  #123 = NameAndType        #122:#65      // isEmpty:()Z
+  #124 = Methodref          #81.#123      // java/lang/String.isEmpty:()Z
+  #125 = Utf8               \s+
+  #126 = String             #125          // \s+
+  #127 = Utf8               split
+  #128 = Utf8               (Ljava/lang/String;)[Ljava/lang/String;
+  #129 = NameAndType        #127:#128     // split:(Ljava/lang/String;)[Ljava/lang/String;
+  #130 = Methodref          #81.#129      // java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;
+  #131 = Utf8               parseQty
+  #132 = Utf8               (Ljava/lang/String;)J
+  #133 = NameAndType        #131:#132     // parseQty:(Ljava/lang/String;)J
+  #134 = Methodref          #2.#133       // FifoInventoryTracker.parseQty:(Ljava/lang/String;)J
+  #135 = Utf8               parseMoney
+  #136 = NameAndType        #135:#132     // parseMoney:(Ljava/lang/String;)J
+  #137 = Methodref          #2.#136       // FifoInventoryTracker.parseMoney:(Ljava/lang/String;)J
+  #138 = Utf8               BUY
+  #139 = String             #138          // BUY
+  #140 = Utf8               equals
+  #141 = Utf8               (Ljava/lang/Object;)Z
+  #142 = NameAndType        #140:#141     // equals:(Ljava/lang/Object;)Z
+  #143 = Methodref          #81.#142      // java/lang/String.equals:(Ljava/lang/Object;)Z
+  #144 = Utf8               SELL
+  #145 = String             #144          // SELL
+  #146 = Utf8               INVALID
+  #147 = String             #146          // INVALID
+  #148 = Utf8               buy
+  #149 = Utf8               (Ljava/lang/String;JJLjava/util/TreeMap;)V
+  #150 = NameAndType        #148:#149     // buy:(Ljava/lang/String;JJLjava/util/TreeMap;)V
+  #151 = Methodref          #2.#150       // FifoInventoryTracker.buy:(Ljava/lang/String;JJLjava/util/TreeMap;)V
+  #152 = Utf8               sell
+  #153 = Utf8               (Ljava/lang/String;JJLjava/util/TreeMap;)J
+  #154 = NameAndType        #152:#153     // sell:(Ljava/lang/String;JJLjava/util/TreeMap;)J
+  #155 = Methodref          #2.#154       // FifoInventoryTracker.sell:(Ljava/lang/String;JJLjava/util/TreeMap;)J
+  #156 = Utf8               [0-9]+
+  #157 = String             #156          // [0-9]+
+  #158 = Utf8               matches
+  #159 = Utf8               (Ljava/lang/String;)Z
+  #160 = NameAndType        #158:#159     // matches:(Ljava/lang/String;)Z
+  #161 = Methodref          #81.#160      // java/lang/String.matches:(Ljava/lang/String;)Z
+  #162 = Utf8               java/lang/Long
+  #163 = Class              #162          // java/lang/Long
+  #164 = Utf8               parseLong
+  #165 = NameAndType        #164:#132     // parseLong:(Ljava/lang/String;)J
+  #166 = Methodref          #163.#165     // java/lang/Long.parseLong:(Ljava/lang/String;)J
+  #167 = Utf8               java/lang/NumberFormatException
+  #168 = Class              #167          // java/lang/NumberFormatException
+  #169 = Utf8               [0-9]+(\.[0-9]{1,2})?
+  #170 = String             #169          // [0-9]+(\.[0-9]{1,2})?
+  #171 = Utf8               java/math/BigDecimal
+  #172 = Class              #171          // java/math/BigDecimal
+  #173 = NameAndType        #5:#49        // "<init>":(Ljava/lang/String;)V
+  #174 = Methodref          #172.#173     // java/math/BigDecimal."<init>":(Ljava/lang/String;)V
+  #175 = Utf8               movePointRight
+  #176 = Utf8               (I)Ljava/math/BigDecimal;
+  #177 = NameAndType        #175:#176     // movePointRight:(I)Ljava/math/BigDecimal;
+  #178 = Methodref          #172.#177     // java/math/BigDecimal.movePointRight:(I)Ljava/math/BigDecimal;
+  #179 = Utf8               longValueExact
+  #180 = Utf8               ()J
+  #181 = NameAndType        #179:#180     // longValueExact:()J
+  #182 = Methodref          #172.#181     // java/math/BigDecimal.longValueExact:()J
+  #183 = Utf8               java/lang/ArithmeticException
+  #184 = Class              #183          // java/lang/ArithmeticException
+  #185 = Utf8               valueOf
+  #186 = Utf8               (JI)Ljava/math/BigDecimal;
+  #187 = NameAndType        #185:#186     // valueOf:(JI)Ljava/math/BigDecimal;
+  #188 = Methodref          #172.#187     // java/math/BigDecimal.valueOf:(JI)Ljava/math/BigDecimal;
+  #189 = Utf8               toPlainString
+  #190 = NameAndType        #189:#33      // toPlainString:()Ljava/lang/String;
+  #191 = Methodref          #172.#190     // java/math/BigDecimal.toPlainString:()Ljava/lang/String;
+  #192 = Utf8               get
+  #193 = Utf8               (Ljava/lang/Object;)Ljava/lang/Object;
+  #194 = NameAndType        #192:#193     // get:(Ljava/lang/Object;)Ljava/lang/Object;
+  #195 = Methodref          #30.#194      // java/util/TreeMap.get:(Ljava/lang/Object;)Ljava/lang/Object;
+  #196 = Methodref          #92.#7        // java/util/ArrayList."<init>":()V
+  #197 = Utf8               put
+  #198 = Utf8               (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+  #199 = NameAndType        #197:#198     // put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+  #200 = Methodref          #30.#199      // java/util/TreeMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+  #201 = Utf8               add
+  #202 = NameAndType        #201:#141     // add:(Ljava/lang/Object;)Z
+  #203 = Methodref          #92.#202      // java/util/ArrayList.add:(Ljava/lang/Object;)Z
+  #204 = Utf8               BOUGHT
+  #205 = String             #204          // BOUGHT
+  #206 = Utf8
+  #207 = String             #206          //
+  #208 = Utf8                @
+  #209 = String             #208          //  @
+  #210 = Utf8               REJECTED
+  #211 = String             #210          // REJECTED
+  #212 = Utf8               : only
+  #213 = String             #212          // : only
+  #214 = Utf8                in stock
+  #215 = String             #214          //  in stock
+  #216 = Utf8               (I)Ljava/lang/Object;
+  #217 = NameAndType        #192:#216     // get:(I)Ljava/lang/Object;
+  #218 = Methodref          #92.#217      // java/util/ArrayList.get:(I)Ljava/lang/Object;
+  #219 = Utf8               [J
+  #220 = Class              #219          // "[J"
+  #221 = Utf8               java/lang/Math
+  #222 = Class              #221          // java/lang/Math
+  #223 = Utf8               min
+  #224 = Utf8               (JJ)J
+  #225 = NameAndType        #223:#224     // min:(JJ)J
+  #226 = Methodref          #222.#225     // java/lang/Math.min:(JJ)J
+  #227 = Utf8               remove
+  #228 = NameAndType        #227:#216     // remove:(I)Ljava/lang/Object;
+  #229 = Methodref          #92.#228      // java/util/ArrayList.remove:(I)Ljava/lang/Object;
+  #230 = Utf8               SOLD
+  #231 = String             #230          // SOLD
+  #232 = Utf8                revenue=
+  #233 = String             #232          //  revenue=
+  #234 = Utf8                cost=
+  #235 = String             #234          //  cost=
+  #236 = Utf8                profit=
+  #237 = String             #236          //  profit=
+  #238 = Utf8               size
+  #239 = Utf8               ()I
+  #240 = NameAndType        #238:#239     // size:()I
+  #241 = Methodref          #92.#240      // java/util/ArrayList.size:()I
+  #242 = Utf8               FifoInventoryTracker.avm
+  #243 = Utf8               SourceFile
+{
+  public FifoInventoryTracker();
+    descriptor: ()V
+    flags: ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #8                  // Method java/lang/Object."<init>":()V
+         4: return
+      LineNumberTable:
+        line 1: 0
+
+  public static void main(java.lang.String[]);
+    descriptor: ([Ljava/lang/String;)V
+    flags: ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=6, locals=8, args_size=1
+         0: new           #12                 // class java/io/BufferedReader
+         3: dup
+         4: new           #14                 // class java/io/InputStreamReader
+         7: dup
+         8: getstatic     #20                 // Field java/lang/System.in:Ljava/io/InputStream;
+        11: ldc           #22                 // String UTF-8
+        13: invokespecial #25                 // Method java/io/InputStreamReader."<init>":(Ljava/io/InputStream;Ljava/lang/String;)V
+        16: invokespecial #28                 // Method java/io/BufferedReader."<init>":(Ljava/io/Reader;)V
+        19: astore_1
+        20: new           #30                 // class java/util/TreeMap
+        23: dup
+        24: invokespecial #31                 // Method java/util/TreeMap."<init>":()V
+        27: astore_3
+        28: lconst_0
+        29: lstore        4
+        31: aload_1
+        32: invokevirtual #35                 // Method java/io/BufferedReader.readLine:()Ljava/lang/String;
+        35: dup
+        36: astore_2
+        37: ifnull        53
+        40: aload_2
+        41: aload_3
+        42: invokestatic  #39                 // Method process:(Ljava/lang/String;Ljava/util/TreeMap;)J
+        45: lload         4
+        47: ladd
+        48: lstore        4
+        50: goto          31
+        53: getstatic     #43                 // Field java/lang/System.out:Ljava/io/PrintStream;
+        56: ldc           #45                 // String INVENTORY
+        58: invokevirtual #51                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+        61: aload_3
+        62: invokevirtual #55                 // Method java/util/TreeMap.entrySet:()Ljava/util/Set;
+        65: invokeinterface #61,  1           // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+        70: astore        6
+        72: aload         6
+        74: invokeinterface #67,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        79: ifeq          171
+        82: aload         6
+        84: invokeinterface #71,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        89: checkcast     #73                 // class java/util/Map$Entry
+        92: astore        7
+        94: getstatic     #43                 // Field java/lang/System.out:Ljava/io/PrintStream;
+        97: new           #75                 // class java/lang/StringBuilder
+       100: dup
+       101: invokespecial #76                 // Method java/lang/StringBuilder."<init>":()V
+       104: aload         7
+       106: invokeinterface #79,  1           // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+       111: checkcast     #81                 // class java/lang/String
+       114: invokevirtual #85                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       117: ldc           #87                 // String :
+       119: invokevirtual #85                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       122: aload         7
+       124: invokeinterface #90,  1           // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+       129: checkcast     #92                 // class java/util/ArrayList
+       132: invokestatic  #96                 // Method stock:(Ljava/util/ArrayList;)J
+       135: invokevirtual #99                 // Method java/lang/StringBuilder.append:(J)Ljava/lang/StringBuilder;
+       138: ldc           #101                // String  units, value
+       140: invokevirtual #85                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       143: aload         7
+       145: invokeinterface #90,  1           // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+       150: checkcast     #92                 // class java/util/ArrayList
+       153: invokestatic  #104                // Method value:(Ljava/util/ArrayList;)J
+       156: invokestatic  #108                // Method fmt:(J)Ljava/lang/String;
+       159: invokevirtual #85                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       162: invokevirtual #111                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       165: invokevirtual #51                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+       168: goto          72
+       171: getstatic     #43                 // Field java/lang/System.out:Ljava/io/PrintStream;
+       174: new           #75                 // class java/lang/StringBuilder
+       177: dup
+       178: invokespecial #76                 // Method java/lang/StringBuilder."<init>":()V
+       181: ldc           #113                // String TOTAL PROFIT:
+       183: invokevirtual #85                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       186: lload         4
+       188: invokestatic  #108                // Method fmt:(J)Ljava/lang/String;
+       191: invokevirtual #85                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       194: invokevirtual #111                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       197: invokevirtual #51                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+       200: getstatic     #43                 // Field java/lang/System.out:Ljava/io/PrintStream;
+       203: invokevirtual #116                // Method java/io/PrintStream.flush:()V
+       206: return
+      LineNumberTable:
+        line 5: 0
+        line 6: 3
+        line 7: 4
+        line 8: 7
+        line 9: 8
+        line 10: 11
+        line 11: 13
+        line 12: 16
+        line 13: 19
+        line 14: 20
+        line 15: 23
+        line 16: 24
+        line 17: 27
+        line 18: 28
+        line 19: 29
+        line 21: 31
+        line 22: 32
+        line 23: 35
+        line 24: 36
+        line 25: 37
+        line 26: 40
+        line 27: 41
+        line 28: 42
+        line 29: 45
+        line 30: 47
+        line 31: 48
+        line 32: 50
+        line 34: 53
+        line 35: 56
+        line 36: 58
+        line 37: 61
+        line 38: 62
+        line 39: 65
+        line 40: 70
+        line 42: 72
+        line 43: 74
+        line 44: 79
+        line 45: 82
+        line 46: 84
+        line 47: 89
+        line 48: 92
+        line 49: 94
+        line 50: 97
+        line 51: 100
+        line 52: 101
+        line 53: 104
+        line 54: 106
+        line 55: 111
+        line 56: 114
+        line 57: 117
+        line 58: 119
+        line 59: 122
+        line 60: 124
+        line 61: 129
+        line 62: 132
+        line 63: 135
+        line 64: 138
+        line 65: 140
+        line 66: 143
+        line 67: 145
+        line 68: 150
+        line 69: 153
+        line 70: 156
+        line 71: 159
+        line 72: 162
+        line 73: 165
+        line 74: 168
+        line 76: 171
+        line 77: 174
+        line 78: 177
+        line 79: 178
+        line 80: 181
+        line 81: 183
+        line 82: 186
+        line 83: 188
+        line 84: 191
+        line 85: 194
+        line 86: 197
+        line 87: 200
+        line 88: 203
+        line 89: 206
+
+  public static long process(java.lang.String, java.util.TreeMap);
+    descriptor: (Ljava/lang/String;Ljava/util/TreeMap;)J
+    flags: ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=6, locals=9, args_size=2
+         0: aload_0
+         1: invokevirtual #121                // Method java/lang/String.trim:()Ljava/lang/String;
+         4: astore_2
+         5: aload_2
+         6: invokevirtual #124                // Method java/lang/String.isEmpty:()Z
+         9: ifeq          14
+        12: lconst_0
+        13: lreturn
+        14: aload_2
+        15: ldc           #126                // String \s+
+        17: invokevirtual #130                // Method java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;
+        20: astore_3
+        21: aload_3
+        22: arraylength
+        23: iconst_4
+        24: if_icmpne     84
+        27: aload_3
+        28: iconst_2
+        29: aaload
+        30: invokestatic  #134                // Method parseQty:(Ljava/lang/String;)J
+        33: lstore        4
+        35: lload         4
+        37: lconst_1
+        38: lcmp
+        39: iflt          84
+        42: aload_3
+        43: iconst_3
+        44: aaload
+        45: invokestatic  #137                // Method parseMoney:(Ljava/lang/String;)J
+        48: lstore        6
+        50: lload         6
+        52: lconst_0
+        53: lcmp
+        54: iflt          84
+        57: aload_3
+        58: iconst_1
+        59: aaload
+        60: astore        8
+        62: aload_3
+        63: iconst_0
+        64: aaload
+        65: ldc           #139                // String BUY
+        67: invokevirtual #143                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        70: ifne          111
+        73: aload_3
+        74: iconst_0
+        75: aaload
+        76: ldc           #145                // String SELL
+        78: invokevirtual #143                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        81: ifne          123
+        84: getstatic     #43                 // Field java/lang/System.out:Ljava/io/PrintStream;
+        87: new           #75                 // class java/lang/StringBuilder
+        90: dup
+        91: invokespecial #76                 // Method java/lang/StringBuilder."<init>":()V
+        94: ldc           #147                // String INVALID
+        96: invokevirtual #85                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        99: aload_0
+       100: invokevirtual #85                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       103: invokevirtual #111                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       106: invokevirtual #51                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+       109: lconst_0
+       110: lreturn
+       111: aload         8
+       113: lload         4
+       115: lload         6
+       117: aload_1
+       118: invokestatic  #151                // Method buy:(Ljava/lang/String;JJLjava/util/TreeMap;)V
+       121: lconst_0
+       122: lreturn
+       123: aload         8
+       125: lload         4
+       127: lload         6
+       129: aload_1
+       130: invokestatic  #155                // Method sell:(Ljava/lang/String;JJLjava/util/TreeMap;)J
+       133: lreturn
+      LineNumberTable:
+        line 93: 0
+        line 94: 1
+        line 95: 4
+        line 96: 5
+        line 97: 6
+        line 98: 9
+        line 99: 12
+        line 100: 13
+        line 102: 14
+        line 103: 15
+        line 104: 17
+        line 105: 20
+        line 106: 21
+        line 107: 22
+        line 108: 23
+        line 109: 24
+        line 110: 27
+        line 111: 28
+        line 112: 29
+        line 113: 30
+        line 114: 33
+        line 115: 35
+        line 116: 37
+        line 117: 38
+        line 118: 39
+        line 119: 42
+        line 120: 43
+        line 121: 44
+        line 122: 45
+        line 123: 48
+        line 124: 50
+        line 125: 52
+        line 126: 53
+        line 127: 54
+        line 128: 57
+        line 129: 58
+        line 130: 59
+        line 131: 60
+        line 132: 62
+        line 133: 63
+        line 134: 64
+        line 135: 65
+        line 136: 67
+        line 137: 70
+        line 138: 73
+        line 139: 74
+        line 140: 75
+        line 141: 76
+        line 142: 78
+        line 143: 81
+        line 145: 84
+        line 146: 87
+        line 147: 90
+        line 148: 91
+        line 149: 94
+        line 150: 96
+        line 151: 99
+        line 152: 100
+        line 153: 103
+        line 154: 106
+        line 155: 109
+        line 156: 110
+        line 158: 111
+        line 159: 113
+        line 160: 115
+        line 161: 117
+        line 162: 118
+        line 163: 121
+        line 164: 122
+        line 166: 123
+        line 167: 125
+        line 168: 127
+        line 169: 129
+        line 170: 130
+        line 171: 133
+
+  public static long parseQty(java.lang.String);
+    descriptor: (Ljava/lang/String;)J
+    flags: ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: ldc           #157                // String [0-9]+
+         3: invokevirtual #161                // Method java/lang/String.matches:(Ljava/lang/String;)Z
+         6: ifeq          15
+         9: aload_0
+        10: invokestatic  #166                // Method java/lang/Long.parseLong:(Ljava/lang/String;)J
+        13: lreturn
+        14: pop
+        15: lconst_1
+        16: lneg
+        17: lreturn
+      Exception table:
+         from    to  target type
+             9    14    14   Class java/lang/NumberFormatException
+      LineNumberTable:
+        line 176: 0
+        line 177: 1
+        line 178: 3
+        line 179: 6
+        line 181: 9
+        line 182: 10
+        line 183: 13
+        line 186: 14
+        line 188: 15
+        line 189: 16
+        line 190: 17
+
+  public static long parseMoney(java.lang.String);
+    descriptor: (Ljava/lang/String;)J
+    flags: ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=3, locals=1, args_size=1
+         0: aload_0
+         1: ldc           #170                // String [0-9]+(\.[0-9]{1,2})?
+         3: invokevirtual #161                // Method java/lang/String.matches:(Ljava/lang/String;)Z
+         6: ifeq          26
+         9: new           #172                // class java/math/BigDecimal
+        12: dup
+        13: aload_0
+        14: invokespecial #174                // Method java/math/BigDecimal."<init>":(Ljava/lang/String;)V
+        17: iconst_2
+        18: invokevirtual #178                // Method java/math/BigDecimal.movePointRight:(I)Ljava/math/BigDecimal;
+        21: invokevirtual #182                // Method java/math/BigDecimal.longValueExact:()J
+        24: lreturn
+        25: pop
+        26: lconst_1
+        27: lneg
+        28: lreturn
+      Exception table:
+         from    to  target type
+             9    25    25   Class java/lang/ArithmeticException
+      LineNumberTable:
+        line 195: 0
+        line 196: 1
+        line 197: 3
+        line 198: 6
+        line 200: 9
+        line 201: 12
+        line 202: 13
+        line 203: 14
+        line 204: 17
+        line 205: 18
+        line 206: 21
+        line 207: 24
+        line 210: 25
+        line 212: 26
+        line 213: 27
+        line 214: 28
+
+  public static java.lang.String fmt(long);
+    descriptor: (J)Ljava/lang/String;
+    flags: ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=3, locals=2, args_size=1
+         0: lload_0
+         1: iconst_2
+         2: invokestatic  #188                // Method java/math/BigDecimal.valueOf:(JI)Ljava/math/BigDecimal;
+         5: invokevirtual #191                // Method java/math/BigDecimal.toPlainString:()Ljava/lang/String;
+         8: areturn
+      LineNumberTable:
+        line 218: 0
+        line 219: 1
+        line 220: 2
+        line 221: 5
+        line 222: 8
+
+  public static void buy(java.lang.String, long, long, java.util.TreeMap);
+    descriptor: (Ljava/lang/String;JJLjava/util/TreeMap;)V
+    flags: ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=6, locals=7, args_size=4
+         0: aload         5
+         2: aload_0
+         3: invokevirtual #195                // Method java/util/TreeMap.get:(Ljava/lang/Object;)Ljava/lang/Object;
+         6: checkcast     #92                 // class java/util/ArrayList
+         9: astore        6
+        11: aload         6
+        13: ifnonnull     34
+        16: new           #92                 // class java/util/ArrayList
+        19: dup
+        20: invokespecial #196                // Method java/util/ArrayList."<init>":()V
+        23: astore        6
+        25: aload         5
+        27: aload_0
+        28: aload         6
+        30: invokevirtual #200                // Method java/util/TreeMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        33: pop
+        34: aload         6
+        36: iconst_2
+        37: newarray       long
+        39: dup
+        40: iconst_0
+        41: lload_1
+        42: lastore
+        43: dup
+        44: iconst_1
+        45: lload_3
+        46: lastore
+        47: invokevirtual #203                // Method java/util/ArrayList.add:(Ljava/lang/Object;)Z
+        50: pop
+        51: getstatic     #43                 // Field java/lang/System.out:Ljava/io/PrintStream;
+        54: new           #75                 // class java/lang/StringBuilder
+        57: dup
+        58: invokespecial #76                 // Method java/lang/StringBuilder."<init>":()V
+        61: ldc           #205                // String BOUGHT
+        63: invokevirtual #85                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        66: aload_0
+        67: invokevirtual #85                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        70: ldc           #207                // String
+        72: invokevirtual #85                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        75: lload_1
+        76: invokevirtual #99                 // Method java/lang/StringBuilder.append:(J)Ljava/lang/StringBuilder;
+        79: ldc           #209                // String  @
+        81: invokevirtual #85                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        84: lload_3
+        85: invokestatic  #108                // Method fmt:(J)Ljava/lang/String;
+        88: invokevirtual #85                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        91: invokevirtual #111                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        94: invokevirtual #51                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+        97: return
+      LineNumberTable:
+        line 226: 0
+        line 227: 2
+        line 228: 3
+        line 229: 6
+        line 230: 9
+        line 231: 11
+        line 232: 13
+        line 233: 16
+        line 234: 19
+        line 235: 20
+        line 236: 23
+        line 237: 25
+        line 238: 27
+        line 239: 28
+        line 240: 30
+        line 241: 33
+        line 243: 34
+        line 244: 36
+        line 245: 37
+        line 246: 39
+        line 247: 40
+        line 248: 41
+        line 249: 42
+        line 250: 43
+        line 251: 44
+        line 252: 45
+        line 253: 46
+        line 254: 47
+        line 255: 50
+        line 256: 51
+        line 257: 54
+        line 258: 57
+        line 259: 58
+        line 260: 61
+        line 261: 63
+        line 262: 66
+        line 263: 67
+        line 264: 70
+        line 265: 72
+        line 266: 75
+        line 267: 76
+        line 268: 79
+        line 269: 81
+        line 270: 84
+        line 271: 85
+        line 272: 88
+        line 273: 91
+        line 274: 94
+        line 275: 97
+
+  public static long sell(java.lang.String, long, long, java.util.TreeMap);
+    descriptor: (Ljava/lang/String;JJLjava/util/TreeMap;)J
+    flags: ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=6, locals=18, args_size=4
+         0: aload         5
+         2: aload_0
+         3: invokevirtual #195                // Method java/util/TreeMap.get:(Ljava/lang/Object;)Ljava/lang/Object;
+         6: checkcast     #92                 // class java/util/ArrayList
+         9: astore        6
+        11: aload         6
+        13: invokestatic  #96                 // Method stock:(Ljava/util/ArrayList;)J
+        16: lstore        7
+        18: lload         7
+        20: lload_1
+        21: lcmp
+        22: ifge          67
+        25: getstatic     #43                 // Field java/lang/System.out:Ljava/io/PrintStream;
+        28: new           #75                 // class java/lang/StringBuilder
+        31: dup
+        32: invokespecial #76                 // Method java/lang/StringBuilder."<init>":()V
+        35: ldc           #211                // String REJECTED
+        37: invokevirtual #85                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        40: aload_0
+        41: invokevirtual #85                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        44: ldc           #213                // String : only
+        46: invokevirtual #85                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        49: lload         7
+        51: invokevirtual #99                 // Method java/lang/StringBuilder.append:(J)Ljava/lang/StringBuilder;
+        54: ldc           #215                // String  in stock
+        56: invokevirtual #85                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        59: invokevirtual #111                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        62: invokevirtual #51                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+        65: lconst_0
+        66: lreturn
+        67: lconst_0
+        68: lstore        9
+        70: lload_1
+        71: lstore        11
+        73: lload         11
+        75: lconst_0
+        76: lcmp
+        77: ifle          151
+        80: aload         6
+        82: iconst_0
+        83: invokevirtual #218                // Method java/util/ArrayList.get:(I)Ljava/lang/Object;
+        86: checkcast     #220                // class "[J"
+        89: astore        13
+        91: aload         13
+        93: iconst_0
+        94: laload
+        95: lload         11
+        97: invokestatic  #226                // Method java/lang/Math.min:(JJ)J
+       100: lstore        14
+       102: lload         9
+       104: lload         14
+       106: aload         13
+       108: iconst_1
+       109: laload
+       110: lmul
+       111: ladd
+       112: lstore        9
+       114: aload         13
+       116: iconst_0
+       117: aload         13
+       119: iconst_0
+       120: laload
+       121: lload         14
+       123: lsub
+       124: lastore
+       125: lload         11
+       127: lload         14
+       129: lsub
+       130: lstore        11
+       132: aload         13
+       134: iconst_0
+       135: laload
+       136: lconst_0
+       137: lcmp
+       138: ifne          73
+       141: aload         6
+       143: iconst_0
+       144: invokevirtual #229                // Method java/util/ArrayList.remove:(I)Ljava/lang/Object;
+       147: pop
+       148: goto          73
+       151: lload_1
+       152: lload_3
+       153: lmul
+       154: lstore        16
+       156: getstatic     #43                 // Field java/lang/System.out:Ljava/io/PrintStream;
+       159: new           #75                 // class java/lang/StringBuilder
+       162: dup
+       163: invokespecial #76                 // Method java/lang/StringBuilder."<init>":()V
+       166: ldc           #231                // String SOLD
+       168: invokevirtual #85                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       171: aload_0
+       172: invokevirtual #85                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       175: ldc           #207                // String
+       177: invokevirtual #85                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       180: lload_1
+       181: invokevirtual #99                 // Method java/lang/StringBuilder.append:(J)Ljava/lang/StringBuilder;
+       184: ldc           #233                // String  revenue=
+       186: invokevirtual #85                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       189: lload         16
+       191: invokestatic  #108                // Method fmt:(J)Ljava/lang/String;
+       194: invokevirtual #85                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       197: ldc           #235                // String  cost=
+       199: invokevirtual #85                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       202: lload         9
+       204: invokestatic  #108                // Method fmt:(J)Ljava/lang/String;
+       207: invokevirtual #85                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       210: ldc           #237                // String  profit=
+       212: invokevirtual #85                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       215: lload         16
+       217: lload         9
+       219: lsub
+       220: invokestatic  #108                // Method fmt:(J)Ljava/lang/String;
+       223: invokevirtual #85                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       226: invokevirtual #111                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       229: invokevirtual #51                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+       232: lload         16
+       234: lload         9
+       236: lsub
+       237: lreturn
+      LineNumberTable:
+        line 279: 0
+        line 280: 2
+        line 281: 3
+        line 282: 6
+        line 283: 9
+        line 284: 11
+        line 285: 13
+        line 286: 16
+        line 287: 18
+        line 288: 20
+        line 289: 21
+        line 290: 22
+        line 291: 25
+        line 292: 28
+        line 293: 31
+        line 294: 32
+        line 295: 35
+        line 296: 37
+        line 297: 40
+        line 298: 41
+        line 299: 44
+        line 300: 46
+        line 301: 49
+        line 302: 51
+        line 303: 54
+        line 304: 56
+        line 305: 59
+        line 306: 62
+        line 307: 65
+        line 308: 66
+        line 310: 67
+        line 311: 68
+        line 312: 70
+        line 313: 71
+        line 315: 73
+        line 316: 75
+        line 317: 76
+        line 318: 77
+        line 319: 80
+        line 320: 82
+        line 321: 83
+        line 322: 86
+        line 323: 89
+        line 324: 91
+        line 325: 93
+        line 326: 94
+        line 327: 95
+        line 328: 97
+        line 329: 100
+        line 330: 102
+        line 331: 104
+        line 332: 106
+        line 333: 108
+        line 334: 109
+        line 335: 110
+        line 336: 111
+        line 337: 112
+        line 338: 114
+        line 339: 116
+        line 340: 117
+        line 341: 119
+        line 342: 120
+        line 343: 121
+        line 344: 123
+        line 345: 124
+        line 346: 125
+        line 347: 127
+        line 348: 129
+        line 349: 130
+        line 350: 132
+        line 351: 134
+        line 352: 135
+        line 353: 136
+        line 354: 137
+        line 355: 138
+        line 356: 141
+        line 357: 143
+        line 358: 144
+        line 359: 147
+        line 360: 148
+        line 362: 151
+        line 363: 152
+        line 364: 153
+        line 365: 154
+        line 366: 156
+        line 367: 159
+        line 368: 162
+        line 369: 163
+        line 370: 166
+        line 371: 168
+        line 372: 171
+        line 373: 172
+        line 374: 175
+        line 375: 177
+        line 376: 180
+        line 377: 181
+        line 378: 184
+        line 379: 186
+        line 380: 189
+        line 381: 191
+        line 382: 194
+        line 383: 197
+        line 384: 199
+        line 385: 202
+        line 386: 204
+        line 387: 207
+        line 388: 210
+        line 389: 212
+        line 390: 215
+        line 391: 217
+        line 392: 219
+        line 393: 220
+        line 394: 223
+        line 395: 226
+        line 396: 229
+        line 397: 232
+        line 398: 234
+        line 399: 236
+        line 400: 237
+
+  public static long stock(java.util.ArrayList);
+    descriptor: (Ljava/util/ArrayList;)J
+    flags: ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=4, locals=4, args_size=1
+         0: lconst_0
+         1: lstore_1
+         2: aload_0
+         3: ifnull        35
+         6: iconst_0
+         7: istore_3
+         8: iload_3
+         9: aload_0
+        10: invokevirtual #241                // Method java/util/ArrayList.size:()I
+        13: if_icmpge     35
+        16: lload_1
+        17: aload_0
+        18: iload_3
+        19: invokevirtual #218                // Method java/util/ArrayList.get:(I)Ljava/lang/Object;
+        22: checkcast     #220                // class "[J"
+        25: iconst_0
+        26: laload
+        27: ladd
+        28: lstore_1
+        29: iinc          3, 1
+        32: goto          8
+        35: lload_1
+        36: lreturn
+      LineNumberTable:
+        line 404: 0
+        line 405: 1
+        line 406: 2
+        line 407: 3
+        line 408: 6
+        line 409: 7
+        line 411: 8
+        line 412: 9
+        line 413: 10
+        line 414: 13
+        line 415: 16
+        line 416: 17
+        line 417: 18
+        line 418: 19
+        line 419: 22
+        line 420: 25
+        line 421: 26
+        line 422: 27
+        line 423: 28
+        line 424: 29
+        line 425: 32
+        line 427: 35
+        line 428: 36
+
+  public static long value(java.util.ArrayList);
+    descriptor: (Ljava/util/ArrayList;)J
+    flags: ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=6, locals=5, args_size=1
+         0: lconst_0
+         1: lstore_1
+         2: aload_0
+         3: ifnull        44
+         6: iconst_0
+         7: istore_3
+         8: iload_3
+         9: aload_0
+        10: invokevirtual #241                // Method java/util/ArrayList.size:()I
+        13: if_icmpge     44
+        16: aload_0
+        17: iload_3
+        18: invokevirtual #218                // Method java/util/ArrayList.get:(I)Ljava/lang/Object;
+        21: checkcast     #220                // class "[J"
+        24: astore        4
+        26: lload_1
+        27: aload         4
+        29: iconst_0
+        30: laload
+        31: aload         4
+        33: iconst_1
+        34: laload
+        35: lmul
+        36: ladd
+        37: lstore_1
+        38: iinc          3, 1
+        41: goto          8
+        44: lload_1
+        45: lreturn
+      LineNumberTable:
+        line 432: 0
+        line 433: 1
+        line 434: 2
+        line 435: 3
+        line 436: 6
+        line 437: 7
+        line 439: 8
+        line 440: 9
+        line 441: 10
+        line 442: 13
+        line 443: 16
+        line 444: 17
+        line 445: 18
+        line 446: 21
+        line 447: 24
+        line 448: 26
+        line 449: 27
+        line 450: 29
+        line 451: 30
+        line 452: 31
+        line 453: 33
+        line 454: 34
+        line 455: 35
+        line 456: 36
+        line 457: 37
+        line 458: 38
+        line 459: 41
+        line 461: 44
+        line 462: 45
+}
+SourceFile: "FifoInventoryTracker.avm"

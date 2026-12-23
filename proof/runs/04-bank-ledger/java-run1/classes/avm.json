@@ -1,0 +1,48 @@
+{
+  "avm": "0.1.0",
+  "name": "04-bank-ledger",
+  "main_class": "BankLedger",
+  "run": "java -cp proof/runs/04-bank-ledger/java-run1/classes BankLedger",
+  "via": "java baseline",
+  "requirement_sha256": "3def394a6eb97a0c6768d009f1aea132d1a5ea9886d4f85cf9a76ff81f5bade8",
+  "summary": "A command-line ledger that reads banking commands from standard input, applies them with exact decimal arithmetic, prints a result or error for each, and finishes with a sorted list of final balances.",
+  "io_contract": "Command-line arguments: none are used. Input: standard input is read line by line until end of input, one command per line, with words separated by single spaces; empty lines are ignored and produce no output. Command words are case-sensitive and uppercase: OPEN <account> <amount> (3 words), DEPOSIT <account> <amount> (3 words), WITHDRAW <account> <amount> (3 words), TRANSFER <from> <to> <amount> (4 words), BALANCE <account> (2 words). Output: each non-empty line produces exactly one line on standard output, in input order. Success lines are: 'Opened <account> with <amount>'; 'Deposited <amount> to <account>. Balance: <balance>'; 'Withdrew <amount> from <account>. Balance: <balance>'; 'Transferred <amount> from <from> to <to>'; '<account>: <balance>'. Validation is performed in this order, and the first failure prints its error and leaves all state unchanged: (1) unknown command word or wrong number of words: 'Error: invalid command'; (2) OPEN of an existing account: 'Error: account <account> already exists', or any other command naming a missing account: 'Error: unknown account <account>' (TRANSFER checks <from> first, then <to>); (3) amount not a valid number with at most two decimals, or not greater than zero: 'Error: amount must be positive'; (4) WITHDRAW or TRANSFER of more than the available balance: 'Error: insufficient funds in <account>', where <account> is the account being debited. At end of input, print '--- Final balances ---' followed by one line '<account>: <balance>' per account, sorted by account name in case-sensitive character-code order (uppercase before lowercase). If no accounts exist, only the header line is printed. All amounts are handled exactly (no binary floating point) and printed with exactly two decimals, a '.' decimal separator, no currency symbol and no thousands separators. Every output line ends with a newline. All errors are written to standard output, not standard error. Exit code: always 0, even when commands produce errors.",
+  "assumptions": [
+    "The exit code is 0 even when individual commands fail, because errors are reported per command and processing continues.",
+    "Error messages are printed to standard output in sequence with the other results.",
+    "Command words are case-sensitive, so 'deposit' is an invalid command.",
+    "An amount with more than two decimals is not a valid amount and yields 'Error: amount must be positive'; it is not rounded.",
+    "The positive-amount rule also applies to OPEN, so an account cannot be opened with 0.",
+    "Withdrawing or transferring exactly the full balance is allowed and leaves 0.00.",
+    "Account names are case-sensitive and may be any text without spaces.",
+    "Alphabetical, case-sensitive sorting means character-code order, so uppercase letters sort before lowercase letters and 'acc10' sorts before 'acc2'.",
+    "A transfer from an account to itself is allowed if funds are sufficient and leaves the balance unchanged, since the requirement does not forbid it.",
+    "There is no upper limit on amounts or balances."
+  ],
+  "tests_source": "derived by analyst from requirement",
+  "tests_passed": 8,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": true,
+      "stage": null,
+      "tests_passed": 8,
+      "tests_total": 8
+    }
+  ],
+  "backend": "claude-cli",
+  "models": [
+    "claude-opus-5-6"
+  ],
+  "llm_cost_usd": 0.1656,
+  "build_seconds": 47.7,
+  "classes": [
+    {
+      "file": "BankLedger.class",
+      "bytes": 5872,
+      "sha256": "001dce91b8fab25ccda3a6c4189360ea8d6fc190b3e61ad45f46096b070224dd",
+      "class_version": "52.0"
+    }
+  ],
+  "trace": "proof/runs/04-bank-ledger/java-run1/trace/20261222-223538"
+}

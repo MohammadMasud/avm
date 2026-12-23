@@ -1,0 +1,46 @@
+{
+  "avm": "0.1.0",
+  "name": "02-shipping-cost",
+  "main_class": "ParcelShippingCost",
+  "run": "java -cp proof/runs/02-shipping-cost/asm-run3/classes ParcelShippingCost",
+  "via": "direct bytecode (AVM-ASM)",
+  "requirement_sha256": "4e65f888ee332a98c177ddd596e3e241ecc1aef30f4d3590df6a7598be517349",
+  "summary": "Calculates the shipping cost of one parcel from its weight in kilograms and its destination zone (A, B or C), charging a base price for the first kilogram plus a per-kilogram rate for each additional started kilogram.",
+  "io_contract": "Input: exactly two command-line arguments, <weight> <zone>. Standard input is not used. <weight> is a decimal number in kilograms. <zone> is A, B or C, case-insensitive.\n\nValidation order:\n(1) If the argument count is not exactly 2, print 'ERROR: usage: <weight> <zone>' and exit 1.\n(2) If the weight is not a valid number, or is <= 0, print 'ERROR: invalid weight' and exit 1.\n(3) If the weight is > 30, print 'ERROR: parcel too heavy (max 30 kg)' and exit 1.\n(4) If the zone is not A, B or C in any case, print 'ERROR: unknown zone <zone exactly as given>' and exit 1.\n\nComputation: chargeable kg = ceil(weight). Cost = base + (chargeable kg - 1) * rate, where:\n- Zone A: base 5.00, rate 1.50\n- Zone B: base 8.00, rate 2.25\n- Zone C: base 12.00, rate 3.00\n\nOutput on success: a single line 'Shipping cost: $<amount>', where <amount> has exactly two decimal places, followed by a newline. Exit code is 0. All messages, including errors, go to standard output, each terminated by a newline.",
+  "assumptions": [
+    "Error messages are printed to standard output, not standard error, so they can be compared as stdout.",
+    "Each output line, including error messages, ends with a single newline.",
+    "A weight of exactly 30 kg is allowed; only weights strictly above 30 are too heavy.",
+    "Weights between 0 and 1 kg, such as 0.4, count as 1 kg and pay the base price only.",
+    "The argument count is checked first, before the weight and the zone.",
+    "Weight parsing accepts standard decimal notation with a '.' separator. Non-finite values such as NaN or Infinity are treated as invalid weight.",
+    "The unknown-zone message echoes the zone argument exactly as the user typed it, preserving case.",
+    "The weight and zone are used as given, with no trimming beyond what the shell does."
+  ],
+  "tests_source": "derived by analyst from requirement",
+  "tests_passed": 8,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": true,
+      "stage": null,
+      "tests_passed": 8,
+      "tests_total": 8
+    }
+  ],
+  "backend": "claude-cli",
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "llm_cost_usd": 0.1195,
+  "build_seconds": 41.1,
+  "classes": [
+    {
+      "file": "ParcelShippingCost.class",
+      "bytes": 2039,
+      "sha256": "3b653bdba4ed60df40d54c90b40cb69fcf82451e59fd9f13d045b92397da934a",
+      "class_version": "49.0"
+    }
+  ],
+  "trace": "proof/runs/02-shipping-cost/asm-run3/trace/20261222-222621"
+}

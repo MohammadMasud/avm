@@ -1,0 +1,223 @@
+.class public LoanAmortization
+.super java/lang/Object
+
+.method private static fmt(Ljava/math/BigDecimal;)Ljava/lang/String;
+    aload_0
+    iconst_2
+    getstatic java/math/RoundingMode/HALF_UP Ljava/math/RoundingMode;
+    invokevirtual java/math/BigDecimal/setScale(ILjava/math/RoundingMode;)Ljava/math/BigDecimal;
+    invokevirtual java/math/BigDecimal/toPlainString()Ljava/lang/String;
+    areturn
+.end method
+
+.method public static main([Ljava/lang/String;)V
+    .catch java/lang/Exception from TryStart to TryEnd using Handler
+    aload_0
+    arraylength
+    iconst_3
+    if_icmpne Err
+TryStart:
+    new java/math/BigDecimal
+    dup
+    aload_0
+    iconst_0
+    aaload
+    invokevirtual java/lang/String/trim()Ljava/lang/String;
+    invokespecial java/math/BigDecimal/<init>(Ljava/lang/String;)V
+    astore_1
+    new java/math/BigDecimal
+    dup
+    aload_0
+    iconst_1
+    aaload
+    invokevirtual java/lang/String/trim()Ljava/lang/String;
+    invokespecial java/math/BigDecimal/<init>(Ljava/lang/String;)V
+    astore_2
+    aload_0
+    iconst_2
+    aaload
+    invokevirtual java/lang/String/trim()Ljava/lang/String;
+    invokestatic java/lang/Integer/parseInt(Ljava/lang/String;)I
+    istore_3
+TryEnd:
+    goto Validate
+Handler:
+    pop
+    goto Err
+Validate:
+    aload_1
+    invokevirtual java/math/BigDecimal/signum()I
+    ifle Err
+    aload_2
+    invokevirtual java/math/BigDecimal/signum()I
+    iflt Err
+    iload_3
+    iconst_1
+    if_icmplt Err
+    iload_3
+    sipush 600
+    if_icmpgt Err
+
+    aload_2
+    invokevirtual java/math/BigDecimal/signum()I
+    ifne NonZero
+    aload_1
+    iload_3
+    i2l
+    invokestatic java/math/BigDecimal/valueOf(J)Ljava/math/BigDecimal;
+    iconst_2
+    getstatic java/math/RoundingMode/HALF_UP Ljava/math/RoundingMode;
+    invokevirtual java/math/BigDecimal/divide(Ljava/math/BigDecimal;ILjava/math/RoundingMode;)Ljava/math/BigDecimal;
+    astore 4
+    goto Sched
+NonZero:
+    aload_2
+    invokevirtual java/math/BigDecimal/doubleValue()D
+    ldc2_w 1200.0
+    ddiv
+    dstore 13
+    aload_1
+    invokevirtual java/math/BigDecimal/doubleValue()D
+    dload 13
+    dmul
+    dconst_1
+    dconst_1
+    dload 13
+    dadd
+    iload_3
+    ineg
+    i2d
+    invokestatic java/lang/Math/pow(DD)D
+    dsub
+    ddiv
+    dstore 16
+    dload 16
+    invokestatic java/math/BigDecimal/valueOf(D)Ljava/math/BigDecimal;
+    iconst_2
+    getstatic java/math/RoundingMode/HALF_UP Ljava/math/RoundingMode;
+    invokevirtual java/math/BigDecimal/setScale(ILjava/math/RoundingMode;)Ljava/math/BigDecimal;
+    astore 4
+Sched:
+    aload_1
+    astore 5
+    getstatic java/math/BigDecimal/ZERO Ljava/math/BigDecimal;
+    astore 10
+    getstatic java/math/BigDecimal/ZERO Ljava/math/BigDecimal;
+    astore 11
+    ldc2_w 1200
+    invokestatic java/math/BigDecimal/valueOf(J)Ljava/math/BigDecimal;
+    astore 18
+    new java/lang/StringBuilder
+    dup
+    invokespecial java/lang/StringBuilder/<init>()V
+    astore 12
+    aload 12
+    ldc "Month,Payment,Interest,Principal,Balance\n"
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    pop
+    iconst_1
+    istore 6
+Loop:
+    iload 6
+    iload_3
+    if_icmpgt Done
+    aload 5
+    aload_2
+    invokevirtual java/math/BigDecimal/multiply(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+    aload 18
+    iconst_2
+    getstatic java/math/RoundingMode/HALF_UP Ljava/math/RoundingMode;
+    invokevirtual java/math/BigDecimal/divide(Ljava/math/BigDecimal;ILjava/math/RoundingMode;)Ljava/math/BigDecimal;
+    astore 7
+    iload 6
+    iload_3
+    if_icmpne Regular
+    aload 5
+    astore 8
+    aload 5
+    aload 7
+    invokevirtual java/math/BigDecimal/add(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+    astore 9
+    getstatic java/math/BigDecimal/ZERO Ljava/math/BigDecimal;
+    astore 5
+    goto Emit
+Regular:
+    aload 4
+    aload 7
+    invokevirtual java/math/BigDecimal/subtract(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+    astore 8
+    aload 4
+    astore 9
+    aload 5
+    aload 8
+    invokevirtual java/math/BigDecimal/subtract(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+    astore 5
+Emit:
+    aload 10
+    aload 7
+    invokevirtual java/math/BigDecimal/add(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+    astore 10
+    aload 11
+    aload 9
+    invokevirtual java/math/BigDecimal/add(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+    astore 11
+    aload 12
+    iload 6
+    invokevirtual java/lang/StringBuilder/append(I)Ljava/lang/StringBuilder;
+    bipush 44
+    invokevirtual java/lang/StringBuilder/append(C)Ljava/lang/StringBuilder;
+    aload 9
+    invokestatic LoanAmortization/fmt(Ljava/math/BigDecimal;)Ljava/lang/String;
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    bipush 44
+    invokevirtual java/lang/StringBuilder/append(C)Ljava/lang/StringBuilder;
+    aload 7
+    invokestatic LoanAmortization/fmt(Ljava/math/BigDecimal;)Ljava/lang/String;
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    bipush 44
+    invokevirtual java/lang/StringBuilder/append(C)Ljava/lang/StringBuilder;
+    aload 8
+    invokestatic LoanAmortization/fmt(Ljava/math/BigDecimal;)Ljava/lang/String;
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    bipush 44
+    invokevirtual java/lang/StringBuilder/append(C)Ljava/lang/StringBuilder;
+    aload 5
+    invokestatic LoanAmortization/fmt(Ljava/math/BigDecimal;)Ljava/lang/String;
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    bipush 10
+    invokevirtual java/lang/StringBuilder/append(C)Ljava/lang/StringBuilder;
+    pop
+    iinc 6 1
+    goto Loop
+Done:
+    aload 12
+    ldc "Total interest: "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    aload 10
+    invokestatic LoanAmortization/fmt(Ljava/math/BigDecimal;)Ljava/lang/String;
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    ldc "\nTotal paid: "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    aload 11
+    invokestatic LoanAmortization/fmt(Ljava/math/BigDecimal;)Ljava/lang/String;
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    ldc "\n"
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    pop
+    getstatic java/lang/System/out Ljava/io/PrintStream;
+    aload 12
+    invokevirtual java/lang/StringBuilder/toString()Ljava/lang/String;
+    invokevirtual java/io/PrintStream/print(Ljava/lang/String;)V
+    getstatic java/lang/System/out Ljava/io/PrintStream;
+    invokevirtual java/io/PrintStream/flush()V
+    return
+Err:
+    getstatic java/lang/System/out Ljava/io/PrintStream;
+    ldc "ERROR: invalid input\n"
+    invokevirtual java/io/PrintStream/print(Ljava/lang/String;)V
+    getstatic java/lang/System/out Ljava/io/PrintStream;
+    invokevirtual java/io/PrintStream/flush()V
+    iconst_1
+    invokestatic java/lang/System/exit(I)V
+    return
+.end method

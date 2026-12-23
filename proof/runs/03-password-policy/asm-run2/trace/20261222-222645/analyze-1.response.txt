@@ -1,0 +1,67 @@
+```json
+{
+  "main_class": "PasswordPolicyChecker",
+  "summary": "Reads candidate passwords from standard input, one per line, checks each against the five-rule company password policy, prints a verdict line for each, and ends with an accepted/rejected summary.",
+  "io_contract": "Input: standard input only; command-line arguments are ignored. Each line is one candidate password, used exactly as read (no trimming), apart from removing the line terminator (\\n or \\r\\n). Lines of zero length are skipped and not counted. A final line with no trailing newline is still processed.\n\nRules, in order:\n(1) length >= 8 characters, else reason 'too short'.\n(2) at least one A-Z, else 'no uppercase'.\n(3) at least one a-z, else 'no lowercase'.\n(4) at least one 0-9, else 'no digit'.\n(5) at least one character that is not an ASCII letter or ASCII digit, else 'no symbol'.\n\nOutput: standard output, one line per processed password, in input order. An accepted password prints '<password>: OK'. A rejected password prints '<password>: REJECTED (<reasons>)', with every failed rule's reason listed in rule order and joined by ', '. After all passwords, print exactly 'Summary: <n> accepted, <m> rejected'. Every line, including the summary, ends with '\\n'. With no passwords the only line is 'Summary: 0 accepted, 0 rejected'.\n\nExit code: always 0.",
+  "assumptions": [
+    "Passwords are not trimmed. Leading, trailing and inner spaces are part of the password, and a space counts as a symbol because it is not an ASCII letter or digit.",
+    "Only zero-length lines count as empty and are skipped. A trailing carriage return from CRLF input is stripped first.",
+    "Length is the number of characters in the line after removing the line terminator.",
+    "Characters outside ASCII (for example accented letters) count as symbols, not as uppercase or lowercase letters, because the rules name the ranges A-Z and a-z explicitly.",
+    "Empty input is not an error. It prints only the summary line and exits with 0.",
+    "Rejected passwords do not change the exit code. The program always exits 0, because it is a reporting tool.",
+    "Command-line arguments are not used and are ignored."
+  ],
+  "tests": [
+    {
+      "name": "requirement_example_hello",
+      "args": [],
+      "stdin": "hello\n",
+      "expected_stdout": "hello: REJECTED (too short, no uppercase, no digit, no symbol)\nSummary: 0 accepted, 1 rejected\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "mixed_batch",
+      "args": [],
+      "stdin": "Passw0rd!\nhello\npassword\nPASSWORD123\n",
+      "expected_stdout": "Passw0rd!: OK\nhello: REJECTED (too short, no uppercase, no digit, no symbol)\npassword: REJECTED (no uppercase, no digit, no symbol)\nPASSWORD123: REJECTED (no lowercase, no symbol)\nSummary: 1 accepted, 3 rejected\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "length_boundary_8_vs_7",
+      "args": [],
+      "stdin": "Abcde1!x\nAbcd1!x\n",
+      "expected_stdout": "Abcde1!x: OK\nAbcd1!x: REJECTED (too short)\nSummary: 1 accepted, 1 rejected\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "empty_lines_skipped",
+      "args": [],
+      "stdin": "\nAa1!Aa1!\n\n\nabc\n",
+      "expected_stdout": "Aa1!Aa1!: OK\nabc: REJECTED (too short, no uppercase, no digit, no symbol)\nSummary: 1 accepted, 1 rejected\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "no_input",
+      "args": [],
+      "stdin": "",
+      "expected_stdout": "Summary: 0 accepted, 0 rejected\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "symbol_and_class_variety",
+      "args": [],
+      "stdin": "Secret_2024\n12345678\n!!!!????\n",
+      "expected_stdout": "Secret_2024: OK\n12345678: REJECTED (no uppercase, no lowercase, no symbol)\n!!!!????: REJECTED (no uppercase, no lowercase, no digit)\nSummary: 1 accepted, 2 rejected\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "space_is_symbol_and_no_trailing_newline",
+      "args": [],
+      "stdin": "My pass 1\nAbcdefg1",
+      "expected_stdout": "My pass 1: OK\nAbcdefg1: REJECTED (no symbol)\nSummary: 1 accepted, 1 rejected\n",
+      "expected_exit": 0
+    }
+  ]
+}
+```

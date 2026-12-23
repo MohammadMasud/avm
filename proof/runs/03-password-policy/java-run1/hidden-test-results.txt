@@ -1,0 +1,9 @@
+TEST example: PASS
+
+TEST batch: PASS
+
+TEST all_ok: PASS
+
+TEST empty: PASS
+
+TEST space_is_symbol: PASS

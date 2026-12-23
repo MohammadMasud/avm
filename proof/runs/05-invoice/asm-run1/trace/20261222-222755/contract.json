@@ -1,0 +1,76 @@
+{
+  "main_class": "InvoiceCalculator",
+  "summary": "Reads order lines of the form name;quantity;unit price from standard input and prints each line total followed by subtotal, discount, tax and total, rounding money half-up to cents at every step.",
+  "io_contract": "No command-line arguments are used. Standard input holds zero or more rows separated by newlines. Each row has the form `<item name>;<quantity>;<unit price>`. Empty or whitespace-only rows are ignored and produce no output. A row is valid when it splits on ';' into exactly 3 fields, the quantity is a positive integer (1 or more, digits only), and the unit price is a non-negative decimal number. For each valid row, in input order, the program prints `<item name> x<quantity> @ <unit price> = <line total>`. The unit price is printed with two decimals, so input `0` prints as `0.00`. For each malformed row it prints `Invalid line: <row>` at that position, using the row exactly as read without its line terminator, and the row adds nothing to the totals. After all rows the program prints `Subtotal: <s>`, `Discount: <d>`, `Tax: <t>` and `Total: <T>`, each on its own line. Money values are BigDecimal-exact and rounded HALF_UP to 2 decimals at every step: line total = qty × price; subtotal = sum of line totals; discount = 10% of subtotal if subtotal >= 500.00, else 0.00; tax = 8.25% of (subtotal - discount); total = subtotal - discount + tax. Every amount is printed with exactly two decimals, with no currency symbol and no thousands separator. Every output line ends with '\\n'. The exit code is always 0, including when some rows are malformed.",
+  "assumptions": [
+    "Command-line arguments are not used.",
+    "Rows that are empty or contain only whitespace count as empty rows and are ignored silently.",
+    "A unit price of 0 is valid because the requirement allows non-negative prices.",
+    "The unit price is echoed with exactly two decimals, consistent with 'every amount is printed with exactly two decimals'.",
+    "Malformed rows are printed verbatim after 'Invalid line: ' and do not affect any totals.",
+    "Quantities such as '0', '1.5' or non-digits are malformed. Prices that are negative or not numeric are malformed. Rows without exactly 3 ';'-separated fields are malformed.",
+    "The discount applies when the subtotal is exactly 500.00.",
+    "When there are no valid rows, the summary lines still print with all amounts 0.00.",
+    "The exit code is 0 in all cases.",
+    "Floating-point binary arithmetic must not be used. Exact decimal arithmetic with HALF_UP rounding is required, for example tax 37.125 rounds to 37.13."
+  ],
+  "tests": [
+    {
+      "name": "basic_no_discount",
+      "args": [],
+      "stdin": "Widget;2;19.99\nGadget Pro;1;5.50\n",
+      "expected_stdout": "Widget x2 @ 19.99 = 39.98\nGadget Pro x1 @ 5.50 = 5.50\nSubtotal: 45.48\nDiscount: 0.00\nTax: 3.75\nTotal: 49.23\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "discount_applied_with_half_up_rounding",
+      "args": [],
+      "stdin": "Laptop Stand;5;120.00\nCable;3;2.49\n",
+      "expected_stdout": "Laptop Stand x5 @ 120.00 = 600.00\nCable x3 @ 2.49 = 7.47\nSubtotal: 607.47\nDiscount: 60.75\nTax: 45.10\nTotal: 591.82\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "boundary_exactly_500",
+      "args": [],
+      "stdin": "Desk;4;125.00\n",
+      "expected_stdout": "Desk x4 @ 125.00 = 500.00\nSubtotal: 500.00\nDiscount: 50.00\nTax: 37.13\nTotal: 487.13\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "boundary_just_below_500",
+      "args": [],
+      "stdin": "Desk;1;499.99\n",
+      "expected_stdout": "Desk x1 @ 499.99 = 499.99\nSubtotal: 499.99\nDiscount: 0.00\nTax: 41.25\nTotal: 541.24\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "malformed_rows_reported_and_skipped",
+      "args": [],
+      "stdin": "Pen;10;1.25\nBroken line\nMug;0;4.00\nCup;2;abc\nBook;1.5;3.00\nCap;2;-1.00\nA;1;2;3\nFree Sample;1;0\n",
+      "expected_stdout": "Pen x10 @ 1.25 = 12.50\nInvalid line: Broken line\nInvalid line: Mug;0;4.00\nInvalid line: Cup;2;abc\nInvalid line: Book;1.5;3.00\nInvalid line: Cap;2;-1.00\nInvalid line: A;1;2;3\nFree Sample x1 @ 0.00 = 0.00\nSubtotal: 12.50\nDiscount: 0.00\nTax: 1.03\nTotal: 13.53\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "empty_rows_ignored",
+      "args": [],
+      "stdin": "Tea;3;4.10\n\n\nCoffee;2;7.95\n",
+      "expected_stdout": "Tea x3 @ 4.10 = 12.30\nCoffee x2 @ 7.95 = 15.90\nSubtotal: 28.20\nDiscount: 0.00\nTax: 2.33\nTotal: 30.53\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "empty_input",
+      "args": [],
+      "stdin": "",
+      "expected_stdout": "Subtotal: 0.00\nDiscount: 0.00\nTax: 0.00\nTotal: 0.00\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "large_amounts_no_thousands_separator",
+      "args": [],
+      "stdin": "Server;3;1250.00\n",
+      "expected_stdout": "Server x3 @ 1250.00 = 3750.00\nSubtotal: 3750.00\nDiscount: 375.00\nTax: 278.44\nTotal: 3653.44\n",
+      "expected_exit": 0
+    }
+  ],
+  "tests_source": "derived by analyst from requirement"
+}

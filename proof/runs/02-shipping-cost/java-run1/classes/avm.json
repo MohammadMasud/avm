@@ -1,0 +1,46 @@
+{
+  "avm": "0.1.0",
+  "name": "02-shipping-cost",
+  "main_class": "ParcelShippingCost",
+  "run": "java -cp proof/runs/02-shipping-cost/java-run1/classes ParcelShippingCost",
+  "via": "java baseline",
+  "requirement_sha256": "4e65f888ee332a98c177ddd596e3e241ecc1aef30f4d3590df6a7598be517349",
+  "summary": "Calculates the shipping cost of a single parcel from its weight in kilograms and its destination zone (A, B or C).",
+  "io_contract": "Input: exactly two command-line arguments, <weight> <zone>. Standard input is ignored. <weight> is a decimal number in kilograms (e.g. 2.5), greater than 0 and at most 30. <zone> is A, B or C, case-insensitive.\n\nCalculation: billable kg = weight rounded up to the next whole kilogram (exact decimal arithmetic). Cost = base + (billable kg - 1) * rate, where A: base 5.00, rate 1.50; B: base 8.00, rate 2.25; C: base 12.00, rate 3.00.\n\nSuccess output (stdout): one line 'Shipping cost: $<amount>' followed by a newline, with the amount having exactly two decimals, a '.' decimal separator regardless of locale, and no thousands separator. Exit code 0.\n\nErrors: one line printed to stdout followed by a newline, exit code 1. Checks are done in this order, and only the first failure is reported:\n1. Number of arguments is not 2: 'ERROR: usage: <weight> <zone>' (literal text, including the angle brackets)\n2. Weight is not a number, or is zero or negative: 'ERROR: invalid weight'\n3. Weight is greater than 30: 'ERROR: parcel too heavy (max 30 kg)'\n4. Zone is not A, B or C (case-insensitive): 'ERROR: unknown zone <zone as given>', where <zone as given> is replaced by the second argument with its original case preserved.",
+  "assumptions": [
+    "Error messages are printed to standard output, since the requirement says only 'print the message'.",
+    "The exit code is 0 on success.",
+    "In the usage error, '<weight> <zone>' is literal text, whereas in the unknown zone error '<zone as given>' is a placeholder for the actual argument.",
+    "A weight of exactly 30 kg is accepted; only weights strictly above 30 are too heavy.",
+    "The argument count is checked before the weight and the zone.",
+    "Parcels lighter than 1 kg count as 1 kg and pay the base price only.",
+    "The weight uses a dot as decimal separator; non-finite values such as NaN or Infinity are treated as invalid weights.",
+    "The weight is evaluated as an exact decimal, so any amount above a whole kilogram starts a new kilogram."
+  ],
+  "tests_source": "derived by analyst from requirement",
+  "tests_passed": 8,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": true,
+      "stage": null,
+      "tests_passed": 8,
+      "tests_total": 8
+    }
+  ],
+  "backend": "claude-cli",
+  "models": [
+    "claude-opus-5-6"
+  ],
+  "llm_cost_usd": 0.0831,
+  "build_seconds": 25.2,
+  "classes": [
+    {
+      "file": "ParcelShippingCost.class",
+      "bytes": 2145,
+      "sha256": "f136b6e437e23f9b11f651a9040d17936efdc95c3be5c05d813875de9621e47b",
+      "class_version": "52.0"
+    }
+  ],
+  "trace": "proof/runs/02-shipping-cost/java-run1/trace/20261222-223538"
+}

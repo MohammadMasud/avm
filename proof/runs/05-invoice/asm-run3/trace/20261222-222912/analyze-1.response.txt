@@ -1,0 +1,68 @@
+```json
+{
+  "main_class": "InvoiceCalculator",
+  "summary": "Reads semicolon-separated order lines from standard input and prints per-line totals followed by an invoice summary with subtotal, a 10% volume discount at 500.00 or more, 8.25% tax and grand total.",
+  "io_contract": "No command-line arguments are used. Standard input holds zero or more rows, each formatted `<item name>;<quantity>;<unit price>`. Empty or whitespace-only rows are ignored and produce no output.\n\nA row is valid when all of these hold:\n- Splitting on ';' gives exactly 3 fields.\n- The quantity field is a positive whole number (1 or more, digits only).\n- The unit price field is a non-negative decimal number.\n\nFor each valid row, in input order, print `<item name> x<quantity> @ <unit price> = <line total>`, where line total = quantity × unit price rounded to cents half-up.\n\nFor each non-empty malformed row, in its place in the order, print `Invalid line: <row>` using the row text exactly as read (without the line terminator). The row is then skipped.\n\nAfter all rows, print four lines:\n- `Subtotal: <s>`, where s is the sum of valid line totals.\n- `Discount: <d>`, where d is 10% of s rounded half-up to cents if s >= 500.00, otherwise 0.00.\n- `Tax: <t>`, where t is 8.25% of (s - d) rounded half-up to cents.\n- `Total: <s - d + t>`.\n\nEvery amount, including the unit price, is printed with exactly two decimals and with no currency symbol or thousands separator. Each output line ends with a newline. The exit code is 0, including when some rows are invalid or there is no input.",
+  "assumptions": [
+    "Decimal arithmetic (e.g. BigDecimal) with HALF_UP rounding to 2 decimals is applied after each computed amount.",
+    "Unit prices are echoed with exactly two decimals, so input `5` prints as `5.00`.",
+    "Surrounding whitespace in the quantity and price fields is ignored. The item name is printed trimmed of surrounding whitespace.",
+    "Rows that are empty or contain only whitespace are treated as empty and ignored.",
+    "An `Invalid line:` message echoes the raw row as read, without the line terminator.",
+    "When there are no valid lines, all summary amounts are 0.00.",
+    "Price 0.00 is valid because the requirement says non-negative. Quantity 0 is invalid because it must be positive.",
+    "The program always exits with code 0. The requirement defines no error exit."
+  ],
+  "tests": [
+    {
+      "name": "basic_no_discount",
+      "args": [],
+      "stdin": "Widget;2;19.99\nGadget Pro;1;5.50\n",
+      "expected_stdout": "Widget x2 @ 19.99 = 39.98\nGadget Pro x1 @ 5.50 = 5.50\nSubtotal: 45.48\nDiscount: 0.00\nTax: 3.75\nTotal: 49.23\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "discount_at_exact_threshold",
+      "args": [],
+      "stdin": "Desk;2;250.00\n",
+      "expected_stdout": "Desk x2 @ 250.00 = 500.00\nSubtotal: 500.00\nDiscount: 50.00\nTax: 37.13\nTotal: 487.13\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "just_below_threshold",
+      "args": [],
+      "stdin": "Desk;1;499.99\n",
+      "expected_stdout": "Desk x1 @ 499.99 = 499.99\nSubtotal: 499.99\nDiscount: 0.00\nTax: 41.25\nTotal: 541.24\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "discount_with_rounding_and_integer_price",
+      "args": [],
+      "stdin": "Laptop Stand;3;149.95\nCable;7;5\nMouse Pad;4;12.49\n",
+      "expected_stdout": "Laptop Stand x3 @ 149.95 = 449.85\nCable x7 @ 5.00 = 35.00\nMouse Pad x4 @ 12.49 = 49.96\nSubtotal: 534.81\nDiscount: 53.48\nTax: 39.71\nTotal: 521.04\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "malformed_and_empty_rows",
+      "args": [],
+      "stdin": "Pen;3;1.25\n\nBad line\nCup;0;4.00\nMug;2;abc\nPlate;1;-1.00\nFork;1.5;2.00\nA;1;2;3\nBowl;4;2.10\n",
+      "expected_stdout": "Pen x3 @ 1.25 = 3.75\nInvalid line: Bad line\nInvalid line: Cup;0;4.00\nInvalid line: Mug;2;abc\nInvalid line: Plate;1;-1.00\nInvalid line: Fork;1.5;2.00\nInvalid line: A;1;2;3\nBowl x4 @ 2.10 = 8.40\nSubtotal: 12.15\nDiscount: 0.00\nTax: 1.00\nTotal: 13.15\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "zero_price_allowed",
+      "args": [],
+      "stdin": "Sample;1;0.00\nBook;3;12.00\n",
+      "expected_stdout": "Sample x1 @ 0.00 = 0.00\nBook x3 @ 12.00 = 36.00\nSubtotal: 36.00\nDiscount: 0.00\nTax: 2.97\nTotal: 38.97\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "empty_input",
+      "args": [],
+      "stdin": "",
+      "expected_stdout": "Subtotal: 0.00\nDiscount: 0.00\nTax: 0.00\nTotal: 0.00\n",
+      "expected_exit": 0
+    }
+  ]
+}
+```

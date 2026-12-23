@@ -1,0 +1,738 @@
+[
+  {
+    "example": "01-greeting",
+    "via": "java",
+    "run": 1,
+    "built": true,
+    "seconds": 18.3,
+    "dir": "runs/01-greeting/java-run1",
+    "attempts": 1,
+    "cost": 0.0531,
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "main_class": "Greeting",
+    "agent_tests": 7,
+    "class_bytes": 1322,
+    "class_files": 1,
+    "class_versions": [
+      "52.0"
+    ],
+    "non_class_outputs": [],
+    "hidden_total": 5,
+    "hidden_passed": 5
+  },
+  {
+    "example": "02-shipping-cost",
+    "via": "java",
+    "run": 1,
+    "built": true,
+    "seconds": 25.4,
+    "dir": "runs/02-shipping-cost/java-run1",
+    "attempts": 1,
+    "cost": 0.0831,
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "main_class": "ParcelShippingCost",
+    "agent_tests": 8,
+    "class_bytes": 2145,
+    "class_files": 1,
+    "class_versions": [
+      "52.0"
+    ],
+    "non_class_outputs": [],
+    "hidden_total": 12,
+    "hidden_passed": 12
+  },
+  {
+    "example": "03-password-policy",
+    "via": "java",
+    "run": 1,
+    "built": true,
+    "seconds": 33.9,
+    "dir": "runs/03-password-policy/java-run1",
+    "attempts": 1,
+    "cost": 0.1062,
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "main_class": "PasswordPolicyChecker",
+    "agent_tests": 8,
+    "class_bytes": 2854,
+    "class_files": 1,
+    "class_versions": [
+      "52.0"
+    ],
+    "non_class_outputs": [],
+    "hidden_total": 5,
+    "hidden_passed": 5
+  },
+  {
+    "example": "04-bank-ledger",
+    "via": "java",
+    "run": 1,
+    "built": true,
+    "seconds": 47.9,
+    "dir": "runs/04-bank-ledger/java-run1",
+    "attempts": 1,
+    "cost": 0.1656,
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "main_class": "BankLedger",
+    "agent_tests": 8,
+    "class_bytes": 5872,
+    "class_files": 1,
+    "class_versions": [
+      "52.0"
+    ],
+    "non_class_outputs": [],
+    "hidden_total": 6,
+    "hidden_passed": 6
+  },
+  {
+    "example": "05-invoice",
+    "via": "java",
+    "run": 1,
+    "built": true,
+    "seconds": 38.5,
+    "dir": "runs/05-invoice/java-run1",
+    "attempts": 1,
+    "cost": 0.1302,
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "main_class": "InvoiceCalculator",
+    "agent_tests": 7,
+    "class_bytes": 4735,
+    "class_files": 2,
+    "class_versions": [
+      "52.0"
+    ],
+    "non_class_outputs": [],
+    "hidden_total": 9,
+    "hidden_passed": 9
+  },
+  {
+    "example": "06-word-frequency",
+    "via": "java",
+    "run": 1,
+    "built": true,
+    "seconds": 34.7,
+    "dir": "runs/06-word-frequency/java-run1",
+    "attempts": 1,
+    "cost": 0.1041,
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "main_class": "WordFrequencyReport",
+    "agent_tests": 7,
+    "class_bytes": 5512,
+    "class_files": 1,
+    "class_versions": [
+      "52.0"
+    ],
+    "non_class_outputs": [],
+    "hidden_total": 6,
+    "hidden_passed": 6
+  },
+  {
+    "example": "07-loan-schedule",
+    "via": "java",
+    "run": 1,
+    "built": true,
+    "seconds": 49.0,
+    "dir": "runs/07-loan-schedule/java-run1",
+    "attempts": 1,
+    "cost": 0.1513,
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "main_class": "LoanAmortizationSchedule",
+    "agent_tests": 8,
+    "class_bytes": 3974,
+    "class_files": 1,
+    "class_versions": [
+      "52.0"
+    ],
+    "non_class_outputs": [],
+    "hidden_total": 10,
+    "hidden_passed": 10
+  },
+  {
+    "example": "08-inventory-fifo",
+    "via": "java",
+    "run": 1,
+    "built": true,
+    "seconds": 42.7,
+    "dir": "runs/08-inventory-fifo/java-run1",
+    "attempts": 1,
+    "cost": 0.1319,
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "main_class": "FifoInventoryTracker",
+    "agent_tests": 7,
+    "class_bytes": 8294,
+    "class_files": 4,
+    "class_versions": [
+      "52.0"
+    ],
+    "non_class_outputs": [],
+    "hidden_total": 6,
+    "hidden_passed": 6
+  },
+  {
+    "example": "07-loan-schedule",
+    "via": "asm",
+    "run": 1,
+    "built": true,
+    "seconds": 91.7,
+    "dir": "runs/07-loan-schedule/asm-run1",
+    "attempts": 1,
+    "cost": 0.2309,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "main_class": "LoanAmortization",
+    "agent_tests": 8,
+    "class_bytes": 2822,
+    "class_files": 1,
+    "class_versions": [
+      "49.0"
+    ],
+    "non_class_outputs": [],
+    "hidden_total": 10,
+    "hidden_passed": 10
+  },
+  {
+    "example": "07-loan-schedule",
+    "via": "asm",
+    "run": 3,
+    "built": true,
+    "seconds": 91.8,
+    "dir": "runs/07-loan-schedule/asm-run3",
+    "attempts": 1,
+    "cost": 0.2218,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "main_class": "LoanAmortization",
+    "agent_tests": 8,
+    "class_bytes": 2922,
+    "class_files": 1,
+    "class_versions": [
+      "49.0"
+    ],
+    "non_class_outputs": [],
+    "hidden_total": 10,
+    "hidden_passed": 10
+  },
+  {
+    "example": "07-loan-schedule",
+    "via": "asm",
+    "run": 2,
+    "built": true,
+    "seconds": 93.8,
+    "dir": "runs/07-loan-schedule/asm-run2",
+    "attempts": 1,
+    "cost": 0.2386,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "main_class": "LoanAmortization",
+    "agent_tests": 8,
+    "class_bytes": 3110,
+    "class_files": 1,
+    "class_versions": [
+      "49.0"
+    ],
+    "non_class_outputs": [],
+    "hidden_total": 10,
+    "hidden_passed": 10
+  },
+  {
+    "example": "08-inventory-fifo",
+    "via": "asm",
+    "run": 1,
+    "built": true,
+    "seconds": 115.3,
+    "dir": "runs/08-inventory-fifo/asm-run1",
+    "attempts": 1,
+    "cost": 0.3266,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "main_class": "FifoInventoryTracker",
+    "agent_tests": 6,
+    "class_bytes": 5306,
+    "class_files": 1,
+    "class_versions": [
+      "49.0"
+    ],
+    "non_class_outputs": [],
+    "hidden_total": 6,
+    "hidden_passed": 6
+  },
+  {
+    "example": "08-inventory-fifo",
+    "via": "asm",
+    "run": 3,
+    "built": true,
+    "seconds": 95.3,
+    "dir": "runs/08-inventory-fifo/asm-run3",
+    "attempts": 1,
+    "cost": 0.3275,
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "main_class": "FifoInventoryTracker",
+    "agent_tests": 7,
+    "class_bytes": 6054,
+    "class_files": 2,
+    "class_versions": [
+      "49.0"
+    ],
+    "non_class_outputs": [],
+    "hidden_total": 6,
+    "hidden_passed": 6
+  },
+  {
+    "example": "08-inventory-fifo",
+    "via": "asm",
+    "run": 2,
+    "built": true,
+    "seconds": 98.9,
+    "dir": "runs/08-inventory-fifo/asm-run2",
+    "attempts": 1,
+    "cost": 0.3531,
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "main_class": "FifoInventoryTracker",
+    "agent_tests": 8,
+    "class_bytes": 6667,
+    "class_files": 3,
+    "class_versions": [
+      "49.0"
+    ],
+    "non_class_outputs": [],
+    "hidden_total": 6,
+    "hidden_passed": 6
+  },
+  {
+    "example": "01-greeting",
+    "via": "asm",
+    "run": 3,
+    "built": true,
+    "seconds": 29.3,
+    "dir": "runs/01-greeting/asm-run3",
+    "attempts": 1,
+    "cost": 0.0575,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "main_class": "Greeting",
+    "agent_tests": 7,
+    "class_bytes": 1081,
+    "class_files": 1,
+    "class_versions": [
+      "49.0"
+    ],
+    "non_class_outputs": [],
+    "hidden_total": 5,
+    "hidden_passed": 5
+  },
+  {
+    "example": "01-greeting",
+    "via": "asm",
+    "run": 1,
+    "built": true,
+    "seconds": 31.6,
+    "dir": "runs/01-greeting/asm-run1",
+    "attempts": 1,
+    "cost": 0.0622,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "main_class": "Greeting",
+    "agent_tests": 7,
+    "class_bytes": 1115,
+    "class_files": 1,
+    "class_versions": [
+      "49.0"
+    ],
+    "non_class_outputs": [],
+    "hidden_total": 5,
+    "hidden_passed": 5
+  },
+  {
+    "example": "01-greeting",
+    "via": "asm",
+    "run": 2,
+    "built": true,
+    "seconds": 31.9,
+    "dir": "runs/01-greeting/asm-run2",
+    "attempts": 1,
+    "cost": 0.0633,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "main_class": "Greeting",
+    "agent_tests": 6,
+    "class_bytes": 1203,
+    "class_files": 1,
+    "class_versions": [
+      "49.0"
+    ],
+    "non_class_outputs": [],
+    "hidden_total": 5,
+    "hidden_passed": 5
+  },
+  {
+    "example": "02-shipping-cost",
+    "via": "asm",
+    "run": 1,
+    "built": true,
+    "seconds": 54.1,
+    "dir": "runs/02-shipping-cost/asm-run1",
+    "attempts": 1,
+    "cost": 0.1471,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "main_class": "ParcelShippingCost",
+    "agent_tests": 9,
+    "class_bytes": 2425,
+    "class_files": 1,
+    "class_versions": [
+      "49.0"
+    ],
+    "non_class_outputs": [],
+    "hidden_total": 12,
+    "hidden_passed": 12
+  },
+  {
+    "example": "02-shipping-cost",
+    "via": "asm",
+    "run": 2,
+    "built": true,
+    "seconds": 39.6,
+    "dir": "runs/02-shipping-cost/asm-run2",
+    "attempts": 1,
+    "cost": 0.112,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "main_class": "ParcelShippingCost",
+    "agent_tests": 8,
+    "class_bytes": 1956,
+    "class_files": 1,
+    "class_versions": [
+      "49.0"
+    ],
+    "non_class_outputs": [],
+    "hidden_total": 12,
+    "hidden_passed": 12
+  },
+  {
+    "example": "02-shipping-cost",
+    "via": "asm",
+    "run": 3,
+    "built": true,
+    "seconds": 41.2,
+    "dir": "runs/02-shipping-cost/asm-run3",
+    "attempts": 1,
+    "cost": 0.1195,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "main_class": "ParcelShippingCost",
+    "agent_tests": 8,
+    "class_bytes": 2039,
+    "class_files": 1,
+    "class_versions": [
+      "49.0"
+    ],
+    "non_class_outputs": [],
+    "hidden_total": 12,
+    "hidden_passed": 12
+  },
+  {
+    "example": "03-password-policy",
+    "via": "asm",
+    "run": 1,
+    "built": true,
+    "seconds": 62.1,
+    "dir": "runs/03-password-policy/asm-run1",
+    "attempts": 1,
+    "cost": 0.1901,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "main_class": "PasswordPolicyChecker",
+    "agent_tests": 7,
+    "class_bytes": 3024,
+    "class_files": 1,
+    "class_versions": [
+      "49.0"
+    ],
+    "non_class_outputs": [],
+    "hidden_total": 5,
+    "hidden_passed": 5
+  },
+  {
+    "example": "03-password-policy",
+    "via": "asm",
+    "run": 2,
+    "built": true,
+    "seconds": 51.4,
+    "dir": "runs/03-password-policy/asm-run2",
+    "attempts": 1,
+    "cost": 0.1504,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "main_class": "PasswordPolicyChecker",
+    "agent_tests": 7,
+    "class_bytes": 2475,
+    "class_files": 1,
+    "class_versions": [
+      "49.0"
+    ],
+    "non_class_outputs": [],
+    "hidden_total": 5,
+    "hidden_passed": 5
+  },
+  {
+    "example": "03-password-policy",
+    "via": "asm",
+    "run": 3,
+    "built": true,
+    "seconds": 51.4,
+    "dir": "runs/03-password-policy/asm-run3",
+    "attempts": 1,
+    "cost": 0.14,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "main_class": "PasswordPolicyChecker",
+    "agent_tests": 7,
+    "class_bytes": 2443,
+    "class_files": 1,
+    "class_versions": [
+      "49.0"
+    ],
+    "non_class_outputs": [],
+    "hidden_total": 5,
+    "hidden_passed": 5
+  },
+  {
+    "example": "04-bank-ledger",
+    "via": "asm",
+    "run": 1,
+    "built": true,
+    "seconds": 115.0,
+    "dir": "runs/04-bank-ledger/asm-run1",
+    "attempts": 1,
+    "cost": 0.3578,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "main_class": "BankLedger",
+    "agent_tests": 8,
+    "class_bytes": 5741,
+    "class_files": 1,
+    "class_versions": [
+      "49.0"
+    ],
+    "non_class_outputs": [],
+    "hidden_total": 6,
+    "hidden_passed": 6
+  },
+  {
+    "example": "05-invoice",
+    "via": "asm",
+    "run": 1,
+    "built": true,
+    "seconds": 74.7,
+    "dir": "runs/05-invoice/asm-run1",
+    "attempts": 1,
+    "cost": 0.2273,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "main_class": "InvoiceCalculator",
+    "agent_tests": 8,
+    "class_bytes": 3078,
+    "class_files": 1,
+    "class_versions": [
+      "49.0"
+    ],
+    "non_class_outputs": [],
+    "hidden_total": 9,
+    "hidden_passed": 9
+  },
+  {
+    "example": "04-bank-ledger",
+    "via": "asm",
+    "run": 2,
+    "built": true,
+    "seconds": 108.9,
+    "dir": "runs/04-bank-ledger/asm-run2",
+    "attempts": 1,
+    "cost": 0.3302,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "main_class": "BankLedger",
+    "agent_tests": 7,
+    "class_bytes": 5851,
+    "class_files": 1,
+    "class_versions": [
+      "49.0"
+    ],
+    "non_class_outputs": [],
+    "hidden_total": 6,
+    "hidden_passed": 6
+  },
+  {
+    "example": "04-bank-ledger",
+    "via": "asm",
+    "run": 3,
+    "built": true,
+    "seconds": 109.3,
+    "dir": "runs/04-bank-ledger/asm-run3",
+    "attempts": 1,
+    "cost": 0.3219,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "main_class": "BankLedger",
+    "agent_tests": 6,
+    "class_bytes": 5769,
+    "class_files": 1,
+    "class_versions": [
+      "49.0"
+    ],
+    "non_class_outputs": [],
+    "hidden_total": 6,
+    "hidden_passed": 6
+  },
+  {
+    "example": "06-word-frequency",
+    "via": "asm",
+    "run": 1,
+    "built": true,
+    "seconds": 56.2,
+    "dir": "runs/06-word-frequency/asm-run1",
+    "attempts": 1,
+    "cost": 0.1708,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "main_class": "WordFrequencyReport",
+    "agent_tests": 7,
+    "class_bytes": 3863,
+    "class_files": 2,
+    "class_versions": [
+      "49.0"
+    ],
+    "non_class_outputs": [],
+    "hidden_total": 6,
+    "hidden_passed": 6
+  },
+  {
+    "example": "05-invoice",
+    "via": "asm",
+    "run": 2,
+    "built": true,
+    "seconds": 71.7,
+    "dir": "runs/05-invoice/asm-run2",
+    "attempts": 1,
+    "cost": 0.2065,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "main_class": "InvoiceCalculator",
+    "agent_tests": 7,
+    "class_bytes": 3090,
+    "class_files": 1,
+    "class_versions": [
+      "49.0"
+    ],
+    "non_class_outputs": [],
+    "hidden_total": 9,
+    "hidden_passed": 9
+  },
+  {
+    "example": "05-invoice",
+    "via": "asm",
+    "run": 3,
+    "built": true,
+    "seconds": 69.8,
+    "dir": "runs/05-invoice/asm-run3",
+    "attempts": 1,
+    "cost": 0.2047,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "main_class": "InvoiceCalculator",
+    "agent_tests": 7,
+    "class_bytes": 3133,
+    "class_files": 1,
+    "class_versions": [
+      "49.0"
+    ],
+    "non_class_outputs": [],
+    "hidden_total": 9,
+    "hidden_passed": 9
+  },
+  {
+    "example": "06-word-frequency",
+    "via": "asm",
+    "run": 2,
+    "built": true,
+    "seconds": 58.5,
+    "dir": "runs/06-word-frequency/asm-run2",
+    "attempts": 1,
+    "cost": 0.168,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "main_class": "WordFrequencyReport",
+    "agent_tests": 8,
+    "class_bytes": 4211,
+    "class_files": 2,
+    "class_versions": [
+      "49.0"
+    ],
+    "non_class_outputs": [],
+    "hidden_total": 6,
+    "hidden_passed": 6
+  },
+  {
+    "example": "06-word-frequency",
+    "via": "asm",
+    "run": 3,
+    "built": true,
+    "seconds": 71.4,
+    "dir": "runs/06-word-frequency/asm-run3",
+    "attempts": 1,
+    "cost": 0.1958,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "main_class": "WordFrequencyReport",
+    "agent_tests": 7,
+    "class_bytes": 4907,
+    "class_files": 2,
+    "class_versions": [
+      "49.0"
+    ],
+    "non_class_outputs": [],
+    "hidden_total": 6,
+    "hidden_passed": 6
+  }
+]

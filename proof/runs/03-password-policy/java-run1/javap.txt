@@ -1,0 +1,541 @@
+Classfile proof/runs/03-password-policy/java-run1/classes/PasswordPolicyChecker.class
+  Last modified Dec 22, 2026; size 2854 bytes
+  MD5 checksum addeeab0dbd9a6c1499f262f47e961eb
+  Compiled from "PasswordPolicyChecker.java"
+public class PasswordPolicyChecker
+  minor version: 0
+  major version: 52
+  flags: ACC_PUBLIC, ACC_SUPER
+Constant pool:
+    #1 = Methodref          #49.#77       // java/lang/Object."<init>":()V
+    #2 = Class              #78           // java/io/BufferedReader
+    #3 = Class              #79           // java/io/InputStreamReader
+    #4 = Fieldref           #80.#81       // java/lang/System.in:Ljava/io/InputStream;
+    #5 = Fieldref           #82.#83       // java/nio/charset/StandardCharsets.UTF_8:Ljava/nio/charset/Charset;
+    #6 = Methodref          #3.#84        // java/io/InputStreamReader."<init>":(Ljava/io/InputStream;Ljava/nio/charset/Charset;)V
+    #7 = Methodref          #2.#85        // java/io/BufferedReader."<init>":(Ljava/io/Reader;)V
+    #8 = Class              #86           // java/io/BufferedWriter
+    #9 = Class              #87           // java/io/OutputStreamWriter
+   #10 = Fieldref           #80.#88       // java/lang/System.out:Ljava/io/PrintStream;
+   #11 = Methodref          #9.#89        // java/io/OutputStreamWriter."<init>":(Ljava/io/OutputStream;Ljava/nio/charset/Charset;)V
+   #12 = Methodref          #8.#90        // java/io/BufferedWriter."<init>":(Ljava/io/Writer;)V
+   #13 = Methodref          #42.#91       // PasswordPolicyChecker.readLine:(Ljava/io/BufferedReader;)Ljava/lang/String;
+   #14 = Methodref          #92.#93       // java/lang/String.isEmpty:()Z
+   #15 = Methodref          #42.#94       // PasswordPolicyChecker.check:(Ljava/lang/String;)Ljava/util/List;
+   #16 = Methodref          #95.#96       // java/io/Writer.write:(Ljava/lang/String;)V
+   #17 = InterfaceMethodref #97.#93       // java/util/List.isEmpty:()Z
+   #18 = String             #98           // : OK\n
+   #19 = Class              #99           // java/lang/StringBuilder
+   #20 = Methodref          #19.#77       // java/lang/StringBuilder."<init>":()V
+   #21 = String             #100          // : REJECTED (
+   #22 = Methodref          #19.#101      // java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+   #23 = String             #102          // ,
+   #24 = Methodref          #92.#103      // java/lang/String.join:(Ljava/lang/CharSequence;Ljava/lang/Iterable;)Ljava/lang/String;
+   #25 = String             #104          // )\n
+   #26 = Methodref          #19.#105      // java/lang/StringBuilder.toString:()Ljava/lang/String;
+   #27 = String             #106          // Summary:
+   #28 = Methodref          #19.#107      // java/lang/StringBuilder.append:(J)Ljava/lang/StringBuilder;
+   #29 = String             #108          //  accepted,
+   #30 = String             #109          //  rejected\n
+   #31 = Methodref          #95.#110      // java/io/Writer.flush:()V
+   #32 = Methodref          #2.#111       // java/io/BufferedReader.read:()I
+   #33 = Methodref          #19.#112      // java/lang/StringBuilder.length:()I
+   #34 = Methodref          #19.#113      // java/lang/StringBuilder.charAt:(I)C
+   #35 = Methodref          #19.#114      // java/lang/StringBuilder.setLength:(I)V
+   #36 = Methodref          #19.#115      // java/lang/StringBuilder.append:(C)Ljava/lang/StringBuilder;
+   #37 = Methodref          #92.#112      // java/lang/String.length:()I
+   #38 = Methodref          #92.#113      // java/lang/String.charAt:(I)C
+   #39 = Class              #116          // java/util/ArrayList
+   #40 = Methodref          #39.#77       // java/util/ArrayList."<init>":()V
+   #41 = Methodref          #92.#117      // java/lang/String.codePointCount:(II)I
+   #42 = Class              #118          // PasswordPolicyChecker
+   #43 = String             #119          // too short
+   #44 = InterfaceMethodref #97.#120      // java/util/List.add:(Ljava/lang/Object;)Z
+   #45 = String             #121          // no uppercase
+   #46 = String             #122          // no lowercase
+   #47 = String             #123          // no digit
+   #48 = String             #124          // no symbol
+   #49 = Class              #125          // java/lang/Object
+   #50 = Utf8               MIN_LENGTH
+   #51 = Utf8               I
+   #52 = Utf8               ConstantValue
+   #53 = Integer            8
+   #54 = Utf8               <init>
+   #55 = Utf8               ()V
+   #56 = Utf8               Code
+   #57 = Utf8               LineNumberTable
+   #58 = Utf8               main
+   #59 = Utf8               ([Ljava/lang/String;)V
+   #60 = Utf8               StackMapTable
+   #61 = Class              #126          // "[Ljava/lang/String;"
+   #62 = Class              #78           // java/io/BufferedReader
+   #63 = Class              #127          // java/io/Writer
+   #64 = Class              #128          // java/lang/String
+   #65 = Class              #129          // java/util/List
+   #66 = Utf8               Exceptions
+   #67 = Class              #130          // java/io/IOException
+   #68 = Utf8               readLine
+   #69 = Utf8               (Ljava/io/BufferedReader;)Ljava/lang/String;
+   #70 = Class              #99           // java/lang/StringBuilder
+   #71 = Utf8               check
+   #72 = Utf8               (Ljava/lang/String;)Ljava/util/List;
+   #73 = Utf8               Signature
+   #74 = Utf8               (Ljava/lang/String;)Ljava/util/List<Ljava/lang/String;>;
+   #75 = Utf8               SourceFile
+   #76 = Utf8               PasswordPolicyChecker.java
+   #77 = NameAndType        #54:#55       // "<init>":()V
+   #78 = Utf8               java/io/BufferedReader
+   #79 = Utf8               java/io/InputStreamReader
+   #80 = Class              #131          // java/lang/System
+   #81 = NameAndType        #132:#133     // in:Ljava/io/InputStream;
+   #82 = Class              #134          // java/nio/charset/StandardCharsets
+   #83 = NameAndType        #135:#136     // UTF_8:Ljava/nio/charset/Charset;
+   #84 = NameAndType        #54:#137      // "<init>":(Ljava/io/InputStream;Ljava/nio/charset/Charset;)V
+   #85 = NameAndType        #54:#138      // "<init>":(Ljava/io/Reader;)V
+   #86 = Utf8               java/io/BufferedWriter
+   #87 = Utf8               java/io/OutputStreamWriter
+   #88 = NameAndType        #139:#140     // out:Ljava/io/PrintStream;
+   #89 = NameAndType        #54:#141      // "<init>":(Ljava/io/OutputStream;Ljava/nio/charset/Charset;)V
+   #90 = NameAndType        #54:#142      // "<init>":(Ljava/io/Writer;)V
+   #91 = NameAndType        #68:#69       // readLine:(Ljava/io/BufferedReader;)Ljava/lang/String;
+   #92 = Class              #128          // java/lang/String
+   #93 = NameAndType        #143:#144     // isEmpty:()Z
+   #94 = NameAndType        #71:#72       // check:(Ljava/lang/String;)Ljava/util/List;
+   #95 = Class              #127          // java/io/Writer
+   #96 = NameAndType        #145:#146     // write:(Ljava/lang/String;)V
+   #97 = Class              #129          // java/util/List
+   #98 = Utf8               : OK\n
+   #99 = Utf8               java/lang/StringBuilder
+  #100 = Utf8               : REJECTED (
+  #101 = NameAndType        #147:#148     // append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  #102 = Utf8               ,
+  #103 = NameAndType        #149:#150     // join:(Ljava/lang/CharSequence;Ljava/lang/Iterable;)Ljava/lang/String;
+  #104 = Utf8               )\n
+  #105 = NameAndType        #151:#152     // toString:()Ljava/lang/String;
+  #106 = Utf8               Summary:
+  #107 = NameAndType        #147:#153     // append:(J)Ljava/lang/StringBuilder;
+  #108 = Utf8                accepted,
+  #109 = Utf8                rejected\n
+  #110 = NameAndType        #154:#55      // flush:()V
+  #111 = NameAndType        #155:#156     // read:()I
+  #112 = NameAndType        #157:#156     // length:()I
+  #113 = NameAndType        #158:#159     // charAt:(I)C
+  #114 = NameAndType        #160:#161     // setLength:(I)V
+  #115 = NameAndType        #147:#162     // append:(C)Ljava/lang/StringBuilder;
+  #116 = Utf8               java/util/ArrayList
+  #117 = NameAndType        #163:#164     // codePointCount:(II)I
+  #118 = Utf8               PasswordPolicyChecker
+  #119 = Utf8               too short
+  #120 = NameAndType        #165:#166     // add:(Ljava/lang/Object;)Z
+  #121 = Utf8               no uppercase
+  #122 = Utf8               no lowercase
+  #123 = Utf8               no digit
+  #124 = Utf8               no symbol
+  #125 = Utf8               java/lang/Object
+  #126 = Utf8               [Ljava/lang/String;
+  #127 = Utf8               java/io/Writer
+  #128 = Utf8               java/lang/String
+  #129 = Utf8               java/util/List
+  #130 = Utf8               java/io/IOException
+  #131 = Utf8               java/lang/System
+  #132 = Utf8               in
+  #133 = Utf8               Ljava/io/InputStream;
+  #134 = Utf8               java/nio/charset/StandardCharsets
+  #135 = Utf8               UTF_8
+  #136 = Utf8               Ljava/nio/charset/Charset;
+  #137 = Utf8               (Ljava/io/InputStream;Ljava/nio/charset/Charset;)V
+  #138 = Utf8               (Ljava/io/Reader;)V
+  #139 = Utf8               out
+  #140 = Utf8               Ljava/io/PrintStream;
+  #141 = Utf8               (Ljava/io/OutputStream;Ljava/nio/charset/Charset;)V
+  #142 = Utf8               (Ljava/io/Writer;)V
+  #143 = Utf8               isEmpty
+  #144 = Utf8               ()Z
+  #145 = Utf8               write
+  #146 = Utf8               (Ljava/lang/String;)V
+  #147 = Utf8               append
+  #148 = Utf8               (Ljava/lang/String;)Ljava/lang/StringBuilder;
+  #149 = Utf8               join
+  #150 = Utf8               (Ljava/lang/CharSequence;Ljava/lang/Iterable;)Ljava/lang/String;
+  #151 = Utf8               toString
+  #152 = Utf8               ()Ljava/lang/String;
+  #153 = Utf8               (J)Ljava/lang/StringBuilder;
+  #154 = Utf8               flush
+  #155 = Utf8               read
+  #156 = Utf8               ()I
+  #157 = Utf8               length
+  #158 = Utf8               charAt
+  #159 = Utf8               (I)C
+  #160 = Utf8               setLength
+  #161 = Utf8               (I)V
+  #162 = Utf8               (C)Ljava/lang/StringBuilder;
+  #163 = Utf8               codePointCount
+  #164 = Utf8               (II)I
+  #165 = Utf8               add
+  #166 = Utf8               (Ljava/lang/Object;)Z
+{
+  private static final int MIN_LENGTH;
+    descriptor: I
+    flags: ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+    ConstantValue: int 8
+
+  public PasswordPolicyChecker();
+    descriptor: ()V
+    flags: ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: return
+      LineNumberTable:
+        line 11: 0
+
+  public static void main(java.lang.String[]) throws java.io.IOException;
+    descriptor: ([Ljava/lang/String;)V
+    flags: ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=6, locals=9, args_size=1
+         0: new           #2                  // class java/io/BufferedReader
+         3: dup
+         4: new           #3                  // class java/io/InputStreamReader
+         7: dup
+         8: getstatic     #4                  // Field java/lang/System.in:Ljava/io/InputStream;
+        11: getstatic     #5                  // Field java/nio/charset/StandardCharsets.UTF_8:Ljava/nio/charset/Charset;
+        14: invokespecial #6                  // Method java/io/InputStreamReader."<init>":(Ljava/io/InputStream;Ljava/nio/charset/Charset;)V
+        17: invokespecial #7                  // Method java/io/BufferedReader."<init>":(Ljava/io/Reader;)V
+        20: astore_1
+        21: new           #8                  // class java/io/BufferedWriter
+        24: dup
+        25: new           #9                  // class java/io/OutputStreamWriter
+        28: dup
+        29: getstatic     #10                 // Field java/lang/System.out:Ljava/io/PrintStream;
+        32: getstatic     #5                  // Field java/nio/charset/StandardCharsets.UTF_8:Ljava/nio/charset/Charset;
+        35: invokespecial #11                 // Method java/io/OutputStreamWriter."<init>":(Ljava/io/OutputStream;Ljava/nio/charset/Charset;)V
+        38: invokespecial #12                 // Method java/io/BufferedWriter."<init>":(Ljava/io/Writer;)V
+        41: astore_2
+        42: lconst_0
+        43: lstore_3
+        44: lconst_0
+        45: lstore        5
+        47: aload_1
+        48: invokestatic  #13                 // Method readLine:(Ljava/io/BufferedReader;)Ljava/lang/String;
+        51: dup
+        52: astore        7
+        54: ifnull        147
+        57: aload         7
+        59: invokevirtual #14                 // Method java/lang/String.isEmpty:()Z
+        62: ifeq          68
+        65: goto          47
+        68: aload         7
+        70: invokestatic  #15                 // Method check:(Ljava/lang/String;)Ljava/util/List;
+        73: astore        8
+        75: aload_2
+        76: aload         7
+        78: invokevirtual #16                 // Method java/io/Writer.write:(Ljava/lang/String;)V
+        81: aload         8
+        83: invokeinterface #17,  1           // InterfaceMethod java/util/List.isEmpty:()Z
+        88: ifeq          104
+        91: lload_3
+        92: lconst_1
+        93: ladd
+        94: lstore_3
+        95: aload_2
+        96: ldc           #18                 // String : OK\n
+        98: invokevirtual #16                 // Method java/io/Writer.write:(Ljava/lang/String;)V
+       101: goto          144
+       104: lload         5
+       106: lconst_1
+       107: ladd
+       108: lstore        5
+       110: aload_2
+       111: new           #19                 // class java/lang/StringBuilder
+       114: dup
+       115: invokespecial #20                 // Method java/lang/StringBuilder."<init>":()V
+       118: ldc           #21                 // String : REJECTED (
+       120: invokevirtual #22                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       123: ldc           #23                 // String ,
+       125: aload         8
+       127: invokestatic  #24                 // Method java/lang/String.join:(Ljava/lang/CharSequence;Ljava/lang/Iterable;)Ljava/lang/String;
+       130: invokevirtual #22                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       133: ldc           #25                 // String )\n
+       135: invokevirtual #22                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       138: invokevirtual #26                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       141: invokevirtual #16                 // Method java/io/Writer.write:(Ljava/lang/String;)V
+       144: goto          47
+       147: aload_2
+       148: new           #19                 // class java/lang/StringBuilder
+       151: dup
+       152: invokespecial #20                 // Method java/lang/StringBuilder."<init>":()V
+       155: ldc           #27                 // String Summary:
+       157: invokevirtual #22                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       160: lload_3
+       161: invokevirtual #28                 // Method java/lang/StringBuilder.append:(J)Ljava/lang/StringBuilder;
+       164: ldc           #29                 // String  accepted,
+       166: invokevirtual #22                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       169: lload         5
+       171: invokevirtual #28                 // Method java/lang/StringBuilder.append:(J)Ljava/lang/StringBuilder;
+       174: ldc           #30                 // String  rejected\n
+       176: invokevirtual #22                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       179: invokevirtual #26                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       182: invokevirtual #16                 // Method java/io/Writer.write:(Ljava/lang/String;)V
+       185: aload_2
+       186: invokevirtual #31                 // Method java/io/Writer.flush:()V
+       189: return
+      LineNumberTable:
+        line 16: 0
+        line 18: 21
+        line 21: 42
+        line 22: 44
+        line 24: 47
+        line 25: 57
+        line 26: 65
+        line 28: 68
+        line 29: 75
+        line 30: 81
+        line 31: 91
+        line 32: 95
+        line 34: 104
+        line 35: 110
+        line 37: 144
+        line 38: 147
+        line 39: 185
+        line 40: 189
+      StackMapTable: number_of_entries = 5
+        frame_type = 255 /* full_frame */
+          offset_delta = 47
+          locals = [ class "[Ljava/lang/String;", class java/io/BufferedReader, class java/io/Writer, long, long ]
+          stack = []
+        frame_type = 252 /* append */
+          offset_delta = 20
+          locals = [ class java/lang/String ]
+        frame_type = 252 /* append */
+          offset_delta = 35
+          locals = [ class java/util/List ]
+        frame_type = 250 /* chop */
+          offset_delta = 39
+        frame_type = 2 /* same */
+    Exceptions:
+      throws java.io.IOException
+
+  private static java.lang.String readLine(java.io.BufferedReader) throws java.io.IOException;
+    descriptor: (Ljava/io/BufferedReader;)Ljava/lang/String;
+    flags: ACC_PRIVATE, ACC_STATIC
+    Code:
+      stack=2, locals=4, args_size=1
+         0: new           #19                 // class java/lang/StringBuilder
+         3: dup
+         4: invokespecial #20                 // Method java/lang/StringBuilder."<init>":()V
+         7: astore_1
+         8: aload_0
+         9: invokevirtual #32                 // Method java/io/BufferedReader.read:()I
+        12: dup
+        13: istore_2
+        14: iconst_m1
+        15: if_icmpeq     65
+        18: iload_2
+        19: bipush        10
+        21: if_icmpne     55
+        24: aload_1
+        25: invokevirtual #33                 // Method java/lang/StringBuilder.length:()I
+        28: iconst_1
+        29: isub
+        30: istore_3
+        31: iload_3
+        32: iflt          50
+        35: aload_1
+        36: iload_3
+        37: invokevirtual #34                 // Method java/lang/StringBuilder.charAt:(I)C
+        40: bipush        13
+        42: if_icmpne     50
+        45: aload_1
+        46: iload_3
+        47: invokevirtual #35                 // Method java/lang/StringBuilder.setLength:(I)V
+        50: aload_1
+        51: invokevirtual #26                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        54: areturn
+        55: aload_1
+        56: iload_2
+        57: i2c
+        58: invokevirtual #36                 // Method java/lang/StringBuilder.append:(C)Ljava/lang/StringBuilder;
+        61: pop
+        62: goto          8
+        65: aload_1
+        66: invokevirtual #33                 // Method java/lang/StringBuilder.length:()I
+        69: ifne          76
+        72: aconst_null
+        73: goto          80
+        76: aload_1
+        77: invokevirtual #26                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        80: areturn
+      LineNumberTable:
+        line 47: 0
+        line 49: 8
+        line 50: 18
+        line 51: 24
+        line 52: 31
+        line 53: 45
+        line 55: 50
+        line 57: 55
+        line 59: 65
+      StackMapTable: number_of_entries = 6
+        frame_type = 252 /* append */
+          offset_delta = 8
+          locals = [ class java/lang/StringBuilder ]
+        frame_type = 253 /* append */
+          offset_delta = 41
+          locals = [ int, int ]
+        frame_type = 250 /* chop */
+          offset_delta = 4
+        frame_type = 9 /* same */
+        frame_type = 10 /* same */
+        frame_type = 67 /* same_locals_1_stack_item */
+          stack = [ class java/lang/String ]
+    Exceptions:
+      throws java.io.IOException
+
+  private static java.util.List<java.lang.String> check(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/util/List;
+    flags: ACC_PRIVATE, ACC_STATIC
+    Code:
+      stack=3, locals=7, args_size=1
+         0: iconst_0
+         1: istore_1
+         2: iconst_0
+         3: istore_2
+         4: iconst_0
+         5: istore_3
+         6: iconst_0
+         7: istore        4
+         9: iconst_0
+        10: istore        5
+        12: iload         5
+        14: aload_0
+        15: invokevirtual #37                 // Method java/lang/String.length:()I
+        18: if_icmpge     95
+        21: aload_0
+        22: iload         5
+        24: invokevirtual #38                 // Method java/lang/String.charAt:(I)C
+        27: istore        6
+        29: iload         6
+        31: bipush        65
+        33: if_icmplt     48
+        36: iload         6
+        38: bipush        90
+        40: if_icmpgt     48
+        43: iconst_1
+        44: istore_1
+        45: goto          89
+        48: iload         6
+        50: bipush        97
+        52: if_icmplt     67
+        55: iload         6
+        57: bipush        122
+        59: if_icmpgt     67
+        62: iconst_1
+        63: istore_2
+        64: goto          89
+        67: iload         6
+        69: bipush        48
+        71: if_icmplt     86
+        74: iload         6
+        76: bipush        57
+        78: if_icmpgt     86
+        81: iconst_1
+        82: istore_3
+        83: goto          89
+        86: iconst_1
+        87: istore        4
+        89: iinc          5, 1
+        92: goto          12
+        95: new           #39                 // class java/util/ArrayList
+        98: dup
+        99: invokespecial #40                 // Method java/util/ArrayList."<init>":()V
+       102: astore        5
+       104: aload_0
+       105: iconst_0
+       106: aload_0
+       107: invokevirtual #37                 // Method java/lang/String.length:()I
+       110: invokevirtual #41                 // Method java/lang/String.codePointCount:(II)I
+       113: bipush        8
+       115: if_icmpge     128
+       118: aload         5
+       120: ldc           #43                 // String too short
+       122: invokeinterface #44,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       127: pop
+       128: iload_1
+       129: ifne          142
+       132: aload         5
+       134: ldc           #45                 // String no uppercase
+       136: invokeinterface #44,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       141: pop
+       142: iload_2
+       143: ifne          156
+       146: aload         5
+       148: ldc           #46                 // String no lowercase
+       150: invokeinterface #44,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       155: pop
+       156: iload_3
+       157: ifne          170
+       160: aload         5
+       162: ldc           #47                 // String no digit
+       164: invokeinterface #44,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       169: pop
+       170: iload         4
+       172: ifne          185
+       175: aload         5
+       177: ldc           #48                 // String no symbol
+       179: invokeinterface #44,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       184: pop
+       185: aload         5
+       187: areturn
+      LineNumberTable:
+        line 63: 0
+        line 64: 2
+        line 65: 4
+        line 66: 6
+        line 67: 9
+        line 68: 21
+        line 69: 29
+        line 70: 43
+        line 71: 48
+        line 72: 62
+        line 73: 67
+        line 74: 81
+        line 76: 86
+        line 67: 89
+        line 80: 95
+        line 81: 104
+        line 82: 118
+        line 84: 128
+        line 85: 132
+        line 87: 142
+        line 88: 146
+        line 90: 156
+        line 91: 160
+        line 93: 170
+        line 94: 175
+        line 96: 185
+      StackMapTable: number_of_entries = 11
+        frame_type = 255 /* full_frame */
+          offset_delta = 12
+          locals = [ class java/lang/String, int, int, int, int, int ]
+          stack = []
+        frame_type = 252 /* append */
+          offset_delta = 35
+          locals = [ int ]
+        frame_type = 18 /* same */
+        frame_type = 18 /* same */
+        frame_type = 250 /* chop */
+          offset_delta = 2
+        frame_type = 250 /* chop */
+          offset_delta = 5
+        frame_type = 252 /* append */
+          offset_delta = 32
+          locals = [ class java/util/List ]
+        frame_type = 13 /* same */
+        frame_type = 13 /* same */
+        frame_type = 13 /* same */
+        frame_type = 14 /* same */
+    Signature: #74                          // (Ljava/lang/String;)Ljava/util/List<Ljava/lang/String;>;
+}
+SourceFile: "PasswordPolicyChecker.java"

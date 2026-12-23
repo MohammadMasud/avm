@@ -1,0 +1,45 @@
+{
+  "avm": "0.1.0",
+  "name": "07-loan-schedule",
+  "main_class": "LoanAmortization",
+  "run": "java -cp proof/runs/07-loan-schedule/asm-run1/classes LoanAmortization",
+  "via": "direct bytecode (AVM-ASM)",
+  "requirement_sha256": "397789517e593a09c896761e0ac2b6fa2fa485d5609f7632916ebc326b3ca150",
+  "summary": "Prints a month-by-month CSV repayment schedule for a fixed-rate loan, followed by the total interest and total amount paid.",
+  "io_contract": "Input: exactly three command-line arguments: principal (decimal, must be > 0), annual interest rate in percent (decimal, must be >= 0), and number of monthly payments (whole number, 1..600). Standard input is not used.\n\nCalculation (all money rounded half-up to cents):\n- r = rate / 1200.\n- If rate > 0, the regular payment is principal * r / (1 - (1 + r)^(-n)), computed in double precision and then rounded half-up to cents. If rate = 0, the payment is principal / n, rounded half-up to cents.\n- For each month: interest = balance * rate / 1200, computed exactly in decimal and then rounded half-up to cents. principal part = payment - interest. new balance = balance - principal part.\n- In month n, the payment is balance + interest for that month, so the principal part equals the balance and the new balance is 0.00.\n\nOutput on stdout, every line ending in '\\n':\n- The header line: 'Month,Payment,Interest,Principal,Balance'.\n- One line per month: '<month>,<payment>,<interest>,<principal part>,<new balance>'.\n- 'Total interest: <sum of interest>'.\n- 'Total paid: <sum of payments>'.\nMonth numbers are plain integers. All amounts are printed with exactly two decimals, with no thousands separators.\n\nExit code 0 on success.\n\nOn any invalid input, the program prints 'ERROR: invalid input\\n' to stdout and exits with code 1. Invalid input means: the argument count is not 3, a value is not numeric, principal <= 0, rate < 0, months is not a whole number, or months is outside 1..600.",
+  "assumptions": [
+    "The error message is written to standard output, followed by a newline, and nothing else is printed.",
+    "Every output line, including the last 'Total paid' line, ends with a newline.",
+    "Interest is computed with exact decimal arithmetic (for example BigDecimal) from the current balance before rounding. Only the regular payment uses double precision.",
+    "In the final month the computed regular payment is ignored and replaced by balance + interest. This also applies when n = 1.",
+    "Months must parse as an integer. A value with a fractional part such as '2.5' is invalid. A value like '3.0' is also treated as invalid, because it is not written as a whole number.",
+    "Principal values with more than two decimals are used as given, with no pre-rounding. No test depends on this.",
+    "Amounts are formatted with a '.' decimal separator, independent of locale."
+  ],
+  "tests_source": "derived by analyst from requirement",
+  "tests_passed": 8,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": true,
+      "stage": null,
+      "tests_passed": 8,
+      "tests_total": 8
+    }
+  ],
+  "backend": "claude-cli",
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "llm_cost_usd": 0.2309,
+  "build_seconds": 91.2,
+  "classes": [
+    {
+      "file": "LoanAmortization.class",
+      "bytes": 2822,
+      "sha256": "f243abccfadd0e9a68ce17b5f0d1203ce8fec5ee418a51d79702e64900f4b801",
+      "class_version": "49.0"
+    }
+  ],
+  "trace": "proof/runs/07-loan-schedule/asm-run1/trace/20261222-223220"
+}

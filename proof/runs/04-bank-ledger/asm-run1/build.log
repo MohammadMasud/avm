@@ -1,0 +1,11 @@
+AVM build: 04-bank-ledger  (via asm, backend claude-cli)
+[1/5] analyzing requirement
+    analyze-1: 34s, $0.100
+      main class BankLedger, 8 acceptance tests (derived by analyst from requirement)
+[2/5] generating bytecode (attempt 1)
+    generate: 79s, $0.257
+[3/5] assembling
+[4/5] running 8 tests on the JVM
+      -> PASS (8/8 tests)
+done: 1 class file(s) in proof/runs/04-bank-ledger/asm-run1/classes (1 attempt(s), 115s)
+run it with:  java -cp proof/runs/04-bank-ledger/asm-run1/classes BankLedger

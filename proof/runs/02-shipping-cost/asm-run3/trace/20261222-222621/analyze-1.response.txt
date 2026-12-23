@@ -1,0 +1,75 @@
+```json
+{
+  "main_class": "ParcelShippingCost",
+  "summary": "Calculates the shipping cost of one parcel from its weight in kilograms and its destination zone (A, B or C), charging a base price for the first kilogram plus a per-kilogram rate for each additional started kilogram.",
+  "io_contract": "Input: exactly two command-line arguments, <weight> <zone>. Standard input is not used. <weight> is a decimal number in kilograms. <zone> is A, B or C, case-insensitive.\n\nValidation order:\n(1) If the argument count is not exactly 2, print 'ERROR: usage: <weight> <zone>' and exit 1.\n(2) If the weight is not a valid number, or is <= 0, print 'ERROR: invalid weight' and exit 1.\n(3) If the weight is > 30, print 'ERROR: parcel too heavy (max 30 kg)' and exit 1.\n(4) If the zone is not A, B or C in any case, print 'ERROR: unknown zone <zone exactly as given>' and exit 1.\n\nComputation: chargeable kg = ceil(weight). Cost = base + (chargeable kg - 1) * rate, where:\n- Zone A: base 5.00, rate 1.50\n- Zone B: base 8.00, rate 2.25\n- Zone C: base 12.00, rate 3.00\n\nOutput on success: a single line 'Shipping cost: $<amount>', where <amount> has exactly two decimal places, followed by a newline. Exit code is 0. All messages, including errors, go to standard output, each terminated by a newline.",
+  "assumptions": [
+    "Error messages are printed to standard output, not standard error, so they can be compared as stdout.",
+    "Each output line, including error messages, ends with a single newline.",
+    "A weight of exactly 30 kg is allowed; only weights strictly above 30 are too heavy.",
+    "Weights between 0 and 1 kg, such as 0.4, count as 1 kg and pay the base price only.",
+    "The argument count is checked first, before the weight and the zone.",
+    "Weight parsing accepts standard decimal notation with a '.' separator. Non-finite values such as NaN or Infinity are treated as invalid weight.",
+    "The unknown-zone message echoes the zone argument exactly as the user typed it, preserving case.",
+    "The weight and zone are used as given, with no trimming beyond what the shell does."
+  ],
+  "tests": [
+    {
+      "name": "example_zone_b_one_additional_kg",
+      "args": ["1.2", "B"],
+      "stdin": "",
+      "expected_stdout": "Shipping cost: $10.25\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "exactly_one_kg_lowercase_zone_base_only",
+      "args": ["1.0", "a"],
+      "stdin": "",
+      "expected_stdout": "Shipping cost: $5.00\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "fractional_weight_rounds_up_zone_a",
+      "args": ["2.5", "A"],
+      "stdin": "",
+      "expected_stdout": "Shipping cost: $8.00\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "max_weight_30_zone_c",
+      "args": ["30", "C"],
+      "stdin": "",
+      "expected_stdout": "Shipping cost: $99.00\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "too_heavy",
+      "args": ["30.5", "A"],
+      "stdin": "",
+      "expected_stdout": "ERROR: parcel too heavy (max 30 kg)\n",
+      "expected_exit": 1
+    },
+    {
+      "name": "zero_weight_invalid",
+      "args": ["0", "B"],
+      "stdin": "",
+      "expected_stdout": "ERROR: invalid weight\n",
+      "expected_exit": 1
+    },
+    {
+      "name": "unknown_zone_and_weight_checked_first",
+      "args": ["abc", "D"],
+      "stdin": "",
+      "expected_stdout": "ERROR: invalid weight\n",
+      "expected_exit": 1
+    },
+    {
+      "name": "unknown_zone_echoed_as_given",
+      "args": ["2", "d"],
+      "stdin": "",
+      "expected_stdout": "ERROR: unknown zone d\n",
+      "expected_exit": 1
+    }
+  ]
+}
+```

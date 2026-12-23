@@ -1,0 +1,66 @@
+```json
+{
+  "main_class": "WordFrequencyReport",
+  "summary": "Reads text from standard input, counts case-insensitive ASCII-letter words excluding stop words, and prints the totals followed by the top N most frequent words.",
+  "io_contract": "Input: all of standard input is read as text. Optional first command-line argument N is a positive integer giving how many top words to show (default 3). A word is a maximal run of ASCII letters [A-Za-z]. Every other character, including digits, apostrophes, punctuation, whitespace and non-ASCII characters, separates words. Words are lowercased. These stop words are discarded after lowercasing: the, a, an, and, or, of, to, in, is, it. Output to stdout: if no words remain, print exactly 'No words found.' followed by a newline. Otherwise print 'Total words: <T>, distinct: <D>' where T is the number of remaining word occurrences and D is the number of distinct remaining words. Then print up to N lines formatted as '<rank>. <word> (<count>)'. These lines are sorted by count descending, then alphabetically ascending for equal counts. Ranks run sequentially from 1. If fewer than N distinct words exist, all of them are listed. Every line ends with '\\n'. Exit code is 0 on success.",
+  "assumptions": [
+    "Ranks are sequential positions (1, 2, 3, ...) even when counts are tied; tied words are not given a shared rank.",
+    "Alphabetical ordering for ties uses plain lowercase string comparison.",
+    "Non-ASCII letters (e.g. accented characters) are separators, not word characters, per the 'ASCII letters' definition.",
+    "Every output line, including the last, is terminated by a single newline.",
+    "The requirement does not define behaviour for an invalid N (non-numeric, zero or negative). A reasonable choice is to print an error message to stderr and exit with code 1. This case is not covered by the tests because the requirement does not specify it.",
+    "Extra command-line arguments beyond the first are ignored."
+  ],
+  "tests": [
+    {
+      "name": "default_top_three_with_stop_words",
+      "args": [],
+      "stdin": "The cat and the dog. The cat sat on a mat; cat!\n",
+      "expected_stdout": "Total words: 7, distinct: 5\n1. cat (3)\n2. dog (1)\n3. mat (1)\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "fewer_distinct_than_n",
+      "args": ["5"],
+      "stdin": "Apple banana apple",
+      "expected_stdout": "Total words: 3, distinct: 2\n1. apple (2)\n2. banana (1)\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "case_insensitive_and_separators",
+      "args": ["1"],
+      "stdin": "Hello, HELLO hello-world World2world\n",
+      "expected_stdout": "Total words: 6, distinct: 2\n1. hello (3)\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "ties_sorted_alphabetically",
+      "args": ["3"],
+      "stdin": "zebra yak zebra yak xray\n",
+      "expected_stdout": "Total words: 5, distinct: 3\n1. yak (2)\n2. zebra (2)\n3. xray (1)\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "apostrophes_and_digits_split_words",
+      "args": ["2"],
+      "stdin": "don't stop 123 can't\n",
+      "expected_stdout": "Total words: 5, distinct: 4\n1. t (2)\n2. can (1)\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "only_stop_words",
+      "args": [],
+      "stdin": "The and of IT is\n",
+      "expected_stdout": "No words found.\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "empty_input",
+      "args": [],
+      "stdin": "",
+      "expected_stdout": "No words found.\n",
+      "expected_exit": 0
+    }
+  ]
+}
+```

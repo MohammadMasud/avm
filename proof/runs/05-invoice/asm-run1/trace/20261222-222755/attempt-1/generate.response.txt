@@ -1,0 +1,223 @@
+```avm
+.class public InvoiceCalculator
+.super java/lang/Object
+
+.method public static main([Ljava/lang/String;)V
+    new java/io/BufferedReader
+    dup
+    new java/io/InputStreamReader
+    dup
+    getstatic java/lang/System/in Ljava/io/InputStream;
+    ldc "UTF-8"
+    invokespecial java/io/InputStreamReader/<init>(Ljava/io/InputStream;Ljava/lang/String;)V
+    invokespecial java/io/BufferedReader/<init>(Ljava/io/Reader;)V
+    astore_1
+    new java/math/BigDecimal
+    dup
+    ldc "0.00"
+    invokespecial java/math/BigDecimal/<init>(Ljava/lang/String;)V
+    astore_3
+ReadLoop:
+    aload_1
+    invokevirtual java/io/BufferedReader/readLine()Ljava/lang/String;
+    dup
+    astore_2
+    ifnull EndRead
+    aload_2
+    invokevirtual java/lang/String/trim()Ljava/lang/String;
+    invokevirtual java/lang/String/length()I
+    ifeq ReadLoop
+    aload_2
+    invokestatic InvoiceCalculator/handle(Ljava/lang/String;)Ljava/math/BigDecimal;
+    astore 4
+    aload 4
+    ifnull ReadLoop
+    aload_3
+    aload 4
+    invokevirtual java/math/BigDecimal/add(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+    invokestatic InvoiceCalculator/fmt2(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+    astore_3
+    goto ReadLoop
+EndRead:
+    ; discount
+    aload_3
+    new java/math/BigDecimal
+    dup
+    ldc "500.00"
+    invokespecial java/math/BigDecimal/<init>(Ljava/lang/String;)V
+    invokevirtual java/math/BigDecimal/compareTo(Ljava/math/BigDecimal;)I
+    iflt NoDisc
+    aload_3
+    new java/math/BigDecimal
+    dup
+    ldc "0.10"
+    invokespecial java/math/BigDecimal/<init>(Ljava/lang/String;)V
+    invokevirtual java/math/BigDecimal/multiply(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+    invokestatic InvoiceCalculator/fmt2(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+    astore 5
+    goto DiscDone
+NoDisc:
+    new java/math/BigDecimal
+    dup
+    ldc "0.00"
+    invokespecial java/math/BigDecimal/<init>(Ljava/lang/String;)V
+    astore 5
+DiscDone:
+    aload_3
+    aload 5
+    invokevirtual java/math/BigDecimal/subtract(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+    invokestatic InvoiceCalculator/fmt2(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+    astore 6
+    aload 6
+    new java/math/BigDecimal
+    dup
+    ldc "0.0825"
+    invokespecial java/math/BigDecimal/<init>(Ljava/lang/String;)V
+    invokevirtual java/math/BigDecimal/multiply(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+    invokestatic InvoiceCalculator/fmt2(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+    astore 7
+    aload 6
+    aload 7
+    invokevirtual java/math/BigDecimal/add(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+    invokestatic InvoiceCalculator/fmt2(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+    astore 8
+
+    ldc "Subtotal: "
+    aload_3
+    invokestatic InvoiceCalculator/label(Ljava/lang/String;Ljava/math/BigDecimal;)V
+    ldc "Discount: "
+    aload 5
+    invokestatic InvoiceCalculator/label(Ljava/lang/String;Ljava/math/BigDecimal;)V
+    ldc "Tax: "
+    aload 7
+    invokestatic InvoiceCalculator/label(Ljava/lang/String;Ljava/math/BigDecimal;)V
+    ldc "Total: "
+    aload 8
+    invokestatic InvoiceCalculator/label(Ljava/lang/String;Ljava/math/BigDecimal;)V
+    getstatic java/lang/System/out Ljava/io/PrintStream;
+    invokevirtual java/io/PrintStream/flush()V
+    return
+.end method
+
+.method static label(Ljava/lang/String;Ljava/math/BigDecimal;)V
+    new java/lang/StringBuilder
+    dup
+    invokespecial java/lang/StringBuilder/<init>()V
+    aload_0
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    aload_1
+    invokestatic InvoiceCalculator/fmt2(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+    invokevirtual java/math/BigDecimal/toPlainString()Ljava/lang/String;
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invokevirtual java/lang/StringBuilder/toString()Ljava/lang/String;
+    invokestatic InvoiceCalculator/emit(Ljava/lang/String;)V
+    return
+.end method
+
+.method static emit(Ljava/lang/String;)V
+    getstatic java/lang/System/out Ljava/io/PrintStream;
+    aload_0
+    invokevirtual java/io/PrintStream/print(Ljava/lang/String;)V
+    getstatic java/lang/System/out Ljava/io/PrintStream;
+    ldc "\n"
+    invokevirtual java/io/PrintStream/print(Ljava/lang/String;)V
+    return
+.end method
+
+.method static fmt2(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+    aload_0
+    iconst_2
+    getstatic java/math/RoundingMode/HALF_UP Ljava/math/RoundingMode;
+    invokevirtual java/math/BigDecimal/setScale(ILjava/math/RoundingMode;)Ljava/math/BigDecimal;
+    areturn
+.end method
+
+.method static handle(Ljava/lang/String;)Ljava/math/BigDecimal;
+    aload_0
+    ldc ";"
+    iconst_m1
+    invokevirtual java/lang/String/split(Ljava/lang/String;I)[Ljava/lang/String;
+    astore_1
+    aload_1
+    arraylength
+    iconst_3
+    if_icmpne Bad
+    aload_1
+    iconst_0
+    aaload
+    astore_2
+    aload_1
+    iconst_1
+    aaload
+    invokevirtual java/lang/String/trim()Ljava/lang/String;
+    astore_3
+    aload_1
+    iconst_2
+    aaload
+    invokevirtual java/lang/String/trim()Ljava/lang/String;
+    astore 4
+    aload_3
+    ldc "[0-9]+"
+    invokevirtual java/lang/String/matches(Ljava/lang/String;)Z
+    ifeq Bad
+    aload 4
+    ldc "[0-9]+(\\.[0-9]*)?|\\.[0-9]+"
+    invokevirtual java/lang/String/matches(Ljava/lang/String;)Z
+    ifeq Bad
+    new java/math/BigDecimal
+    dup
+    aload_3
+    invokespecial java/math/BigDecimal/<init>(Ljava/lang/String;)V
+    astore 5
+    aload 5
+    getstatic java/math/BigDecimal/ZERO Ljava/math/BigDecimal;
+    invokevirtual java/math/BigDecimal/compareTo(Ljava/math/BigDecimal;)I
+    ifle Bad
+    new java/math/BigDecimal
+    dup
+    aload 4
+    invokespecial java/math/BigDecimal/<init>(Ljava/lang/String;)V
+    astore 6
+    aload 5
+    aload 6
+    invokevirtual java/math/BigDecimal/multiply(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+    invokestatic InvoiceCalculator/fmt2(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+    astore 7
+    new java/lang/StringBuilder
+    dup
+    invokespecial java/lang/StringBuilder/<init>()V
+    aload_2
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    ldc " x"
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    aload_3
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    ldc " @ "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    aload 6
+    invokestatic InvoiceCalculator/fmt2(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+    invokevirtual java/math/BigDecimal/toPlainString()Ljava/lang/String;
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    ldc " = "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    aload 7
+    invokevirtual java/math/BigDecimal/toPlainString()Ljava/lang/String;
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invokevirtual java/lang/StringBuilder/toString()Ljava/lang/String;
+    invokestatic InvoiceCalculator/emit(Ljava/lang/String;)V
+    aload 7
+    areturn
+Bad:
+    new java/lang/StringBuilder
+    dup
+    invokespecial java/lang/StringBuilder/<init>()V
+    ldc "Invalid line: "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    aload_0
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invokevirtual java/lang/StringBuilder/toString()Ljava/lang/String;
+    invokestatic InvoiceCalculator/emit(Ljava/lang/String;)V
+    aconst_null
+    areturn
+.end method
+```

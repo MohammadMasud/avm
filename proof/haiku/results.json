@@ -1,0 +1,128 @@
+[
+  {
+    "example": "04-bank-ledger",
+    "via": "asm",
+    "run": 1,
+    "built": true,
+    "seconds": 104.8,
+    "dir": "runs/04-bank-ledger/asm-run1",
+    "attempts": 1,
+    "cost": 0.0151,
+    "models": [
+      "claude-haiku-5-5"
+    ],
+    "main_class": "BankLedger",
+    "agent_tests": 6,
+    "class_bytes": 6427,
+    "class_files": 1,
+    "class_versions": [
+      "49.0"
+    ],
+    "non_class_outputs": [],
+    "hidden_total": 6,
+    "hidden_passed": 6
+  },
+  {
+    "example": "04-bank-ledger",
+    "via": "asm",
+    "run": 2,
+    "built": true,
+    "seconds": 126.9,
+    "dir": "runs/04-bank-ledger/asm-run2",
+    "attempts": 1,
+    "cost": 0.0174,
+    "models": [
+      "claude-haiku-5-5"
+    ],
+    "main_class": "BankLedger",
+    "agent_tests": 7,
+    "class_bytes": 6028,
+    "class_files": 1,
+    "class_versions": [
+      "49.0"
+    ],
+    "non_class_outputs": [],
+    "hidden_total": 6,
+    "hidden_passed": 6
+  },
+  {
+    "example": "07-loan-schedule",
+    "via": "asm",
+    "run": 2,
+    "built": true,
+    "seconds": 87.2,
+    "dir": "runs/07-loan-schedule/asm-run2",
+    "attempts": 1,
+    "cost": 0.0115,
+    "models": [
+      "claude-haiku-5-5"
+    ],
+    "main_class": "LoanAmortization",
+    "agent_tests": 8,
+    "class_bytes": 3694,
+    "class_files": 1,
+    "class_versions": [
+      "49.0"
+    ],
+    "non_class_outputs": [],
+    "hidden_total": 10,
+    "hidden_passed": 10
+  },
+  {
+    "example": "07-loan-schedule",
+    "via": "asm",
+    "run": 1,
+    "built": false,
+    "seconds": 269.0,
+    "dir": "runs/07-loan-schedule/asm-run1",
+    "hidden_passed": 0,
+    "hidden_total": null,
+    "attempts": null
+  },
+  {
+    "example": "08-inventory-fifo",
+    "via": "asm",
+    "run": 1,
+    "built": true,
+    "seconds": 141.0,
+    "dir": "runs/08-inventory-fifo/asm-run1",
+    "attempts": 1,
+    "cost": 0.0203,
+    "models": [
+      "claude-haiku-5-5"
+    ],
+    "main_class": "FifoInventory",
+    "agent_tests": 6,
+    "class_bytes": 6183,
+    "class_files": 1,
+    "class_versions": [
+      "49.0"
+    ],
+    "non_class_outputs": [],
+    "hidden_total": 6,
+    "hidden_passed": 6
+  },
+  {
+    "example": "08-inventory-fifo",
+    "via": "asm",
+    "run": 2,
+    "built": true,
+    "seconds": 117.5,
+    "dir": "runs/08-inventory-fifo/asm-run2",
+    "attempts": 1,
+    "cost": 0.0162,
+    "models": [
+      "claude-haiku-5-5"
+    ],
+    "main_class": "FifoTracker",
+    "agent_tests": 6,
+    "class_bytes": 5827,
+    "class_files": 1,
+    "class_versions": [
+      "49.0"
+    ],
+    "non_class_outputs": [],
+    "hidden_total": 6,
+    "hidden_passed": 6
+  }
+]

@@ -1,0 +1,69 @@
+```json
+{
+  "main_class": "BankLedger",
+  "summary": "Reads banking commands from standard input one per line, applies them to accounts using exact decimal arithmetic, prints one result or error line per command, and then prints the final balances sorted by account name.",
+  "io_contract": "Input: no command-line arguments. Standard input holds zero or more lines, one command per line, with words separated by single spaces. Empty lines are ignored and produce no output.\n\nCommands and success output (each output line ends with \\n):\n- OPEN <account> <amount>: prints 'Opened <account> with <amount>'.\n- DEPOSIT <account> <amount>: prints 'Deposited <amount> to <account>. Balance: <balance>'.\n- WITHDRAW <account> <amount>: prints 'Withdrew <amount> from <account>. Balance: <balance>'.\n- TRANSFER <from> <to> <amount>: prints 'Transferred <amount> from <from> to <to>'.\n- BALANCE <account>: prints '<account>: <balance>'.\n\nWord counts: OPEN has 3 words, DEPOSIT has 3, WITHDRAW has 3, TRANSFER has 4, BALANCE has 2.\n\nValidation runs in this order. The first failing rule prints its error and the command has no effect:\n1. Unknown command word (case-sensitive) or wrong word count: 'Error: invalid command'.\n2. OPEN on an existing account: 'Error: account <account> already exists'. For every other command, a non-existent account gives 'Error: unknown account <account>'. TRANSFER checks <from> first, then <to>.\n3. The amount does not match ^[0-9]+(\\.[0-9]{1,2})?$ or is not greater than zero: 'Error: amount must be positive'.\n4. WITHDRAW or TRANSFER of more than the source balance: 'Error: insufficient funds in <account>'. Withdrawing exactly the full balance is allowed.\n\nAll amounts and balances use exact decimal arithmetic, for example BigDecimal or integer cents. They are printed with exactly two decimals, a '.' separator, no thousands grouping and no sign, so 100 prints as 100.00 and 0.1 prints as 0.10.\n\nAt end of input the program prints '--- Final balances ---' followed by one line '<account>: <balance>' per account. Accounts are sorted by plain case-sensitive string order (ordinal/Unicode), so uppercase letters come before lowercase. With no accounts, only the header line is printed.\n\nExit code is always 0.",
+  "assumptions": [
+    "A valid amount is one or more digits, optionally followed by '.' and one or two digits (regex ^[0-9]+(\\.[0-9]{1,2})?$). Signs, exponents, a leading '.', and more than two decimals are rejected with 'Error: amount must be positive'.",
+    "OPEN requires an initial deposit greater than zero; OPEN with 0 gives 'Error: amount must be positive'.",
+    "Amounts echoed in success messages are normalized to two decimals (for example 25.5 prints as 25.50).",
+    "Command words are case-sensitive and must be uppercase; anything else is an invalid command.",
+    "Alphabetical, case-sensitive sorting means ordinal string comparison (uppercase before lowercase).",
+    "An account name can be any non-space token.",
+    "Empty lines (zero characters) are ignored. Lines are otherwise split on single spaces exactly as given.",
+    "The program always exits with code 0, including when commands produce errors.",
+    "TRANSFER from an account to itself is not specified. It is treated like any other transfer (balance unchanged if funds suffice) and is not tested."
+  ],
+  "tests": [
+    {
+      "name": "basic_open_deposit_withdraw_balance",
+      "args": [],
+      "stdin": "OPEN alice 100\nDEPOSIT alice 50.25\nWITHDRAW alice 20.10\nBALANCE alice\n",
+      "expected_stdout": "Opened alice with 100.00\nDeposited 50.25 to alice. Balance: 150.25\nWithdrew 20.10 from alice. Balance: 130.15\nalice: 130.15\n--- Final balances ---\nalice: 130.15\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "exact_decimal_arithmetic_and_full_withdrawal",
+      "args": [],
+      "stdin": "OPEN a 0.10\nDEPOSIT a 0.20\nDEPOSIT a 0.1\nWITHDRAW a 0.4\n",
+      "expected_stdout": "Opened a with 0.10\nDeposited 0.20 to a. Balance: 0.30\nDeposited 0.10 to a. Balance: 0.40\nWithdrew 0.40 from a. Balance: 0.00\n--- Final balances ---\na: 0.00\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "transfer_and_case_sensitive_sorting",
+      "args": [],
+      "stdin": "OPEN bob 50\nOPEN Alice 10\nOPEN alice 20\nTRANSFER bob alice 25.5\n",
+      "expected_stdout": "Opened bob with 50.00\nOpened Alice with 10.00\nOpened alice with 20.00\nTransferred 25.50 from bob to alice\n--- Final balances ---\nAlice: 10.00\nalice: 45.50\nbob: 24.50\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "error_rules_in_order",
+      "args": [],
+      "stdin": "FOO x\nOPEN bob\nOPEN bob 10\nOPEN bob 5\nDEPOSIT carol abc\nTRANSFER carol dave 5\nTRANSFER bob dave 5\nDEPOSIT bob -5\nWITHDRAW bob 0\nWITHDRAW bob 10.01\nBALANCE bob extra\n",
+      "expected_stdout": "Error: invalid command\nError: invalid command\nOpened bob with 10.00\nError: account bob already exists\nError: unknown account carol\nError: unknown account carol\nError: unknown account dave\nError: amount must be positive\nError: amount must be positive\nError: insufficient funds in bob\nError: invalid command\n--- Final balances ---\nbob: 10.00\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "empty_input_prints_only_header",
+      "args": [],
+      "stdin": "",
+      "expected_stdout": "--- Final balances ---\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "blank_lines_failed_open_and_transfer_insufficient",
+      "args": [],
+      "stdin": "\nOPEN zed abc\nBALANCE zed\n\nOPEN x 5\nOPEN y 1.5\nTRANSFER x y 5.01\nTRANSFER x y 5\n",
+      "expected_stdout": "Error: amount must be positive\nError: unknown account zed\nOpened x with 5.00\nOpened y with 1.50\nError: insufficient funds in x\nTransferred 5.00 from x to y\n--- Final balances ---\nx: 0.00\ny: 6.50\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "large_amounts_exact",
+      "args": [],
+      "stdin": "OPEN big 999999999999.99\nDEPOSIT big 0.01\nWITHDRAW big 1.234\n",
+      "expected_stdout": "Opened big with 999999999999.99\nDeposited 0.01 to big. Balance: 1000000000000.00\nError: amount must be positive\n--- Final balances ---\nbig: 1000000000000.00\n",
+      "expected_exit": 0
+    }
+  ]
+}
+```

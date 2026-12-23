@@ -1,0 +1,61 @@
+{
+  "avm": "0.1.0",
+  "name": "08-inventory-fifo",
+  "main_class": "FifoInventoryTracker",
+  "run": "java -cp proof/runs/08-inventory-fifo/asm-run2/classes FifoInventoryTracker",
+  "via": "direct bytecode (AVM-ASM)",
+  "requirement_sha256": "f04178dfd81e75ee0c33e35cb526504d432b0450d01414514ee9bfba17f53e88",
+  "summary": "Reads BUY and SELL transactions from standard input, applies FIFO costing per SKU, reports each transaction, then prints remaining inventory and total profit.",
+  "io_contract": "Command-line arguments: none (ignored). Input: standard input, one transaction per line until end of input. Empty or whitespace-only lines are ignored and print nothing. Valid lines have exactly four whitespace-separated fields: 'BUY <sku> <quantity> <unit cost>' or 'SELL <sku> <quantity> <unit price>'. Keywords are uppercase and case-sensitive; the SKU is any non-whitespace token and is case-sensitive; quantity is a whole number greater than 0, digits only; unit cost/price is a non-negative decimal of digits with an optional point followed by one or two digits. Output: standard output, one line per non-empty input line, in input order. BUY prints 'BOUGHT <sku> <quantity> @ <unit cost>'. A SELL with sufficient stock consumes the oldest remaining lots first and prints 'SOLD <sku> <quantity> revenue=<revenue> cost=<cost> profit=<profit>'. A SELL with insufficient stock changes nothing and prints 'REJECTED <sku>: only <units in stock> in stock'. Any other line prints 'INVALID <line>' with the original line text. After the last line, print 'INVENTORY', then for each SKU ever successfully bought, in ascending alphabetical order, '<sku>: <units> units, value <remaining value at cost>', then 'TOTAL PROFIT: <sum of profit over all sales>'. All money is computed exactly and printed with exactly two decimals, a leading '-' if negative, and no currency symbol or thousands separators. Every output line ends with a newline. Exit code: always 0, including when lines are invalid or rejected.",
+  "assumptions": [
+    "Unit costs are always printed with exactly two decimals, even if entered with fewer (0.1 prints as 0.10).",
+    "Whitespace-only lines are treated as empty and ignored.",
+    "BUY and SELL keywords and SKUs are case-sensitive.",
+    "Lines with a zero, negative, fractional or non-numeric quantity, a price with more than two decimals, a negative price, or the wrong number of fields are INVALID.",
+    "A price or cost of zero is accepted, since the requirement only demands that quantities be positive.",
+    "Selling a SKU that has never been bought is REJECTED with 0 in stock, and that SKU does not appear in the inventory.",
+    "SKUs that are fully sold out still appear in the inventory with 0 units and value 0.00.",
+    "Alphabetical sorting uses natural (case-sensitive) string ordering.",
+    "The word 'units' is always plural, even for a quantity of 1.",
+    "Invalid and rejected lines do not stop processing, and the exit code remains 0.",
+    "With no transactions, the program still prints INVENTORY and TOTAL PROFIT: 0.00."
+  ],
+  "tests_source": "derived by analyst from requirement",
+  "tests_passed": 8,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": true,
+      "stage": null,
+      "tests_passed": 8,
+      "tests_total": 8
+    }
+  ],
+  "backend": "claude-cli",
+  "models": [
+    "claude-opus-5-6"
+  ],
+  "llm_cost_usd": 0.3531,
+  "build_seconds": 98.5,
+  "classes": [
+    {
+      "file": "FifoInventoryTracker.class",
+      "bytes": 5710,
+      "sha256": "d95599e3d0c0f92f2bf950463e3954c76c5985413d8f77dedbd2f6dc70e0e016",
+      "class_version": "49.0"
+    },
+    {
+      "file": "FifoLot.class",
+      "bytes": 378,
+      "sha256": "a5dcd2c20f065ad538503f976b246ccd4c35b895f1355cacad712b2ed6974ec9",
+      "class_version": "49.0"
+    },
+    {
+      "file": "FifoStock.class",
+      "bytes": 579,
+      "sha256": "1c24a3e1c1de85916c813385377cd3511fd1443c6730e0775147690f2b5c1fa9",
+      "class_version": "49.0"
+    }
+  ],
+  "trace": "proof/runs/08-inventory-fifo/asm-run2/trace/20261222-223357"
+}

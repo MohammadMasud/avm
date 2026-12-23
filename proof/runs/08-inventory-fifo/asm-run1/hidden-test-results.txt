@@ -1,0 +1,11 @@
+TEST basic: PASS
+
+TEST multi_sku_and_loss: PASS
+
+TEST rejected_and_invalid: PASS
+
+TEST float_trap: PASS
+
+TEST empty: PASS
+
+TEST sorted_inventory: PASS

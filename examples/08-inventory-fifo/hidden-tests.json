@@ -1,0 +1,47 @@
+{
+  "description": "Hidden acceptance tests written by a human from the requirement. The AVM agent never sees these.",
+  "tests": [
+    {
+      "name": "basic",
+      "args": [],
+      "stdin": "BUY apple 10 1.00\nBUY apple 5 1.50\nSELL apple 12 2.00\n",
+      "expected_stdout": "BOUGHT apple 10 @ 1.00\nBOUGHT apple 5 @ 1.50\nSOLD apple 12 revenue=24.00 cost=13.00 profit=11.00\nINVENTORY\napple: 3 units, value 4.50\nTOTAL PROFIT: 11.00\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "multi_sku_and_loss",
+      "args": [],
+      "stdin": "BUY widget 3 10.00\nBUY gadget 2 4.25\nSELL widget 1 6.50\nSELL gadget 2 5.00\nBUY widget 2 12.00\nSELL widget 4 11.00\n",
+      "expected_stdout": "BOUGHT widget 3 @ 10.00\nBOUGHT gadget 2 @ 4.25\nSOLD widget 1 revenue=6.50 cost=10.00 profit=-3.50\nSOLD gadget 2 revenue=10.00 cost=8.50 profit=1.50\nBOUGHT widget 2 @ 12.00\nSOLD widget 4 revenue=44.00 cost=44.00 profit=0.00\nINVENTORY\ngadget: 0 units, value 0.00\nwidget: 0 units, value 0.00\nTOTAL PROFIT: -2.00\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "rejected_and_invalid",
+      "args": [],
+      "stdin": "BUY pen 2 0.10\nSELL pen 3 1.00\nSELL ink 1 1.00\nBUY pen two 0.10\nRETURN pen 1 0.10\nSELL pen 2 0.15\n\n",
+      "expected_stdout": "BOUGHT pen 2 @ 0.10\nREJECTED pen: only 2 in stock\nREJECTED ink: only 0 in stock\nINVALID BUY pen two 0.10\nINVALID RETURN pen 1 0.10\nSOLD pen 2 revenue=0.30 cost=0.20 profit=0.10\nINVENTORY\npen: 0 units, value 0.00\nTOTAL PROFIT: 0.10\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "float_trap",
+      "args": [],
+      "stdin": "BUY x 3 0.10\nBUY x 3 0.20\nSELL x 4 0.30\n",
+      "expected_stdout": "BOUGHT x 3 @ 0.10\nBOUGHT x 3 @ 0.20\nSOLD x 4 revenue=1.20 cost=0.50 profit=0.70\nINVENTORY\nx: 2 units, value 0.40\nTOTAL PROFIT: 0.70\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "empty",
+      "args": [],
+      "stdin": "",
+      "expected_stdout": "INVENTORY\nTOTAL PROFIT: 0.00\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "sorted_inventory",
+      "args": [],
+      "stdin": "BUY zeta 1 1\nBUY Alpha 2 2.5\nBUY beta 3 3.33\n",
+      "expected_stdout": "BOUGHT zeta 1 @ 1.00\nBOUGHT Alpha 2 @ 2.50\nBOUGHT beta 3 @ 3.33\nINVENTORY\nAlpha: 2 units, value 5.00\nbeta: 3 units, value 9.99\nzeta: 1 units, value 1.00\nTOTAL PROFIT: 0.00\n",
+      "expected_exit": 0
+    }
+  ]
+}

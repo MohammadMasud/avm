@@ -1,0 +1,96 @@
+{
+  "main_class": "LoanAmortization",
+  "summary": "A command-line Java program that takes principal, annual rate in percent, and number of monthly payments, then prints a CSV repayment schedule with a final payment that clears the balance to 0.00, followed by total interest and total paid.",
+  "io_contract": "Invocation: java LoanAmortization <principal> <annualRatePercent> <months>, exactly three arguments. principal is a positive decimal (e.g. 5000 or 1250.50). annualRatePercent is a non-negative decimal (e.g. 7.5, 0 allowed). months is a whole number from 1 to 600. Stdin is unused. On success, stdout contains the line 'Month,Payment,Interest,Principal,Balance', then one line per month formatted as '<m>,<payment>,<interest>,<principal>,<balance>' with every amount having exactly two decimals, then 'Total interest: <sum of interest>' and 'Total paid: <sum of payments>', each line terminated by a newline, and exit status 0. On any invalid input (wrong argument count, non-numeric value, principal <= 0, negative rate, months outside 1..600, months not a whole number), stdout contains exactly 'ERROR: invalid input' followed by a newline and nothing else, and exit status is 1.",
+  "assumptions": [
+    "Every output line, including the last 'Total paid' line, ends with a single newline character (\\n).",
+    "Months are considered a whole number only if written as an integer literal such as 12; '12.0' or '12.5' are invalid.",
+    "Numeric parsing accepts plain decimal notation with an optional leading minus sign and a dot as decimal separator; exponent notation and thousands separators are treated as non-numeric and therefore invalid.",
+    "A rate of exactly 0 is valid and yields payment = principal / n rounded half-up to cents, with zero interest every month.",
+    "Monthly interest is computed as balance x annualRate / 1200 exactly, then rounded half-up to cents; the regular payment is computed in double precision and rounded half-up to cents.",
+    "Principal part and new balance are derived from the rounded interest and rounded regular payment, so all amounts stay in cents.",
+    "The final month's payment equals the remaining balance plus that month's interest, which may differ by a few cents from the regular payment; the final balance is 0.00.",
+    "Total interest and total paid are sums of the rounded per-month figures actually printed.",
+    "Leading or trailing whitespace inside an argument is not specially handled; tests avoid it.",
+    "The 600-month maximum is inclusive and the minimum is 1; no other limits (such as principal size) are imposed."
+  ],
+  "tests": [
+    {
+      "name": "two_month_twelve_percent_loan",
+      "args": [
+        "1000",
+        "12",
+        "2"
+      ],
+      "stdin": "",
+      "expected_stdout": "Month,Payment,Interest,Principal,Balance\n1,507.46,10.00,497.46,502.54\n2,507.57,5.03,502.54,0.00\nTotal interest: 15.03\nTotal paid: 1015.03\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "zero_rate_decimal_principal_last_month_adjusts",
+      "args": [
+        "1250.50",
+        "0",
+        "3"
+      ],
+      "stdin": "",
+      "expected_stdout": "Month,Payment,Interest,Principal,Balance\n1,416.83,0.00,416.83,833.67\n2,416.83,0.00,416.83,416.84\n3,416.84,0.00,416.84,0.00\nTotal interest: 0.00\nTotal paid: 1250.50\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "wrong_argument_count",
+      "args": [
+        "1000",
+        "5"
+      ],
+      "stdin": "",
+      "expected_stdout": "ERROR: invalid input\n",
+      "expected_exit": 1
+    },
+    {
+      "name": "zero_principal_rejected",
+      "args": [
+        "0",
+        "5",
+        "12"
+      ],
+      "stdin": "",
+      "expected_stdout": "ERROR: invalid input\n",
+      "expected_exit": 1
+    },
+    {
+      "name": "negative_rate_rejected",
+      "args": [
+        "1000",
+        "-1",
+        "12"
+      ],
+      "stdin": "",
+      "expected_stdout": "ERROR: invalid input\n",
+      "expected_exit": 1
+    },
+    {
+      "name": "months_above_maximum_rejected",
+      "args": [
+        "1000",
+        "5",
+        "601"
+      ],
+      "stdin": "",
+      "expected_stdout": "ERROR: invalid input\n",
+      "expected_exit": 1
+    },
+    {
+      "name": "fractional_months_rejected",
+      "args": [
+        "1000",
+        "5",
+        "12.5"
+      ],
+      "stdin": "",
+      "expected_stdout": "ERROR: invalid input\n",
+      "expected_exit": 1
+    }
+  ],
+  "tests_source": "derived by analyst from requirement"
+}

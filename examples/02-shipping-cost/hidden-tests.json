@@ -1,0 +1,124 @@
+{
+  "description": "Hidden acceptance tests written by a human from the requirement. The AVM agent never sees these.",
+  "tests": [
+    {
+      "name": "half_kg_a",
+      "args": [
+        "0.5",
+        "A"
+      ],
+      "stdin": "",
+      "expected_stdout": "Shipping cost: $5.00\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "exact_1kg",
+      "args": [
+        "1",
+        "A"
+      ],
+      "stdin": "",
+      "expected_stdout": "Shipping cost: $5.00\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "started_kg_b",
+      "args": [
+        "1.2",
+        "B"
+      ],
+      "stdin": "",
+      "expected_stdout": "Shipping cost: $10.25\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "ten_kg_c",
+      "args": [
+        "10",
+        "C"
+      ],
+      "stdin": "",
+      "expected_stdout": "Shipping cost: $39.00\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "max_weight",
+      "args": [
+        "30",
+        "A"
+      ],
+      "stdin": "",
+      "expected_stdout": "Shipping cost: $48.50\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "lowercase_zone",
+      "args": [
+        "2.0",
+        "b"
+      ],
+      "stdin": "",
+      "expected_stdout": "Shipping cost: $10.25\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "too_heavy",
+      "args": [
+        "30.01",
+        "A"
+      ],
+      "stdin": "",
+      "expected_stdout": "ERROR: parcel too heavy (max 30 kg)\n",
+      "expected_exit": 1
+    },
+    {
+      "name": "zero_weight",
+      "args": [
+        "0",
+        "A"
+      ],
+      "stdin": "",
+      "expected_stdout": "ERROR: invalid weight\n",
+      "expected_exit": 1
+    },
+    {
+      "name": "bad_weight",
+      "args": [
+        "abc",
+        "C"
+      ],
+      "stdin": "",
+      "expected_stdout": "ERROR: invalid weight\n",
+      "expected_exit": 1
+    },
+    {
+      "name": "unknown_zone",
+      "args": [
+        "3",
+        "D"
+      ],
+      "stdin": "",
+      "expected_stdout": "ERROR: unknown zone D\n",
+      "expected_exit": 1
+    },
+    {
+      "name": "missing_arg",
+      "args": [
+        "3"
+      ],
+      "stdin": "",
+      "expected_stdout": "ERROR: usage: <weight> <zone>\n",
+      "expected_exit": 1
+    },
+    {
+      "name": "heavy_before_zone",
+      "args": [
+        "45",
+        "Z"
+      ],
+      "stdin": "",
+      "expected_stdout": "ERROR: parcel too heavy (max 30 kg)\n",
+      "expected_exit": 1
+    }
+  ]
+}

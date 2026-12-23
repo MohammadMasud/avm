@@ -1,0 +1,77 @@
+```json
+{
+  "main_class": "LoanAmortization",
+  "summary": "A command-line Java program that takes principal, annual rate in percent, and number of monthly payments, and prints a CSV repayment schedule with total interest and total paid, or an error for invalid input.",
+  "io_contract": "Arguments: exactly three: principal (decimal > 0), annual rate in percent (decimal >= 0), months (whole number 1..600). No stdin is read.\nSuccess (exit 0): stdout is the header line 'Month,Payment,Interest,Principal,Balance', then one line per month '<m>,<payment>,<interest>,<principal part>,<balance>', then 'Total interest: <x>' and 'Total paid: <y>'. Every money value has exactly two decimals. Each line ends with a newline.\nInvalid input (wrong argument count, non-numeric value, principal <= 0, negative rate, months outside 1..600, months not a whole number): stdout is 'ERROR: invalid input' followed by a newline, exit status 1.",
+  "assumptions": [
+    "The requirement gives no worked numeric example, so all tests were computed by hand from the stated formulas.",
+    "Each output line, including the last Total line and the ERROR line, ends with a single newline character.",
+    "The ERROR message goes to standard output, as the requirement's wording 'prints' suggests.",
+    "A months value such as '12.0' or '2.5' is not a whole number and is rejected; '12.0' is treated as invalid since it is not written as an integer.",
+    "Principal and rate are parsed as plain decimals; scientific notation and thousands separators are treated as non-numeric and rejected.",
+    "Intermediate values (monthly rate, payment before rounding) are kept at full double precision; only the stated quantities are rounded to cents, half-up.",
+    "Interest for each month is computed from the balance at the start of that month and rounded half-up to cents.",
+    "Total interest is the sum of the rounded monthly interest amounts; total paid is the sum of the rounded monthly payments.",
+    "Principal with more than two decimal places (e.g. 1000.555) is not specified; it is not tested and is assumed to be accepted and parsed as a decimal.",
+    "Non-finite values such as 'NaN' or 'Infinity' are treated as non-numeric and rejected."
+  ],
+  "tests": [
+    {
+      "name": "zero_rate_three_payments",
+      "args": ["1000", "0", "3"],
+      "stdin": "",
+      "expected_stdout": "Month,Payment,Interest,Principal,Balance\n1,333.33,0.00,333.33,666.67\n2,333.33,0.00,333.33,333.34\n3,333.34,0.00,333.34,0.00\nTotal interest: 0.00\nTotal paid: 1000.00\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "two_month_loan_12_percent",
+      "args": ["1000", "12", "2"],
+      "stdin": "",
+      "expected_stdout": "Month,Payment,Interest,Principal,Balance\n1,507.51,10.00,497.51,502.49\n2,507.51,5.02,502.49,0.00\nTotal interest: 15.02\nTotal paid: 1015.02\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "single_payment_fractional_principal",
+      "args": ["1250.50", "6", "1"],
+      "stdin": "",
+      "expected_stdout": "Month,Payment,Interest,Principal,Balance\n1,1256.75,6.25,1250.50,0.00\nTotal interest: 6.25\nTotal paid: 1256.75\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "error_wrong_argument_count",
+      "args": ["1000", "5"],
+      "stdin": "",
+      "expected_stdout": "ERROR: invalid input\n",
+      "expected_exit": 1
+    },
+    {
+      "name": "error_negative_rate",
+      "args": ["1000", "-1", "6"],
+      "stdin": "",
+      "expected_stdout": "ERROR: invalid input\n",
+      "expected_exit": 1
+    },
+    {
+      "name": "error_months_above_600",
+      "args": ["1000", "5", "601"],
+      "stdin": "",
+      "expected_stdout": "ERROR: invalid input\n",
+      "expected_exit": 1
+    },
+    {
+      "name": "error_zero_principal",
+      "args": ["0", "5", "12"],
+      "stdin": "",
+      "expected_stdout": "ERROR: invalid input\n",
+      "expected_exit": 1
+    },
+    {
+      "name": "error_fractional_months",
+      "args": ["1000", "5", "2.5"],
+      "stdin": "",
+      "expected_stdout": "ERROR: invalid input\n",
+      "expected_exit": 1
+    }
+  ]
+}
+```

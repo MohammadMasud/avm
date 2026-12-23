@@ -1,0 +1,65 @@
+```json
+{
+  "main_class": "FifoInventoryTracker",
+  "summary": "Reads BUY/SELL transactions from standard input, tracks stock per SKU using FIFO lot costing with exact decimal money, prints a result line per transaction, and finishes with an alphabetical inventory valuation and total profit.",
+  "io_contract": "Invocation: `java FifoInventoryTracker` with no command-line arguments. Input is read from standard input until EOF, one transaction per line. Lines that are empty or contain only whitespace are ignored and produce no output. A valid line has exactly 4 whitespace-separated tokens. Token 1 is the keyword `BUY` or `SELL`, case-sensitive. Token 2 is the SKU, any non-whitespace text. Token 3 is the quantity, a positive whole number matching [0-9]+ with value >= 1. Token 4 is the money amount, matching [0-9]+(\\.[0-9]{1,2})?, so it is non-negative with at most two decimals. All money arithmetic is exact decimal arithmetic, never floating point. Every money value is printed with exactly two decimals, and negative values get a leading '-'. For `BUY <sku> <qty> <cost>`: append a lot (qty, unit cost) to the end of that SKU's FIFO queue and print `BOUGHT <sku> <qty> @ <cost formatted to 2 decimals>`. For `SELL <sku> <qty> <price>`: if the SKU's units in stock (0 if never bought) are fewer than qty, change nothing and print `REJECTED <sku>: only <units in stock> in stock`. Otherwise take units from the oldest lots first, partially consuming a lot when needed. revenue = qty * price. cost = sum over consumed lots of (units taken * lot unit cost). profit = revenue - cost. Print `SOLD <sku> <qty> revenue=<revenue> cost=<cost> profit=<profit>` and add profit to the running total. Any other non-empty line prints `INVALID <line>`, where <line> is the input line exactly as read without its line terminator. After EOF, print `INVENTORY`, then one line per SKU that has ever had a successful BUY, sorted by ordinal (lexicographic) string comparison: `<sku>: <units> units, value <sum of remaining units * lot unit cost>`. Then print `TOTAL PROFIT: <sum of all sale profits>`. Every output line ends with a newline. Exit code is always 0.",
+  "assumptions": [
+    "The program takes no command-line arguments; all input comes from standard input.",
+    "Keywords BUY and SELL are case-sensitive, and a valid line has exactly four whitespace-separated tokens. Anything else is INVALID.",
+    "A quantity of 0, a negative number, or a non-integer quantity makes the line INVALID.",
+    "A money amount must be a non-negative decimal with at most two fractional digits (for example 2, 1.5, 1.25). A value with more decimals, a sign, or non-numeric text makes the line INVALID. A zero amount is accepted.",
+    "The unit cost in the BOUGHT line is normalized to exactly two decimals (1.5 prints as 1.50).",
+    "SELL for a SKU that was never bought is REJECTED with 'only 0 in stock'. That SKU is not listed in INVENTORY unless it is later bought.",
+    "A SKU whose stock is fully sold is still listed in INVENTORY, as '0 units, value 0.00'.",
+    "The 'units' wording is used even for a quantity of 1 (no singular form).",
+    "INVALID echoes the original line verbatim, without its line terminator.",
+    "Alphabetical sorting uses plain ordinal string comparison (case-sensitive).",
+    "With no transactions, the output is just INVENTORY followed by TOTAL PROFIT: 0.00.",
+    "The exit code is 0 in all cases, including when there are invalid lines."
+  ],
+  "tests": [
+    {
+      "name": "fifo_sale_across_two_lots",
+      "args": [],
+      "stdin": "BUY A 10 2.00\nBUY A 5 3.00\nSELL A 12 4.00\n",
+      "expected_stdout": "BOUGHT A 10 @ 2.00\nBOUGHT A 5 @ 3.00\nSOLD A 12 revenue=48.00 cost=26.00 profit=22.00\nINVENTORY\nA: 3 units, value 9.00\nTOTAL PROFIT: 22.00\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "partial_lots_over_multiple_sales",
+      "args": [],
+      "stdin": "BUY K 4 1.25\nBUY K 4 2.75\nBUY K 4 3.00\nSELL K 3 5.00\nSELL K 6 2.00\n",
+      "expected_stdout": "BOUGHT K 4 @ 1.25\nBOUGHT K 4 @ 2.75\nBOUGHT K 4 @ 3.00\nSOLD K 3 revenue=15.00 cost=3.75 profit=11.25\nSOLD K 6 revenue=12.00 cost=15.25 profit=-3.25\nINVENTORY\nK: 3 units, value 9.00\nTOTAL PROFIT: 8.00\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "negative_profit_exact_decimals_sorted",
+      "args": [],
+      "stdin": "BUY ZED 7 1.50\nBUY GADGET 3 0.10\nSELL ZED 7 1.00\nSELL GADGET 2 0.20\n",
+      "expected_stdout": "BOUGHT ZED 7 @ 1.50\nBOUGHT GADGET 3 @ 0.10\nSOLD ZED 7 revenue=7.00 cost=10.50 profit=-3.50\nSOLD GADGET 2 revenue=0.40 cost=0.20 profit=0.20\nINVENTORY\nGADGET: 1 units, value 0.10\nZED: 0 units, value 0.00\nTOTAL PROFIT: -3.30\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "rejected_insufficient_stock",
+      "args": [],
+      "stdin": "BUY A 5 2.00\nSELL A 6 3.00\nSELL B 1 1.00\nSELL A 5 3.00\n",
+      "expected_stdout": "BOUGHT A 5 @ 2.00\nREJECTED A: only 5 in stock\nREJECTED B: only 0 in stock\nSOLD A 5 revenue=15.00 cost=10.00 profit=5.00\nINVENTORY\nA: 0 units, value 0.00\nTOTAL PROFIT: 5.00\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "invalid_lines_and_blank_lines",
+      "args": [],
+      "stdin": "HELLO\nBUY A 0 1.00\n\nBUY A 2 1.234\nSELL A x 1.00\nBUY A 2\nBUY A 2 1.5\n",
+      "expected_stdout": "INVALID HELLO\nINVALID BUY A 0 1.00\nINVALID BUY A 2 1.234\nINVALID SELL A x 1.00\nINVALID BUY A 2\nBOUGHT A 2 @ 1.50\nINVENTORY\nA: 2 units, value 3.00\nTOTAL PROFIT: 0.00\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "empty_input",
+      "args": [],
+      "stdin": "",
+      "expected_stdout": "INVENTORY\nTOTAL PROFIT: 0.00\n",
+      "expected_exit": 0
+    }
+  ]
+}
+```

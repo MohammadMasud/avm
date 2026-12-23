@@ -1,0 +1,724 @@
+```avm
+.class public FifoInventory
+.super java/lang/Object
+
+; Money is kept as long cents. Quantities are longs. TreeMap keeps SKUs sorted.
+.field private static lots Ljava/util/TreeMap;
+.field private static totalProfit J
+
+.method public static main([Ljava/lang/String;)V
+    new java/util/TreeMap
+    dup
+    invokespecial java/util/TreeMap/<init>()V
+    putstatic FifoInventory/lots Ljava/util/TreeMap;
+    lconst_0
+    putstatic FifoInventory/totalProfit J
+
+    new java/io/BufferedReader
+    dup
+    new java/io/InputStreamReader
+    dup
+    getstatic java/lang/System/in Ljava/io/InputStream;
+    ldc "UTF-8"
+    invokespecial java/io/InputStreamReader/<init>(Ljava/io/InputStream;Ljava/lang/String;)V
+    invokespecial java/io/BufferedReader/<init>(Ljava/io/Reader;)V
+    astore_1
+ReadLoop:
+    aload_1
+    invokevirtual java/io/BufferedReader/readLine()Ljava/lang/String;
+    astore_2
+    aload_2
+    ifnull EndRead
+    aload_2
+    invokestatic FifoInventory/processLine(Ljava/lang/String;)V
+    goto ReadLoop
+EndRead:
+    invokestatic FifoInventory/printInventory()V
+
+    getstatic java/lang/System/out Ljava/io/PrintStream;
+    new java/lang/StringBuilder
+    dup
+    invokespecial java/lang/StringBuilder/<init>()V
+    ldc "TOTAL PROFIT: "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    getstatic FifoInventory/totalProfit J
+    invokestatic FifoInventory/formatCents(J)Ljava/lang/String;
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invokevirtual java/lang/StringBuilder/toString()Ljava/lang/String;
+    invokevirtual java/io/PrintStream/println(Ljava/lang/String;)V
+    return
+.end method
+
+; ---------------------------------------------------------------
+; processLine(String raw): trims, splits, dispatches BUY/SELL or INVALID
+; locals: 0 raw, 1 trimmed line, 2 tokens
+; ---------------------------------------------------------------
+.method private static processLine(Ljava/lang/String;)V
+    aload_0
+    invokevirtual java/lang/String/trim()Ljava/lang/String;
+    astore_1
+    aload_1
+    invokevirtual java/lang/String/length()I
+    ifne HasText
+    return
+HasText:
+    aload_1
+    ldc "\\s+"
+    invokevirtual java/lang/String/split(Ljava/lang/String;)[Ljava/lang/String;
+    astore_2
+    aload_2
+    arraylength
+    iconst_4
+    if_icmpne Invalid
+    aload_2
+    iconst_0
+    aaload
+    ldc "BUY"
+    invokevirtual java/lang/String/equals(Ljava/lang/Object;)Z
+    ifne DoBuy
+    aload_2
+    iconst_0
+    aaload
+    ldc "SELL"
+    invokevirtual java/lang/String/equals(Ljava/lang/Object;)Z
+    ifne DoSell
+Invalid:
+    aload_1
+    invokestatic FifoInventory/printInvalid(Ljava/lang/String;)V
+    return
+DoBuy:
+    aload_2
+    aload_1
+    invokestatic FifoInventory/doBuy([Ljava/lang/String;Ljava/lang/String;)V
+    return
+DoSell:
+    aload_2
+    aload_1
+    invokestatic FifoInventory/doSell([Ljava/lang/String;Ljava/lang/String;)V
+    return
+.end method
+
+; ---------------------------------------------------------------
+; doBuy(tokens, line)
+; locals: 0 tokens, 1 line, 2 sku, 3-4 qty, 5-6 unit cost, 7 list, 8 lot
+; ---------------------------------------------------------------
+.method private static doBuy([Ljava/lang/String;Ljava/lang/String;)V
+    aload_0
+    iconst_1
+    aaload
+    astore_2
+    aload_0
+    iconst_2
+    aaload
+    invokestatic FifoInventory/parseQty(Ljava/lang/String;)J
+    lstore_3
+    aload_0
+    iconst_3
+    aaload
+    invokestatic FifoInventory/parseMoney(Ljava/lang/String;)J
+    lstore 5
+    lload_3
+    lconst_0
+    lcmp
+    ifle Invalid
+    lload 5
+    lconst_0
+    lcmp
+    iflt Invalid
+
+    aload_2
+    invokestatic FifoInventory/listFor(Ljava/lang/String;)Ljava/util/ArrayList;
+    astore 7
+    aload 7
+    ifnonnull HaveList
+    new java/util/ArrayList
+    dup
+    invokespecial java/util/ArrayList/<init>()V
+    astore 7
+    getstatic FifoInventory/lots Ljava/util/TreeMap;
+    aload_2
+    aload 7
+    invokevirtual java/util/TreeMap/put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    pop
+HaveList:
+    aload 7
+    iconst_2
+    newarray long
+    astore 8
+    aload 8
+    iconst_0
+    lload_3
+    lastore
+    aload 8
+    iconst_1
+    lload 5
+    lastore
+    aload 7
+    aload 8
+    invokevirtual java/util/ArrayList/add(Ljava/lang/Object;)Z
+    pop
+
+    getstatic java/lang/System/out Ljava/io/PrintStream;
+    new java/lang/StringBuilder
+    dup
+    invokespecial java/lang/StringBuilder/<init>()V
+    ldc "BOUGHT "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    aload_2
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    ldc " "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    lload_3
+    invokevirtual java/lang/StringBuilder/append(J)Ljava/lang/StringBuilder;
+    ldc " @ "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    lload 5
+    invokestatic FifoInventory/formatCents(J)Ljava/lang/String;
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invokevirtual java/lang/StringBuilder/toString()Ljava/lang/String;
+    invokevirtual java/io/PrintStream/println(Ljava/lang/String;)V
+    return
+Invalid:
+    aload_1
+    invokestatic FifoInventory/printInvalid(Ljava/lang/String;)V
+    return
+.end method
+
+; ---------------------------------------------------------------
+; doSell(tokens, line)
+; locals: 0 tokens, 1 line, 2 sku, 3-4 qty, 5-6 unit price,
+;         7-8 stock, 9-10 revenue, 11-12 cost, 13-14 profit
+; ---------------------------------------------------------------
+.method private static doSell([Ljava/lang/String;Ljava/lang/String;)V
+    aload_0
+    iconst_1
+    aaload
+    astore_2
+    aload_0
+    iconst_2
+    aaload
+    invokestatic FifoInventory/parseQty(Ljava/lang/String;)J
+    lstore_3
+    aload_0
+    iconst_3
+    aaload
+    invokestatic FifoInventory/parseMoney(Ljava/lang/String;)J
+    lstore 5
+    lload_3
+    lconst_0
+    lcmp
+    ifle Invalid
+    lload 5
+    lconst_0
+    lcmp
+    iflt Invalid
+
+    aload_2
+    invokestatic FifoInventory/stockOf(Ljava/lang/String;)J
+    lstore 7
+    lload 7
+    lload_3
+    lcmp
+    iflt Rejected
+
+    ; enough stock: consume oldest lots first
+    aload_2
+    lload_3
+    invokestatic FifoInventory/consumeFifo(Ljava/lang/String;J)J
+    lstore 11
+    lload_3
+    lload 5
+    lmul
+    lstore 9
+    lload 9
+    lload 11
+    lsub
+    lstore 13
+    getstatic FifoInventory/totalProfit J
+    lload 13
+    ladd
+    putstatic FifoInventory/totalProfit J
+
+    getstatic java/lang/System/out Ljava/io/PrintStream;
+    new java/lang/StringBuilder
+    dup
+    invokespecial java/lang/StringBuilder/<init>()V
+    ldc "SOLD "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    aload_2
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    ldc " "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    lload_3
+    invokevirtual java/lang/StringBuilder/append(J)Ljava/lang/StringBuilder;
+    ldc " revenue="
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    lload 9
+    invokestatic FifoInventory/formatCents(J)Ljava/lang/String;
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    ldc " cost="
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    lload 11
+    invokestatic FifoInventory/formatCents(J)Ljava/lang/String;
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    ldc " profit="
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    lload 13
+    invokestatic FifoInventory/formatCents(J)Ljava/lang/String;
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invokevirtual java/lang/StringBuilder/toString()Ljava/lang/String;
+    invokevirtual java/io/PrintStream/println(Ljava/lang/String;)V
+    return
+
+Rejected:
+    getstatic java/lang/System/out Ljava/io/PrintStream;
+    new java/lang/StringBuilder
+    dup
+    invokespecial java/lang/StringBuilder/<init>()V
+    ldc "REJECTED "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    aload_2
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    ldc ": only "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    lload 7
+    invokevirtual java/lang/StringBuilder/append(J)Ljava/lang/StringBuilder;
+    ldc " in stock"
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invokevirtual java/lang/StringBuilder/toString()Ljava/lang/String;
+    invokevirtual java/io/PrintStream/println(Ljava/lang/String;)V
+    return
+Invalid:
+    aload_1
+    invokestatic FifoInventory/printInvalid(Ljava/lang/String;)V
+    return
+.end method
+
+; ---------------------------------------------------------------
+; consumeFifo(sku, qty): removes qty units from the oldest lots and
+; returns the cost in cents. Caller guarantees enough stock.
+; locals: 0 sku, 1-2 qty, 3 list, 4-5 cost, 6-7 remaining,
+;         8 lot ([J: units, unitCost), 9-10 take
+; ---------------------------------------------------------------
+.method private static consumeFifo(Ljava/lang/String;J)J
+    aload_0
+    invokestatic FifoInventory/listFor(Ljava/lang/String;)Ljava/util/ArrayList;
+    astore_3
+    lconst_0
+    lstore 4
+    lload_1
+    lstore 6
+Loop:
+    lload 6
+    lconst_0
+    lcmp
+    ifle Done
+    aload_3
+    iconst_0
+    invokevirtual java/util/ArrayList/get(I)Ljava/lang/Object;
+    checkcast [J
+    astore 8
+    aload 8
+    iconst_0
+    laload
+    lload 6
+    invokestatic java/lang/Math/min(JJ)J
+    lstore 9
+    lload 4
+    lload 9
+    aload 8
+    iconst_1
+    laload
+    lmul
+    ladd
+    lstore 4
+    aload 8
+    iconst_0
+    aload 8
+    iconst_0
+    laload
+    lload 9
+    lsub
+    lastore
+    lload 6
+    lload 9
+    lsub
+    lstore 6
+    aload 8
+    iconst_0
+    laload
+    lconst_0
+    lcmp
+    ifne Loop
+    aload_3
+    iconst_0
+    invokevirtual java/util/ArrayList/remove(I)Ljava/lang/Object;
+    pop
+    goto Loop
+Done:
+    lload 4
+    lreturn
+.end method
+
+; ---------------------------------------------------------------
+; listFor(sku): the lot list for a SKU, or null if never bought
+; ---------------------------------------------------------------
+.method private static listFor(Ljava/lang/String;)Ljava/util/ArrayList;
+    getstatic FifoInventory/lots Ljava/util/TreeMap;
+    aload_0
+    invokevirtual java/util/TreeMap/get(Ljava/lang/Object;)Ljava/lang/Object;
+    checkcast java/util/ArrayList
+    areturn
+.end method
+
+; ---------------------------------------------------------------
+; stockOf(sku): total units in stock (0 if never bought)
+; locals: 0 sku, 1 list, 2-3 total, 4 index
+; ---------------------------------------------------------------
+.method private static stockOf(Ljava/lang/String;)J
+    aload_0
+    invokestatic FifoInventory/listFor(Ljava/lang/String;)Ljava/util/ArrayList;
+    astore_1
+    lconst_0
+    lstore_2
+    aload_1
+    ifnull Done
+    iconst_0
+    istore 4
+Loop:
+    iload 4
+    aload_1
+    invokevirtual java/util/ArrayList/size()I
+    if_icmpge Done
+    lload_2
+    aload_1
+    iload 4
+    invokevirtual java/util/ArrayList/get(I)Ljava/lang/Object;
+    checkcast [J
+    iconst_0
+    laload
+    ladd
+    lstore_2
+    iinc 4 1
+    goto Loop
+Done:
+    lload_2
+    lreturn
+.end method
+
+; ---------------------------------------------------------------
+; stockValue(sku): remaining value at cost, in cents
+; locals: 0 sku, 1 list, 2-3 total, 4 index, 5 lot
+; ---------------------------------------------------------------
+.method private static stockValue(Ljava/lang/String;)J
+    aload_0
+    invokestatic FifoInventory/listFor(Ljava/lang/String;)Ljava/util/ArrayList;
+    astore_1
+    lconst_0
+    lstore_2
+    aload_1
+    ifnull Done
+    iconst_0
+    istore 4
+Loop:
+    iload 4
+    aload_1
+    invokevirtual java/util/ArrayList/size()I
+    if_icmpge Done
+    lload_2
+    aload_1
+    iload 4
+    invokevirtual java/util/ArrayList/get(I)Ljava/lang/Object;
+    checkcast [J
+    astore 5
+    aload 5
+    iconst_0
+    laload
+    aload 5
+    iconst_1
+    laload
+    lmul
+    ladd
+    lstore_2
+    iinc 4 1
+    goto Loop
+Done:
+    lload_2
+    lreturn
+.end method
+
+; ---------------------------------------------------------------
+; printInventory(): INVENTORY section, SKUs in sorted order
+; locals: 0 iterator, 1 sku, 2-3 units, 4-5 value
+; ---------------------------------------------------------------
+.method private static printInventory()V
+    getstatic java/lang/System/out Ljava/io/PrintStream;
+    ldc "INVENTORY"
+    invokevirtual java/io/PrintStream/println(Ljava/lang/String;)V
+    getstatic FifoInventory/lots Ljava/util/TreeMap;
+    invokevirtual java/util/TreeMap/keySet()Ljava/util/Set;
+    invokeinterface java/util/Set/iterator()Ljava/util/Iterator; 1
+    astore_0
+Loop:
+    aload_0
+    invokeinterface java/util/Iterator/hasNext()Z 1
+    ifeq Done
+    aload_0
+    invokeinterface java/util/Iterator/next()Ljava/lang/Object; 1
+    checkcast java/lang/String
+    astore_1
+    aload_1
+    invokestatic FifoInventory/stockOf(Ljava/lang/String;)J
+    lstore_2
+    aload_1
+    invokestatic FifoInventory/stockValue(Ljava/lang/String;)J
+    lstore 4
+    getstatic java/lang/System/out Ljava/io/PrintStream;
+    new java/lang/StringBuilder
+    dup
+    invokespecial java/lang/StringBuilder/<init>()V
+    aload_1
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    ldc ": "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    lload_2
+    invokevirtual java/lang/StringBuilder/append(J)Ljava/lang/StringBuilder;
+    ldc " units, value "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    lload 4
+    invokestatic FifoInventory/formatCents(J)Ljava/lang/String;
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invokevirtual java/lang/StringBuilder/toString()Ljava/lang/String;
+    invokevirtual java/io/PrintStream/println(Ljava/lang/String;)V
+    goto Loop
+Done:
+    return
+.end method
+
+; ---------------------------------------------------------------
+; printInvalid(line): prints INVALID <line>
+; ---------------------------------------------------------------
+.method private static printInvalid(Ljava/lang/String;)V
+    getstatic java/lang/System/out Ljava/io/PrintStream;
+    new java/lang/StringBuilder
+    dup
+    invokespecial java/lang/StringBuilder/<init>()V
+    ldc "INVALID "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    aload_0
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invokevirtual java/lang/StringBuilder/toString()Ljava/lang/String;
+    invokevirtual java/io/PrintStream/println(Ljava/lang/String;)V
+    return
+.end method
+
+; ---------------------------------------------------------------
+; parseQty(s): 1 to 9 ASCII digits -> long value; -1 if invalid.
+; Zero is returned as 0 and rejected by the caller.
+; locals: 0 s, 1 len, 2 index, 3-4 value, 5 char
+; ---------------------------------------------------------------
+.method private static parseQty(Ljava/lang/String;)J
+    aload_0
+    invokevirtual java/lang/String/length()I
+    istore_1
+    iload_1
+    ifeq Bad
+    iload_1
+    bipush 9
+    if_icmpgt Bad
+    iconst_0
+    istore_2
+    lconst_0
+    lstore_3
+Loop:
+    iload_2
+    iload_1
+    if_icmpge Ok
+    aload_0
+    iload_2
+    invokevirtual java/lang/String/charAt(I)C
+    istore 5
+    iload 5
+    bipush 48
+    if_icmplt Bad
+    iload 5
+    bipush 57
+    if_icmpgt Bad
+    lload_3
+    bipush 10
+    i2l
+    lmul
+    iload 5
+    bipush 48
+    isub
+    i2l
+    ladd
+    lstore_3
+    iinc 2 1
+    goto Loop
+Ok:
+    lload_3
+    lreturn
+Bad:
+    iconst_m1
+    i2l
+    lreturn
+.end method
+
+; ---------------------------------------------------------------
+; parseMoney(s): non-negative decimal, 1 to 7 integer digits, optional
+; '.' followed by 1 or 2 digits. Returns cents, or -1 if invalid.
+; locals: 0 s, 1 len, 2 index, 3 seenDot, 4 intDigits, 5 fracDigits,
+;         6-7 value, 8 char
+; ---------------------------------------------------------------
+.method private static parseMoney(Ljava/lang/String;)J
+    aload_0
+    invokevirtual java/lang/String/length()I
+    istore_1
+    iload_1
+    ifeq Bad
+    iconst_0
+    istore_2
+    iconst_0
+    istore_3
+    iconst_0
+    istore 4
+    iconst_0
+    istore 5
+    lconst_0
+    lstore 6
+Loop:
+    iload_2
+    iload_1
+    if_icmpge End
+    aload_0
+    iload_2
+    invokevirtual java/lang/String/charAt(I)C
+    istore 8
+    iload 8
+    bipush 46
+    if_icmpne IsDigit
+    iload_3
+    ifne Bad
+    iconst_1
+    istore_3
+    goto Next
+IsDigit:
+    iload 8
+    bipush 48
+    if_icmplt Bad
+    iload 8
+    bipush 57
+    if_icmpgt Bad
+    iload_3
+    ifne FracDigit
+    iinc 4 1
+    goto Accum
+FracDigit:
+    iinc 5 1
+Accum:
+    lload 6
+    bipush 10
+    i2l
+    lmul
+    iload 8
+    bipush 48
+    isub
+    i2l
+    ladd
+    lstore 6
+Next:
+    iinc 2 1
+    goto Loop
+End:
+    iload 4
+    ifeq Bad
+    iload 4
+    bipush 7
+    if_icmpgt Bad
+    iload 5
+    iconst_2
+    if_icmpgt Bad
+    iload_3
+    ifeq NoDot
+    iload 5
+    ifeq Bad
+    iload 5
+    iconst_1
+    if_icmpne Ret
+    lload 6
+    bipush 10
+    i2l
+    lmul
+    lstore 6
+    goto Ret
+NoDot:
+    lload 6
+    bipush 100
+    i2l
+    lmul
+    lstore 6
+Ret:
+    lload 6
+    lreturn
+Bad:
+    iconst_m1
+    i2l
+    lreturn
+.end method
+
+; ---------------------------------------------------------------
+; formatCents(c): exact decimal with two places, leading '-' if negative
+; locals: 0-1 cents, 2 StringBuilder, 3 fraction
+; ---------------------------------------------------------------
+.method private static formatCents(J)Ljava/lang/String;
+    new java/lang/StringBuilder
+    dup
+    invokespecial java/lang/StringBuilder/<init>()V
+    astore_2
+    lload_0
+    lconst_0
+    lcmp
+    ifge NonNeg
+    aload_2
+    bipush 45
+    invokevirtual java/lang/StringBuilder/append(C)Ljava/lang/StringBuilder;
+    pop
+    lload_0
+    lneg
+    lstore_0
+NonNeg:
+    aload_2
+    lload_0
+    bipush 100
+    i2l
+    ldiv
+    invokevirtual java/lang/StringBuilder/append(J)Ljava/lang/StringBuilder;
+    pop
+    aload_2
+    bipush 46
+    invokevirtual java/lang/StringBuilder/append(C)Ljava/lang/StringBuilder;
+    pop
+    lload_0
+    bipush 100
+    i2l
+    lrem
+    l2i
+    istore_3
+    iload_3
+    bipush 10
+    if_icmpge Frac
+    aload_2
+    bipush 48
+    invokevirtual java/lang/StringBuilder/append(C)Ljava/lang/StringBuilder;
+    pop
+Frac:
+    aload_2
+    iload_3
+    invokevirtual java/lang/StringBuilder/append(I)Ljava/lang/StringBuilder;
+    pop
+    aload_2
+    invokevirtual java/lang/StringBuilder/toString()Ljava/lang/String;
+    areturn
+.end method
+```

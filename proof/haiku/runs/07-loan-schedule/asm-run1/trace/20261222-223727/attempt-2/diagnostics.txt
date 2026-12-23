@@ -1,0 +1,19 @@
+1 of 7 tests failed.
+
+TEST two_month_twelve_percent_loan: FAIL
+  args: ["1000", "12", "2"]
+  expected stdout:
+    | Month,Payment,Interest,Principal,Balance
+    | 1,507.46,10.00,497.46,502.54
+    | 2,507.57,5.03,502.54,0.00
+    | Total interest: 15.03
+    | Total paid: 1015.03
+    | 
+  actual stdout:
+    | Month,Payment,Interest,Principal,Balance
+    | 1,507.51,10.00,497.51,502.49
+    | 2,507.51,5.02,502.49,0.00
+    | Total interest: 15.02
+    | Total paid: 1015.02
+    | 
+  exit code: 0   reason: stdout differs

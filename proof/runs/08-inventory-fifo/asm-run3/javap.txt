@@ -1,0 +1,1147 @@
+Classfile proof/runs/08-inventory-fifo/asm-run3/classes/FifoInventoryTracker.class
+  Last modified Dec 22, 2026; size 5796 bytes
+  MD5 checksum f6e259cb8b84084893a53e68d2b8e2df
+  Compiled from "FifoInventoryTracker.avm"
+public class FifoInventoryTracker
+  minor version: 0
+  major version: 49
+  flags: ACC_PUBLIC, ACC_SUPER
+Constant pool:
+    #1 = Utf8               FifoInventoryTracker
+    #2 = Class              #1            // FifoInventoryTracker
+    #3 = Utf8               java/lang/Object
+    #4 = Class              #3            // java/lang/Object
+    #5 = Utf8               lots
+    #6 = Utf8               Ljava/util/TreeMap;
+    #7 = Utf8               totalProfit
+    #8 = Utf8               Ljava/math/BigDecimal;
+    #9 = Utf8               out
+   #10 = Utf8               Ljava/io/PrintStream;
+   #11 = Utf8               <init>
+   #12 = Utf8               ()V
+   #13 = NameAndType        #11:#12       // "<init>":()V
+   #14 = Methodref          #4.#13        // java/lang/Object."<init>":()V
+   #15 = Utf8               LineNumberTable
+   #16 = Utf8               Code
+   #17 = Utf8               java/util/TreeMap
+   #18 = Class              #17           // java/util/TreeMap
+   #19 = Methodref          #18.#13       // java/util/TreeMap."<init>":()V
+   #20 = NameAndType        #5:#6         // lots:Ljava/util/TreeMap;
+   #21 = Fieldref           #2.#20        // FifoInventoryTracker.lots:Ljava/util/TreeMap;
+   #22 = Utf8               java/math/BigDecimal
+   #23 = Class              #22           // java/math/BigDecimal
+   #24 = Utf8               ZERO
+   #25 = NameAndType        #24:#8        // ZERO:Ljava/math/BigDecimal;
+   #26 = Fieldref           #23.#25       // java/math/BigDecimal.ZERO:Ljava/math/BigDecimal;
+   #27 = NameAndType        #7:#8         // totalProfit:Ljava/math/BigDecimal;
+   #28 = Fieldref           #2.#27        // FifoInventoryTracker.totalProfit:Ljava/math/BigDecimal;
+   #29 = Utf8               java/io/PrintStream
+   #30 = Class              #29           // java/io/PrintStream
+   #31 = Utf8               java/lang/System
+   #32 = Class              #31           // java/lang/System
+   #33 = NameAndType        #9:#10        // out:Ljava/io/PrintStream;
+   #34 = Fieldref           #32.#33       // java/lang/System.out:Ljava/io/PrintStream;
+   #35 = Utf8               UTF-8
+   #36 = String             #35           // UTF-8
+   #37 = Utf8               (Ljava/io/OutputStream;ZLjava/lang/String;)V
+   #38 = NameAndType        #11:#37       // "<init>":(Ljava/io/OutputStream;ZLjava/lang/String;)V
+   #39 = Methodref          #30.#38       // java/io/PrintStream."<init>":(Ljava/io/OutputStream;ZLjava/lang/String;)V
+   #40 = Fieldref           #2.#33        // FifoInventoryTracker.out:Ljava/io/PrintStream;
+   #41 = Utf8               java/io/BufferedReader
+   #42 = Class              #41           // java/io/BufferedReader
+   #43 = Utf8               java/io/InputStreamReader
+   #44 = Class              #43           // java/io/InputStreamReader
+   #45 = Utf8               in
+   #46 = Utf8               Ljava/io/InputStream;
+   #47 = NameAndType        #45:#46       // in:Ljava/io/InputStream;
+   #48 = Fieldref           #32.#47       // java/lang/System.in:Ljava/io/InputStream;
+   #49 = Utf8               (Ljava/io/InputStream;Ljava/lang/String;)V
+   #50 = NameAndType        #11:#49       // "<init>":(Ljava/io/InputStream;Ljava/lang/String;)V
+   #51 = Methodref          #44.#50       // java/io/InputStreamReader."<init>":(Ljava/io/InputStream;Ljava/lang/String;)V
+   #52 = Utf8               (Ljava/io/Reader;)V
+   #53 = NameAndType        #11:#52       // "<init>":(Ljava/io/Reader;)V
+   #54 = Methodref          #42.#53       // java/io/BufferedReader."<init>":(Ljava/io/Reader;)V
+   #55 = Utf8               readLine
+   #56 = Utf8               ()Ljava/lang/String;
+   #57 = NameAndType        #55:#56       // readLine:()Ljava/lang/String;
+   #58 = Methodref          #42.#57       // java/io/BufferedReader.readLine:()Ljava/lang/String;
+   #59 = Utf8               process
+   #60 = Utf8               (Ljava/lang/String;)V
+   #61 = NameAndType        #59:#60       // process:(Ljava/lang/String;)V
+   #62 = Methodref          #2.#61        // FifoInventoryTracker.process:(Ljava/lang/String;)V
+   #63 = Utf8               report
+   #64 = NameAndType        #63:#12       // report:()V
+   #65 = Methodref          #2.#64        // FifoInventoryTracker.report:()V
+   #66 = Utf8               flush
+   #67 = NameAndType        #66:#12       // flush:()V
+   #68 = Methodref          #30.#67       // java/io/PrintStream.flush:()V
+   #69 = Utf8               main
+   #70 = Utf8               ([Ljava/lang/String;)V
+   #71 = Utf8               print
+   #72 = NameAndType        #71:#60       // print:(Ljava/lang/String;)V
+   #73 = Methodref          #30.#72       // java/io/PrintStream.print:(Ljava/lang/String;)V
+   #74 = Utf8               \n
+   #75 = String             #74           // \n
+   #76 = Utf8               emit
+   #77 = Utf8               java/math/RoundingMode
+   #78 = Class              #77           // java/math/RoundingMode
+   #79 = Utf8               HALF_UP
+   #80 = Utf8               Ljava/math/RoundingMode;
+   #81 = NameAndType        #79:#80       // HALF_UP:Ljava/math/RoundingMode;
+   #82 = Fieldref           #78.#81       // java/math/RoundingMode.HALF_UP:Ljava/math/RoundingMode;
+   #83 = Utf8               setScale
+   #84 = Utf8               (ILjava/math/RoundingMode;)Ljava/math/BigDecimal;
+   #85 = NameAndType        #83:#84       // setScale:(ILjava/math/RoundingMode;)Ljava/math/BigDecimal;
+   #86 = Methodref          #23.#85       // java/math/BigDecimal.setScale:(ILjava/math/RoundingMode;)Ljava/math/BigDecimal;
+   #87 = Utf8               toPlainString
+   #88 = NameAndType        #87:#56       // toPlainString:()Ljava/lang/String;
+   #89 = Methodref          #23.#88       // java/math/BigDecimal.toPlainString:()Ljava/lang/String;
+   #90 = Utf8               money
+   #91 = Utf8               (Ljava/math/BigDecimal;)Ljava/lang/String;
+   #92 = Utf8               java/lang/String
+   #93 = Class              #92           // java/lang/String
+   #94 = Utf8               trim
+   #95 = NameAndType        #94:#56       // trim:()Ljava/lang/String;
+   #96 = Methodref          #93.#95       // java/lang/String.trim:()Ljava/lang/String;
+   #97 = Utf8               length
+   #98 = Utf8               ()I
+   #99 = NameAndType        #97:#98       // length:()I
+  #100 = Methodref          #93.#99       // java/lang/String.length:()I
+  #101 = Utf8               \s+
+  #102 = String             #101          // \s+
+  #103 = Utf8               split
+  #104 = Utf8               (Ljava/lang/String;)[Ljava/lang/String;
+  #105 = NameAndType        #103:#104     // split:(Ljava/lang/String;)[Ljava/lang/String;
+  #106 = Methodref          #93.#105      // java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;
+  #107 = Utf8               BUY
+  #108 = String             #107          // BUY
+  #109 = Utf8               equals
+  #110 = Utf8               (Ljava/lang/Object;)Z
+  #111 = NameAndType        #109:#110     // equals:(Ljava/lang/Object;)Z
+  #112 = Methodref          #93.#111      // java/lang/String.equals:(Ljava/lang/Object;)Z
+  #113 = Utf8               SELL
+  #114 = String             #113          // SELL
+  #115 = Utf8               [0-9]+
+  #116 = String             #115          // [0-9]+
+  #117 = Utf8               matches
+  #118 = Utf8               (Ljava/lang/String;)Z
+  #119 = NameAndType        #117:#118     // matches:(Ljava/lang/String;)Z
+  #120 = Methodref          #93.#119      // java/lang/String.matches:(Ljava/lang/String;)Z
+  #121 = Utf8               [0-9]+(\.[0-9]{1,2})?
+  #122 = String             #121          // [0-9]+(\.[0-9]{1,2})?
+  #123 = Utf8               java/math/BigInteger
+  #124 = Class              #123          // java/math/BigInteger
+  #125 = NameAndType        #11:#60       // "<init>":(Ljava/lang/String;)V
+  #126 = Methodref          #124.#125     // java/math/BigInteger."<init>":(Ljava/lang/String;)V
+  #127 = Utf8               signum
+  #128 = NameAndType        #127:#98      // signum:()I
+  #129 = Methodref          #124.#128     // java/math/BigInteger.signum:()I
+  #130 = Methodref          #23.#125      // java/math/BigDecimal."<init>":(Ljava/lang/String;)V
+  #131 = Utf8               buy
+  #132 = Utf8               (Ljava/lang/String;Ljava/math/BigInteger;Ljava/math/BigDecimal;)V
+  #133 = NameAndType        #131:#132     // buy:(Ljava/lang/String;Ljava/math/BigInteger;Ljava/math/BigDecimal;)V
+  #134 = Methodref          #2.#133       // FifoInventoryTracker.buy:(Ljava/lang/String;Ljava/math/BigInteger;Ljava/math/BigDecimal;)V
+  #135 = Utf8               sell
+  #136 = NameAndType        #135:#132     // sell:(Ljava/lang/String;Ljava/math/BigInteger;Ljava/math/BigDecimal;)V
+  #137 = Methodref          #2.#136       // FifoInventoryTracker.sell:(Ljava/lang/String;Ljava/math/BigInteger;Ljava/math/BigDecimal;)V
+  #138 = Utf8               INVALID
+  #139 = String             #138          // INVALID
+  #140 = Utf8               concat
+  #141 = Utf8               (Ljava/lang/String;)Ljava/lang/String;
+  #142 = NameAndType        #140:#141     // concat:(Ljava/lang/String;)Ljava/lang/String;
+  #143 = Methodref          #93.#142      // java/lang/String.concat:(Ljava/lang/String;)Ljava/lang/String;
+  #144 = NameAndType        #76:#60       // emit:(Ljava/lang/String;)V
+  #145 = Methodref          #2.#144       // FifoInventoryTracker.emit:(Ljava/lang/String;)V
+  #146 = Utf8               get
+  #147 = Utf8               (Ljava/lang/Object;)Ljava/lang/Object;
+  #148 = NameAndType        #146:#147     // get:(Ljava/lang/Object;)Ljava/lang/Object;
+  #149 = Methodref          #18.#148      // java/util/TreeMap.get:(Ljava/lang/Object;)Ljava/lang/Object;
+  #150 = Utf8               java/util/LinkedList
+  #151 = Class              #150          // java/util/LinkedList
+  #152 = Methodref          #151.#13      // java/util/LinkedList."<init>":()V
+  #153 = Utf8               put
+  #154 = Utf8               (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+  #155 = NameAndType        #153:#154     // put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+  #156 = Methodref          #18.#155      // java/util/TreeMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+  #157 = Utf8               Lot
+  #158 = Class              #157          // Lot
+  #159 = Methodref          #158.#13      // Lot."<init>":()V
+  #160 = Utf8               qty
+  #161 = Utf8               Ljava/math/BigInteger;
+  #162 = NameAndType        #160:#161     // qty:Ljava/math/BigInteger;
+  #163 = Fieldref           #158.#162     // Lot.qty:Ljava/math/BigInteger;
+  #164 = Utf8               cost
+  #165 = NameAndType        #164:#8       // cost:Ljava/math/BigDecimal;
+  #166 = Fieldref           #158.#165     // Lot.cost:Ljava/math/BigDecimal;
+  #167 = Utf8               addLast
+  #168 = Utf8               (Ljava/lang/Object;)V
+  #169 = NameAndType        #167:#168     // addLast:(Ljava/lang/Object;)V
+  #170 = Methodref          #151.#169     // java/util/LinkedList.addLast:(Ljava/lang/Object;)V
+  #171 = Utf8               java/lang/StringBuilder
+  #172 = Class              #171          // java/lang/StringBuilder
+  #173 = Methodref          #172.#13      // java/lang/StringBuilder."<init>":()V
+  #174 = Utf8               BOUGHT
+  #175 = String             #174          // BOUGHT
+  #176 = Utf8               append
+  #177 = Utf8               (Ljava/lang/String;)Ljava/lang/StringBuilder;
+  #178 = NameAndType        #176:#177     // append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  #179 = Methodref          #172.#178     // java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  #180 = Utf8
+  #181 = String             #180          //
+  #182 = Utf8               (Ljava/lang/Object;)Ljava/lang/StringBuilder;
+  #183 = NameAndType        #176:#182     // append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+  #184 = Methodref          #172.#183     // java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+  #185 = Utf8                @
+  #186 = String             #185          //  @
+  #187 = NameAndType        #90:#91       // money:(Ljava/math/BigDecimal;)Ljava/lang/String;
+  #188 = Methodref          #2.#187       // FifoInventoryTracker.money:(Ljava/math/BigDecimal;)Ljava/lang/String;
+  #189 = Utf8               toString
+  #190 = NameAndType        #189:#56      // toString:()Ljava/lang/String;
+  #191 = Methodref          #172.#190     // java/lang/StringBuilder.toString:()Ljava/lang/String;
+  #192 = Utf8               unitsIn
+  #193 = Utf8               (Ljava/util/LinkedList;)Ljava/math/BigInteger;
+  #194 = NameAndType        #192:#193     // unitsIn:(Ljava/util/LinkedList;)Ljava/math/BigInteger;
+  #195 = Methodref          #2.#194       // FifoInventoryTracker.unitsIn:(Ljava/util/LinkedList;)Ljava/math/BigInteger;
+  #196 = Utf8               compareTo
+  #197 = Utf8               (Ljava/math/BigInteger;)I
+  #198 = NameAndType        #196:#197     // compareTo:(Ljava/math/BigInteger;)I
+  #199 = Methodref          #124.#198     // java/math/BigInteger.compareTo:(Ljava/math/BigInteger;)I
+  #200 = Utf8               REJECTED
+  #201 = String             #200          // REJECTED
+  #202 = Utf8               : only
+  #203 = String             #202          // : only
+  #204 = Utf8                in stock
+  #205 = String             #204          //  in stock
+  #206 = Utf8               getFirst
+  #207 = Utf8               ()Ljava/lang/Object;
+  #208 = NameAndType        #206:#207     // getFirst:()Ljava/lang/Object;
+  #209 = Methodref          #151.#208     // java/util/LinkedList.getFirst:()Ljava/lang/Object;
+  #210 = Utf8               min
+  #211 = Utf8               (Ljava/math/BigInteger;)Ljava/math/BigInteger;
+  #212 = NameAndType        #210:#211     // min:(Ljava/math/BigInteger;)Ljava/math/BigInteger;
+  #213 = Methodref          #124.#212     // java/math/BigInteger.min:(Ljava/math/BigInteger;)Ljava/math/BigInteger;
+  #214 = Utf8               times
+  #215 = Utf8               (Ljava/math/BigDecimal;Ljava/math/BigInteger;)Ljava/math/BigDecimal;
+  #216 = NameAndType        #214:#215     // times:(Ljava/math/BigDecimal;Ljava/math/BigInteger;)Ljava/math/BigDecimal;
+  #217 = Methodref          #2.#216       // FifoInventoryTracker.times:(Ljava/math/BigDecimal;Ljava/math/BigInteger;)Ljava/math/BigDecimal;
+  #218 = Utf8               add
+  #219 = Utf8               (Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+  #220 = NameAndType        #218:#219     // add:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+  #221 = Methodref          #23.#220      // java/math/BigDecimal.add:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+  #222 = Utf8               subtract
+  #223 = NameAndType        #222:#211     // subtract:(Ljava/math/BigInteger;)Ljava/math/BigInteger;
+  #224 = Methodref          #124.#223     // java/math/BigInteger.subtract:(Ljava/math/BigInteger;)Ljava/math/BigInteger;
+  #225 = Utf8               removeFirst
+  #226 = NameAndType        #225:#207     // removeFirst:()Ljava/lang/Object;
+  #227 = Methodref          #151.#226     // java/util/LinkedList.removeFirst:()Ljava/lang/Object;
+  #228 = NameAndType        #222:#219     // subtract:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+  #229 = Methodref          #23.#228      // java/math/BigDecimal.subtract:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+  #230 = Utf8               SOLD
+  #231 = String             #230          // SOLD
+  #232 = Utf8                revenue=
+  #233 = String             #232          //  revenue=
+  #234 = Utf8                cost=
+  #235 = String             #234          //  cost=
+  #236 = Utf8                profit=
+  #237 = String             #236          //  profit=
+  #238 = Utf8               (Ljava/math/BigInteger;)V
+  #239 = NameAndType        #11:#238      // "<init>":(Ljava/math/BigInteger;)V
+  #240 = Methodref          #23.#239      // java/math/BigDecimal."<init>":(Ljava/math/BigInteger;)V
+  #241 = Utf8               multiply
+  #242 = NameAndType        #241:#219     // multiply:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+  #243 = Methodref          #23.#242      // java/math/BigDecimal.multiply:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+  #244 = NameAndType        #24:#161      // ZERO:Ljava/math/BigInteger;
+  #245 = Fieldref           #124.#244     // java/math/BigInteger.ZERO:Ljava/math/BigInteger;
+  #246 = Utf8               iterator
+  #247 = Utf8               ()Ljava/util/Iterator;
+  #248 = NameAndType        #246:#247     // iterator:()Ljava/util/Iterator;
+  #249 = Methodref          #151.#248     // java/util/LinkedList.iterator:()Ljava/util/Iterator;
+  #250 = Utf8               java/util/Iterator
+  #251 = Class              #250          // java/util/Iterator
+  #252 = Utf8               hasNext
+  #253 = Utf8               ()Z
+  #254 = NameAndType        #252:#253     // hasNext:()Z
+  #255 = InterfaceMethodref #251.#254     // java/util/Iterator.hasNext:()Z
+  #256 = Utf8               next
+  #257 = NameAndType        #256:#207     // next:()Ljava/lang/Object;
+  #258 = InterfaceMethodref #251.#257     // java/util/Iterator.next:()Ljava/lang/Object;
+  #259 = NameAndType        #218:#211     // add:(Ljava/math/BigInteger;)Ljava/math/BigInteger;
+  #260 = Methodref          #124.#259     // java/math/BigInteger.add:(Ljava/math/BigInteger;)Ljava/math/BigInteger;
+  #261 = Utf8               valueOf
+  #262 = Utf8               (Ljava/util/LinkedList;)Ljava/math/BigDecimal;
+  #263 = Utf8               INVENTORY
+  #264 = String             #263          // INVENTORY
+  #265 = Utf8               keySet
+  #266 = Utf8               ()Ljava/util/Set;
+  #267 = NameAndType        #265:#266     // keySet:()Ljava/util/Set;
+  #268 = Methodref          #18.#267      // java/util/TreeMap.keySet:()Ljava/util/Set;
+  #269 = Utf8               java/util/Set
+  #270 = Class              #269          // java/util/Set
+  #271 = InterfaceMethodref #270.#248     // java/util/Set.iterator:()Ljava/util/Iterator;
+  #272 = Utf8               :
+  #273 = String             #272          // :
+  #274 = Utf8                units, value
+  #275 = String             #274          //  units, value
+  #276 = NameAndType        #261:#262     // valueOf:(Ljava/util/LinkedList;)Ljava/math/BigDecimal;
+  #277 = Methodref          #2.#276       // FifoInventoryTracker.valueOf:(Ljava/util/LinkedList;)Ljava/math/BigDecimal;
+  #278 = Utf8               TOTAL PROFIT:
+  #279 = String             #278          // TOTAL PROFIT:
+  #280 = Utf8               FifoInventoryTracker.avm
+  #281 = Utf8               SourceFile
+{
+  private static java.util.TreeMap lots;
+    descriptor: Ljava/util/TreeMap;
+    flags: ACC_PRIVATE, ACC_STATIC
+
+  private static java.math.BigDecimal totalProfit;
+    descriptor: Ljava/math/BigDecimal;
+    flags: ACC_PRIVATE, ACC_STATIC
+
+  private static java.io.PrintStream out;
+    descriptor: Ljava/io/PrintStream;
+    flags: ACC_PRIVATE, ACC_STATIC
+
+  public FifoInventoryTracker();
+    descriptor: ()V
+    flags: ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #14                 // Method java/lang/Object."<init>":()V
+         4: return
+      LineNumberTable:
+        line 1: 0
+
+  public static void main(java.lang.String[]);
+    descriptor: ([Ljava/lang/String;)V
+    flags: ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=6, locals=3, args_size=1
+         0: new           #18                 // class java/util/TreeMap
+         3: dup
+         4: invokespecial #19                 // Method java/util/TreeMap."<init>":()V
+         7: putstatic     #21                 // Field lots:Ljava/util/TreeMap;
+        10: getstatic     #26                 // Field java/math/BigDecimal.ZERO:Ljava/math/BigDecimal;
+        13: putstatic     #28                 // Field totalProfit:Ljava/math/BigDecimal;
+        16: new           #30                 // class java/io/PrintStream
+        19: dup
+        20: getstatic     #34                 // Field java/lang/System.out:Ljava/io/PrintStream;
+        23: iconst_0
+        24: ldc           #36                 // String UTF-8
+        26: invokespecial #39                 // Method java/io/PrintStream."<init>":(Ljava/io/OutputStream;ZLjava/lang/String;)V
+        29: putstatic     #40                 // Field out:Ljava/io/PrintStream;
+        32: new           #42                 // class java/io/BufferedReader
+        35: dup
+        36: new           #44                 // class java/io/InputStreamReader
+        39: dup
+        40: getstatic     #48                 // Field java/lang/System.in:Ljava/io/InputStream;
+        43: ldc           #36                 // String UTF-8
+        45: invokespecial #51                 // Method java/io/InputStreamReader."<init>":(Ljava/io/InputStream;Ljava/lang/String;)V
+        48: invokespecial #54                 // Method java/io/BufferedReader."<init>":(Ljava/io/Reader;)V
+        51: astore_1
+        52: aload_1
+        53: invokevirtual #58                 // Method java/io/BufferedReader.readLine:()Ljava/lang/String;
+        56: astore_2
+        57: aload_2
+        58: ifnull        68
+        61: aload_2
+        62: invokestatic  #62                 // Method process:(Ljava/lang/String;)V
+        65: goto          52
+        68: invokestatic  #65                 // Method report:()V
+        71: getstatic     #40                 // Field out:Ljava/io/PrintStream;
+        74: invokevirtual #68                 // Method java/io/PrintStream.flush:()V
+        77: return
+      LineNumberTable:
+        line 10: 0
+        line 11: 3
+        line 12: 4
+        line 13: 7
+        line 14: 10
+        line 15: 13
+        line 16: 16
+        line 17: 19
+        line 18: 20
+        line 19: 23
+        line 20: 24
+        line 21: 26
+        line 22: 29
+        line 23: 32
+        line 24: 35
+        line 25: 36
+        line 26: 39
+        line 27: 40
+        line 28: 43
+        line 29: 45
+        line 30: 48
+        line 31: 51
+        line 33: 52
+        line 34: 53
+        line 35: 56
+        line 36: 57
+        line 37: 58
+        line 38: 61
+        line 39: 62
+        line 40: 65
+        line 42: 68
+        line 43: 71
+        line 44: 74
+        line 45: 77
+
+  private static void emit(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+    flags: ACC_PRIVATE, ACC_STATIC
+    Code:
+      stack=2, locals=1, args_size=1
+         0: getstatic     #40                 // Field out:Ljava/io/PrintStream;
+         3: aload_0
+         4: invokevirtual #73                 // Method java/io/PrintStream.print:(Ljava/lang/String;)V
+         7: getstatic     #40                 // Field out:Ljava/io/PrintStream;
+        10: ldc           #75                 // String \n
+        12: invokevirtual #73                 // Method java/io/PrintStream.print:(Ljava/lang/String;)V
+        15: return
+      LineNumberTable:
+        line 50: 0
+        line 51: 3
+        line 52: 4
+        line 53: 7
+        line 54: 10
+        line 55: 12
+        line 56: 15
+
+  private static java.lang.String money(java.math.BigDecimal);
+    descriptor: (Ljava/math/BigDecimal;)Ljava/lang/String;
+    flags: ACC_PRIVATE, ACC_STATIC
+    Code:
+      stack=3, locals=1, args_size=1
+         0: aload_0
+         1: iconst_2
+         2: getstatic     #82                 // Field java/math/RoundingMode.HALF_UP:Ljava/math/RoundingMode;
+         5: invokevirtual #86                 // Method java/math/BigDecimal.setScale:(ILjava/math/RoundingMode;)Ljava/math/BigDecimal;
+         8: invokevirtual #89                 // Method java/math/BigDecimal.toPlainString:()Ljava/lang/String;
+        11: areturn
+      LineNumberTable:
+        line 61: 0
+        line 62: 1
+        line 63: 2
+        line 64: 5
+        line 65: 8
+        line 66: 11
+
+  private static void process(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+    flags: ACC_PRIVATE, ACC_STATIC
+    Code:
+      stack=4, locals=6, args_size=1
+         0: aload_0
+         1: invokevirtual #96                 // Method java/lang/String.trim:()Ljava/lang/String;
+         4: astore_1
+         5: aload_1
+         6: invokevirtual #100                // Method java/lang/String.length:()I
+         9: ifne          13
+        12: return
+        13: aload_1
+        14: ldc           #102                // String \s+
+        16: invokevirtual #106                // Method java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;
+        19: astore_2
+        20: aload_2
+        21: arraylength
+        22: iconst_4
+        23: if_icmpne     130
+        26: ldc           #108                // String BUY
+        28: aload_2
+        29: iconst_0
+        30: aaload
+        31: invokevirtual #112                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        34: istore_3
+        35: iload_3
+        36: ifne          50
+        39: ldc           #114                // String SELL
+        41: aload_2
+        42: iconst_0
+        43: aaload
+        44: invokevirtual #112                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        47: ifeq          130
+        50: aload_2
+        51: iconst_2
+        52: aaload
+        53: ldc           #116                // String [0-9]+
+        55: invokevirtual #120                // Method java/lang/String.matches:(Ljava/lang/String;)Z
+        58: ifeq          130
+        61: aload_2
+        62: iconst_3
+        63: aaload
+        64: ldc           #122                // String [0-9]+(\.[0-9]{1,2})?
+        66: invokevirtual #120                // Method java/lang/String.matches:(Ljava/lang/String;)Z
+        69: ifeq          130
+        72: new           #124                // class java/math/BigInteger
+        75: dup
+        76: aload_2
+        77: iconst_2
+        78: aaload
+        79: invokespecial #126                // Method java/math/BigInteger."<init>":(Ljava/lang/String;)V
+        82: astore        4
+        84: aload         4
+        86: invokevirtual #129                // Method java/math/BigInteger.signum:()I
+        89: ifle          130
+        92: new           #23                 // class java/math/BigDecimal
+        95: dup
+        96: aload_2
+        97: iconst_3
+        98: aaload
+        99: invokespecial #130                // Method java/math/BigDecimal."<init>":(Ljava/lang/String;)V
+       102: astore        5
+       104: iload_3
+       105: ifeq          119
+       108: aload_2
+       109: iconst_1
+       110: aaload
+       111: aload         4
+       113: aload         5
+       115: invokestatic  #134                // Method buy:(Ljava/lang/String;Ljava/math/BigInteger;Ljava/math/BigDecimal;)V
+       118: return
+       119: aload_2
+       120: iconst_1
+       121: aaload
+       122: aload         4
+       124: aload         5
+       126: invokestatic  #137                // Method sell:(Ljava/lang/String;Ljava/math/BigInteger;Ljava/math/BigDecimal;)V
+       129: return
+       130: ldc           #139                // String INVALID
+       132: aload_0
+       133: invokevirtual #143                // Method java/lang/String.concat:(Ljava/lang/String;)Ljava/lang/String;
+       136: invokestatic  #145                // Method emit:(Ljava/lang/String;)V
+       139: return
+      LineNumberTable:
+        line 71: 0
+        line 72: 1
+        line 73: 4
+        line 74: 5
+        line 75: 6
+        line 76: 9
+        line 77: 12
+        line 79: 13
+        line 80: 14
+        line 81: 16
+        line 82: 19
+        line 83: 20
+        line 84: 21
+        line 85: 22
+        line 86: 23
+        line 87: 26
+        line 88: 28
+        line 89: 29
+        line 90: 30
+        line 91: 31
+        line 92: 34
+        line 93: 35
+        line 94: 36
+        line 95: 39
+        line 96: 41
+        line 97: 42
+        line 98: 43
+        line 99: 44
+        line 100: 47
+        line 102: 50
+        line 103: 51
+        line 104: 52
+        line 105: 53
+        line 106: 55
+        line 107: 58
+        line 108: 61
+        line 109: 62
+        line 110: 63
+        line 111: 64
+        line 112: 66
+        line 113: 69
+        line 114: 72
+        line 115: 75
+        line 116: 76
+        line 117: 77
+        line 118: 78
+        line 119: 79
+        line 120: 82
+        line 121: 84
+        line 122: 86
+        line 123: 89
+        line 124: 92
+        line 125: 95
+        line 126: 96
+        line 127: 97
+        line 128: 98
+        line 129: 99
+        line 130: 102
+        line 131: 104
+        line 132: 105
+        line 133: 108
+        line 134: 109
+        line 135: 110
+        line 136: 111
+        line 137: 113
+        line 138: 115
+        line 139: 118
+        line 141: 119
+        line 142: 120
+        line 143: 121
+        line 144: 122
+        line 145: 124
+        line 146: 126
+        line 147: 129
+        line 149: 130
+        line 150: 132
+        line 151: 133
+        line 152: 136
+        line 153: 139
+
+  private static void buy(java.lang.String, java.math.BigInteger, java.math.BigDecimal);
+    descriptor: (Ljava/lang/String;Ljava/math/BigInteger;Ljava/math/BigDecimal;)V
+    flags: ACC_PRIVATE, ACC_STATIC
+    Code:
+      stack=3, locals=5, args_size=3
+         0: getstatic     #21                 // Field lots:Ljava/util/TreeMap;
+         3: aload_0
+         4: invokevirtual #149                // Method java/util/TreeMap.get:(Ljava/lang/Object;)Ljava/lang/Object;
+         7: checkcast     #151                // class java/util/LinkedList
+        10: astore_3
+        11: aload_3
+        12: ifnonnull     32
+        15: new           #151                // class java/util/LinkedList
+        18: dup
+        19: invokespecial #152                // Method java/util/LinkedList."<init>":()V
+        22: astore_3
+        23: getstatic     #21                 // Field lots:Ljava/util/TreeMap;
+        26: aload_0
+        27: aload_3
+        28: invokevirtual #156                // Method java/util/TreeMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        31: pop
+        32: new           #158                // class Lot
+        35: dup
+        36: invokespecial #159                // Method Lot."<init>":()V
+        39: astore        4
+        41: aload         4
+        43: aload_1
+        44: putfield      #163                // Field Lot.qty:Ljava/math/BigInteger;
+        47: aload         4
+        49: aload_2
+        50: putfield      #166                // Field Lot.cost:Ljava/math/BigDecimal;
+        53: aload_3
+        54: aload         4
+        56: invokevirtual #170                // Method java/util/LinkedList.addLast:(Ljava/lang/Object;)V
+        59: new           #172                // class java/lang/StringBuilder
+        62: dup
+        63: invokespecial #173                // Method java/lang/StringBuilder."<init>":()V
+        66: ldc           #175                // String BOUGHT
+        68: invokevirtual #179                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        71: aload_0
+        72: invokevirtual #179                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        75: ldc           #181                // String
+        77: invokevirtual #179                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        80: aload_1
+        81: invokevirtual #184                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+        84: ldc           #186                // String  @
+        86: invokevirtual #179                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        89: aload_2
+        90: invokestatic  #188                // Method money:(Ljava/math/BigDecimal;)Ljava/lang/String;
+        93: invokevirtual #179                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        96: invokevirtual #191                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        99: invokestatic  #145                // Method emit:(Ljava/lang/String;)V
+       102: return
+      LineNumberTable:
+        line 158: 0
+        line 159: 3
+        line 160: 4
+        line 161: 7
+        line 162: 10
+        line 163: 11
+        line 164: 12
+        line 165: 15
+        line 166: 18
+        line 167: 19
+        line 168: 22
+        line 169: 23
+        line 170: 26
+        line 171: 27
+        line 172: 28
+        line 173: 31
+        line 175: 32
+        line 176: 35
+        line 177: 36
+        line 178: 39
+        line 179: 41
+        line 180: 43
+        line 181: 44
+        line 182: 47
+        line 183: 49
+        line 184: 50
+        line 185: 53
+        line 186: 54
+        line 187: 56
+        line 188: 59
+        line 189: 62
+        line 190: 63
+        line 191: 66
+        line 192: 68
+        line 193: 71
+        line 194: 72
+        line 195: 75
+        line 196: 77
+        line 197: 80
+        line 198: 81
+        line 199: 84
+        line 200: 86
+        line 201: 89
+        line 202: 90
+        line 203: 93
+        line 204: 96
+        line 205: 99
+        line 206: 102
+
+  private static void sell(java.lang.String, java.math.BigInteger, java.math.BigDecimal);
+    descriptor: (Ljava/lang/String;Ljava/math/BigInteger;Ljava/math/BigDecimal;)V
+    flags: ACC_PRIVATE, ACC_STATIC
+    Code:
+      stack=3, locals=11, args_size=3
+         0: getstatic     #21                 // Field lots:Ljava/util/TreeMap;
+         3: aload_0
+         4: invokevirtual #149                // Method java/util/TreeMap.get:(Ljava/lang/Object;)Ljava/lang/Object;
+         7: checkcast     #151                // class java/util/LinkedList
+        10: astore_3
+        11: aload_3
+        12: ifnonnull     23
+        15: new           #151                // class java/util/LinkedList
+        18: dup
+        19: invokespecial #152                // Method java/util/LinkedList."<init>":()V
+        22: astore_3
+        23: aload_3
+        24: invokestatic  #195                // Method unitsIn:(Ljava/util/LinkedList;)Ljava/math/BigInteger;
+        27: astore        4
+        29: aload         4
+        31: aload_1
+        32: invokevirtual #199                // Method java/math/BigInteger.compareTo:(Ljava/math/BigInteger;)I
+        35: ifge          76
+        38: new           #172                // class java/lang/StringBuilder
+        41: dup
+        42: invokespecial #173                // Method java/lang/StringBuilder."<init>":()V
+        45: ldc           #201                // String REJECTED
+        47: invokevirtual #179                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        50: aload_0
+        51: invokevirtual #179                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        54: ldc           #203                // String : only
+        56: invokevirtual #179                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        59: aload         4
+        61: invokevirtual #184                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+        64: ldc           #205                // String  in stock
+        66: invokevirtual #179                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        69: invokevirtual #191                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        72: invokestatic  #145                // Method emit:(Ljava/lang/String;)V
+        75: return
+        76: aload_1
+        77: astore        5
+        79: getstatic     #26                 // Field java/math/BigDecimal.ZERO:Ljava/math/BigDecimal;
+        82: astore        6
+        84: aload         5
+        86: invokevirtual #129                // Method java/math/BigInteger.signum:()I
+        89: ifle          173
+        92: aload_3
+        93: invokevirtual #209                // Method java/util/LinkedList.getFirst:()Ljava/lang/Object;
+        96: checkcast     #158                // class Lot
+        99: astore        7
+       101: aload         5
+       103: aload         7
+       105: getfield      #163                // Field Lot.qty:Ljava/math/BigInteger;
+       108: invokevirtual #213                // Method java/math/BigInteger.min:(Ljava/math/BigInteger;)Ljava/math/BigInteger;
+       111: astore        8
+       113: aload         6
+       115: aload         7
+       117: getfield      #166                // Field Lot.cost:Ljava/math/BigDecimal;
+       120: aload         8
+       122: invokestatic  #217                // Method times:(Ljava/math/BigDecimal;Ljava/math/BigInteger;)Ljava/math/BigDecimal;
+       125: invokevirtual #221                // Method java/math/BigDecimal.add:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+       128: astore        6
+       130: aload         7
+       132: aload         7
+       134: getfield      #163                // Field Lot.qty:Ljava/math/BigInteger;
+       137: aload         8
+       139: invokevirtual #224                // Method java/math/BigInteger.subtract:(Ljava/math/BigInteger;)Ljava/math/BigInteger;
+       142: putfield      #163                // Field Lot.qty:Ljava/math/BigInteger;
+       145: aload         5
+       147: aload         8
+       149: invokevirtual #224                // Method java/math/BigInteger.subtract:(Ljava/math/BigInteger;)Ljava/math/BigInteger;
+       152: astore        5
+       154: aload         7
+       156: getfield      #163                // Field Lot.qty:Ljava/math/BigInteger;
+       159: invokevirtual #129                // Method java/math/BigInteger.signum:()I
+       162: ifne          84
+       165: aload_3
+       166: invokevirtual #227                // Method java/util/LinkedList.removeFirst:()Ljava/lang/Object;
+       169: pop
+       170: goto          84
+       173: aload_2
+       174: aload_1
+       175: invokestatic  #217                // Method times:(Ljava/math/BigDecimal;Ljava/math/BigInteger;)Ljava/math/BigDecimal;
+       178: astore        9
+       180: aload         9
+       182: aload         6
+       184: invokevirtual #229                // Method java/math/BigDecimal.subtract:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+       187: astore        10
+       189: getstatic     #28                 // Field totalProfit:Ljava/math/BigDecimal;
+       192: aload         10
+       194: invokevirtual #221                // Method java/math/BigDecimal.add:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+       197: putstatic     #28                 // Field totalProfit:Ljava/math/BigDecimal;
+       200: new           #172                // class java/lang/StringBuilder
+       203: dup
+       204: invokespecial #173                // Method java/lang/StringBuilder."<init>":()V
+       207: ldc           #231                // String SOLD
+       209: invokevirtual #179                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       212: aload_0
+       213: invokevirtual #179                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       216: ldc           #181                // String
+       218: invokevirtual #179                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       221: aload_1
+       222: invokevirtual #184                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+       225: ldc           #233                // String  revenue=
+       227: invokevirtual #179                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       230: aload         9
+       232: invokestatic  #188                // Method money:(Ljava/math/BigDecimal;)Ljava/lang/String;
+       235: invokevirtual #179                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       238: ldc           #235                // String  cost=
+       240: invokevirtual #179                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       243: aload         6
+       245: invokestatic  #188                // Method money:(Ljava/math/BigDecimal;)Ljava/lang/String;
+       248: invokevirtual #179                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       251: ldc           #237                // String  profit=
+       253: invokevirtual #179                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       256: aload         10
+       258: invokestatic  #188                // Method money:(Ljava/math/BigDecimal;)Ljava/lang/String;
+       261: invokevirtual #179                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       264: invokevirtual #191                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       267: invokestatic  #145                // Method emit:(Ljava/lang/String;)V
+       270: return
+      LineNumberTable:
+        line 212: 0
+        line 213: 3
+        line 214: 4
+        line 215: 7
+        line 216: 10
+        line 217: 11
+        line 218: 12
+        line 219: 15
+        line 220: 18
+        line 221: 19
+        line 222: 22
+        line 224: 23
+        line 225: 24
+        line 226: 27
+        line 227: 29
+        line 228: 31
+        line 229: 32
+        line 230: 35
+        line 231: 38
+        line 232: 41
+        line 233: 42
+        line 234: 45
+        line 235: 47
+        line 236: 50
+        line 237: 51
+        line 238: 54
+        line 239: 56
+        line 240: 59
+        line 241: 61
+        line 242: 64
+        line 243: 66
+        line 244: 69
+        line 245: 72
+        line 246: 75
+        line 248: 76
+        line 249: 77
+        line 250: 79
+        line 251: 82
+        line 253: 84
+        line 254: 86
+        line 255: 89
+        line 256: 92
+        line 257: 93
+        line 258: 96
+        line 259: 99
+        line 260: 101
+        line 261: 103
+        line 262: 105
+        line 263: 108
+        line 264: 111
+        line 265: 113
+        line 266: 115
+        line 267: 117
+        line 268: 120
+        line 269: 122
+        line 270: 125
+        line 271: 128
+        line 272: 130
+        line 273: 132
+        line 274: 134
+        line 275: 137
+        line 276: 139
+        line 277: 142
+        line 278: 145
+        line 279: 147
+        line 280: 149
+        line 281: 152
+        line 282: 154
+        line 283: 156
+        line 284: 159
+        line 285: 162
+        line 286: 165
+        line 287: 166
+        line 288: 169
+        line 289: 170
+        line 291: 173
+        line 292: 174
+        line 293: 175
+        line 294: 178
+        line 295: 180
+        line 296: 182
+        line 297: 184
+        line 298: 187
+        line 299: 189
+        line 300: 192
+        line 301: 194
+        line 302: 197
+        line 303: 200
+        line 304: 203
+        line 305: 204
+        line 306: 207
+        line 307: 209
+        line 308: 212
+        line 309: 213
+        line 310: 216
+        line 311: 218
+        line 312: 221
+        line 313: 222
+        line 314: 225
+        line 315: 227
+        line 316: 230
+        line 317: 232
+        line 318: 235
+        line 319: 238
+        line 320: 240
+        line 321: 243
+        line 322: 245
+        line 323: 248
+        line 324: 251
+        line 325: 253
+        line 326: 256
+        line 327: 258
+        line 328: 261
+        line 329: 264
+        line 330: 267
+        line 331: 270
+
+  private static java.math.BigDecimal times(java.math.BigDecimal, java.math.BigInteger);
+    descriptor: (Ljava/math/BigDecimal;Ljava/math/BigInteger;)Ljava/math/BigDecimal;
+    flags: ACC_PRIVATE, ACC_STATIC
+    Code:
+      stack=4, locals=2, args_size=2
+         0: aload_0
+         1: new           #23                 // class java/math/BigDecimal
+         4: dup
+         5: aload_1
+         6: invokespecial #240                // Method java/math/BigDecimal."<init>":(Ljava/math/BigInteger;)V
+         9: invokevirtual #243                // Method java/math/BigDecimal.multiply:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+        12: areturn
+      LineNumberTable:
+        line 336: 0
+        line 337: 1
+        line 338: 4
+        line 339: 5
+        line 340: 6
+        line 341: 9
+        line 342: 12
+
+  private static java.math.BigInteger unitsIn(java.util.LinkedList);
+    descriptor: (Ljava/util/LinkedList;)Ljava/math/BigInteger;
+    flags: ACC_PRIVATE, ACC_STATIC
+    Code:
+      stack=2, locals=3, args_size=1
+         0: getstatic     #245                // Field java/math/BigInteger.ZERO:Ljava/math/BigInteger;
+         3: astore_1
+         4: aload_0
+         5: invokevirtual #249                // Method java/util/LinkedList.iterator:()Ljava/util/Iterator;
+         8: astore_2
+         9: aload_2
+        10: invokeinterface #255,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        15: ifeq          38
+        18: aload_1
+        19: aload_2
+        20: invokeinterface #258,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        25: checkcast     #158                // class Lot
+        28: getfield      #163                // Field Lot.qty:Ljava/math/BigInteger;
+        31: invokevirtual #260                // Method java/math/BigInteger.add:(Ljava/math/BigInteger;)Ljava/math/BigInteger;
+        34: astore_1
+        35: goto          9
+        38: aload_1
+        39: areturn
+      LineNumberTable:
+        line 347: 0
+        line 348: 3
+        line 349: 4
+        line 350: 5
+        line 351: 8
+        line 353: 9
+        line 354: 10
+        line 355: 15
+        line 356: 18
+        line 357: 19
+        line 358: 20
+        line 359: 25
+        line 360: 28
+        line 361: 31
+        line 362: 34
+        line 363: 35
+        line 365: 38
+        line 366: 39
+
+  private static java.math.BigDecimal valueOf(java.util.LinkedList);
+    descriptor: (Ljava/util/LinkedList;)Ljava/math/BigDecimal;
+    flags: ACC_PRIVATE, ACC_STATIC
+    Code:
+      stack=3, locals=4, args_size=1
+         0: getstatic     #26                 // Field java/math/BigDecimal.ZERO:Ljava/math/BigDecimal;
+         3: astore_1
+         4: aload_0
+         5: invokevirtual #249                // Method java/util/LinkedList.iterator:()Ljava/util/Iterator;
+         8: astore_2
+         9: aload_2
+        10: invokeinterface #255,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        15: ifeq          47
+        18: aload_2
+        19: invokeinterface #258,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        24: checkcast     #158                // class Lot
+        27: astore_3
+        28: aload_1
+        29: aload_3
+        30: getfield      #166                // Field Lot.cost:Ljava/math/BigDecimal;
+        33: aload_3
+        34: getfield      #163                // Field Lot.qty:Ljava/math/BigInteger;
+        37: invokestatic  #217                // Method times:(Ljava/math/BigDecimal;Ljava/math/BigInteger;)Ljava/math/BigDecimal;
+        40: invokevirtual #221                // Method java/math/BigDecimal.add:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+        43: astore_1
+        44: goto          9
+        47: aload_1
+        48: areturn
+      LineNumberTable:
+        line 371: 0
+        line 372: 3
+        line 373: 4
+        line 374: 5
+        line 375: 8
+        line 377: 9
+        line 378: 10
+        line 379: 15
+        line 380: 18
+        line 381: 19
+        line 382: 24
+        line 383: 27
+        line 384: 28
+        line 385: 29
+        line 386: 30
+        line 387: 33
+        line 388: 34
+        line 389: 37
+        line 390: 40
+        line 391: 43
+        line 392: 44
+        line 394: 47
+        line 395: 48
+
+  private static void report();
+    descriptor: ()V
+    flags: ACC_PRIVATE, ACC_STATIC
+    Code:
+      stack=2, locals=3, args_size=0
+         0: ldc_w         #264                // String INVENTORY
+         3: invokestatic  #145                // Method emit:(Ljava/lang/String;)V
+         6: getstatic     #21                 // Field lots:Ljava/util/TreeMap;
+         9: invokevirtual #268                // Method java/util/TreeMap.keySet:()Ljava/util/Set;
+        12: invokeinterface #271,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+        17: astore_0
+        18: aload_0
+        19: invokeinterface #255,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        24: ifeq          97
+        27: aload_0
+        28: invokeinterface #258,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        33: checkcast     #93                 // class java/lang/String
+        36: astore_1
+        37: getstatic     #21                 // Field lots:Ljava/util/TreeMap;
+        40: aload_1
+        41: invokevirtual #149                // Method java/util/TreeMap.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        44: checkcast     #151                // class java/util/LinkedList
+        47: astore_2
+        48: new           #172                // class java/lang/StringBuilder
+        51: dup
+        52: invokespecial #173                // Method java/lang/StringBuilder."<init>":()V
+        55: aload_1
+        56: invokevirtual #179                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        59: ldc_w         #273                // String :
+        62: invokevirtual #179                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        65: aload_2
+        66: invokestatic  #195                // Method unitsIn:(Ljava/util/LinkedList;)Ljava/math/BigInteger;
+        69: invokevirtual #184                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+        72: ldc_w         #275                // String  units, value
+        75: invokevirtual #179                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        78: aload_2
+        79: invokestatic  #277                // Method valueOf:(Ljava/util/LinkedList;)Ljava/math/BigDecimal;
+        82: invokestatic  #188                // Method money:(Ljava/math/BigDecimal;)Ljava/lang/String;
+        85: invokevirtual #179                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        88: invokevirtual #191                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        91: invokestatic  #145                // Method emit:(Ljava/lang/String;)V
+        94: goto          18
+        97: ldc_w         #279                // String TOTAL PROFIT:
+       100: getstatic     #28                 // Field totalProfit:Ljava/math/BigDecimal;
+       103: invokestatic  #188                // Method money:(Ljava/math/BigDecimal;)Ljava/lang/String;
+       106: invokevirtual #143                // Method java/lang/String.concat:(Ljava/lang/String;)Ljava/lang/String;
+       109: invokestatic  #145                // Method emit:(Ljava/lang/String;)V
+       112: return
+      LineNumberTable:
+        line 400: 0
+        line 401: 3
+        line 402: 6
+        line 403: 9
+        line 404: 12
+        line 405: 17
+        line 407: 18
+        line 408: 19
+        line 409: 24
+        line 410: 27
+        line 411: 28
+        line 412: 33
+        line 413: 36
+        line 414: 37
+        line 415: 40
+        line 416: 41
+        line 417: 44
+        line 418: 47
+        line 419: 48
+        line 420: 51
+        line 421: 52
+        line 422: 55
+        line 423: 56
+        line 424: 59
+        line 425: 62
+        line 426: 65
+        line 427: 66
+        line 428: 69
+        line 429: 72
+        line 430: 75
+        line 431: 78
+        line 432: 79
+        line 433: 82
+        line 434: 85
+        line 435: 88
+        line 436: 91
+        line 437: 94
+        line 439: 97
+        line 440: 100
+        line 441: 103
+        line 442: 106
+        line 443: 109
+        line 444: 112
+}
+SourceFile: "FifoInventoryTracker.avm"

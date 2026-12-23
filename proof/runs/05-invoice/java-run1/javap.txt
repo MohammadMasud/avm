@@ -1,0 +1,557 @@
+Classfile proof/runs/05-invoice/java-run1/classes/InvoiceCalculator.class
+  Last modified Dec 22, 2026; size 3374 bytes
+  MD5 checksum 8b8e217092bfc246b0c86dacab4f1be1
+  Compiled from "InvoiceCalculator.java"
+public class InvoiceCalculator
+  minor version: 0
+  major version: 52
+  flags: ACC_PUBLIC, ACC_SUPER
+Constant pool:
+    #1 = Fieldref           #60.#96       // InvoiceCalculator.PRICE:Ljava/util/regex/Pattern;
+    #2 = Fieldref           #60.#97       // InvoiceCalculator.QUANTITY:Ljava/util/regex/Pattern;
+    #3 = Methodref          #61.#98       // java/lang/Object."<init>":()V
+    #4 = Class              #99           // java/io/BufferedReader
+    #5 = Class              #100          // java/io/InputStreamReader
+    #6 = Fieldref           #101.#102     // java/lang/System.in:Ljava/io/InputStream;
+    #7 = Fieldref           #103.#104     // java/nio/charset/StandardCharsets.UTF_8:Ljava/nio/charset/Charset;
+    #8 = Methodref          #5.#105       // java/io/InputStreamReader."<init>":(Ljava/io/InputStream;Ljava/nio/charset/Charset;)V
+    #9 = Methodref          #4.#106       // java/io/BufferedReader."<init>":(Ljava/io/Reader;)V
+   #10 = Class              #107          // java/io/PrintWriter
+   #11 = Class              #108          // java/io/OutputStreamWriter
+   #12 = Fieldref           #101.#109     // java/lang/System.out:Ljava/io/PrintStream;
+   #13 = Methodref          #11.#110      // java/io/OutputStreamWriter."<init>":(Ljava/io/OutputStream;Ljava/nio/charset/Charset;)V
+   #14 = Methodref          #10.#111      // java/io/PrintWriter."<init>":(Ljava/io/Writer;)V
+   #15 = Fieldref           #29.#112      // java/math/BigDecimal.ZERO:Ljava/math/BigDecimal;
+   #16 = Methodref          #60.#113      // InvoiceCalculator.cents:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+   #17 = Methodref          #4.#114       // java/io/BufferedReader.readLine:()Ljava/lang/String;
+   #18 = Methodref          #115.#116     // java/lang/String.trim:()Ljava/lang/String;
+   #19 = Methodref          #115.#117     // java/lang/String.isEmpty:()Z
+   #20 = Methodref          #62.#118      // InvoiceCalculator$OrderLine.parse:(Ljava/lang/String;)LInvoiceCalculator$OrderLine;
+   #21 = Class              #119          // java/lang/StringBuilder
+   #22 = Methodref          #21.#98       // java/lang/StringBuilder."<init>":()V
+   #23 = String             #120          // Invalid line:
+   #24 = Methodref          #21.#121      // java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+   #25 = String             #122          // \n
+   #26 = Methodref          #21.#123      // java/lang/StringBuilder.toString:()Ljava/lang/String;
+   #27 = Methodref          #10.#124      // java/io/PrintWriter.print:(Ljava/lang/String;)V
+   #28 = Fieldref           #62.#125      // InvoiceCalculator$OrderLine.unitPrice:Ljava/math/BigDecimal;
+   #29 = Class              #126          // java/math/BigDecimal
+   #30 = Fieldref           #62.#127      // InvoiceCalculator$OrderLine.quantity:Ljava/math/BigInteger;
+   #31 = Methodref          #29.#128      // java/math/BigDecimal."<init>":(Ljava/math/BigInteger;)V
+   #32 = Methodref          #29.#129      // java/math/BigDecimal.multiply:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+   #33 = Methodref          #29.#130      // java/math/BigDecimal.add:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+   #34 = Fieldref           #62.#131      // InvoiceCalculator$OrderLine.name:Ljava/lang/String;
+   #35 = String             #132          //  x
+   #36 = Methodref          #21.#133      // java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+   #37 = String             #134          //  @
+   #38 = Methodref          #60.#135      // InvoiceCalculator.format:(Ljava/math/BigDecimal;)Ljava/lang/String;
+   #39 = String             #136          //  =
+   #40 = Fieldref           #60.#137      // InvoiceCalculator.DISCOUNT_THRESHOLD:Ljava/math/BigDecimal;
+   #41 = Methodref          #29.#138      // java/math/BigDecimal.compareTo:(Ljava/math/BigDecimal;)I
+   #42 = Fieldref           #60.#139      // InvoiceCalculator.DISCOUNT_RATE:Ljava/math/BigDecimal;
+   #43 = Methodref          #29.#140      // java/math/BigDecimal.subtract:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+   #44 = Fieldref           #60.#141      // InvoiceCalculator.TAX_RATE:Ljava/math/BigDecimal;
+   #45 = String             #142          // Subtotal:
+   #46 = String             #143          // Discount:
+   #47 = String             #144          // Tax:
+   #48 = String             #145          // Total:
+   #49 = Methodref          #10.#146      // java/io/PrintWriter.flush:()V
+   #50 = Fieldref           #147.#148     // java/math/RoundingMode.HALF_UP:Ljava/math/RoundingMode;
+   #51 = Methodref          #29.#149      // java/math/BigDecimal.setScale:(ILjava/math/RoundingMode;)Ljava/math/BigDecimal;
+   #52 = Methodref          #29.#150      // java/math/BigDecimal.toPlainString:()Ljava/lang/String;
+   #53 = String             #151          // \+?[0-9]+
+   #54 = Methodref          #152.#153     // java/util/regex/Pattern.compile:(Ljava/lang/String;)Ljava/util/regex/Pattern;
+   #55 = String             #154          // \+?([0-9]+(\.[0-9]*)?|\.[0-9]+)
+   #56 = String             #155          // 500.00
+   #57 = Methodref          #29.#156      // java/math/BigDecimal."<init>":(Ljava/lang/String;)V
+   #58 = String             #157          // 0.10
+   #59 = String             #158          // 0.0825
+   #60 = Class              #159          // InvoiceCalculator
+   #61 = Class              #160          // java/lang/Object
+   #62 = Class              #161          // InvoiceCalculator$OrderLine
+   #63 = Utf8               OrderLine
+   #64 = Utf8               InnerClasses
+   #65 = Utf8               QUANTITY
+   #66 = Utf8               Ljava/util/regex/Pattern;
+   #67 = Utf8               PRICE
+   #68 = Utf8               DISCOUNT_THRESHOLD
+   #69 = Utf8               Ljava/math/BigDecimal;
+   #70 = Utf8               DISCOUNT_RATE
+   #71 = Utf8               TAX_RATE
+   #72 = Utf8               <init>
+   #73 = Utf8               ()V
+   #74 = Utf8               Code
+   #75 = Utf8               LineNumberTable
+   #76 = Utf8               main
+   #77 = Utf8               ([Ljava/lang/String;)V
+   #78 = Utf8               StackMapTable
+   #79 = Class              #99           // java/io/BufferedReader
+   #80 = Class              #107          // java/io/PrintWriter
+   #81 = Class              #126          // java/math/BigDecimal
+   #82 = Class              #162          // java/lang/String
+   #83 = Class              #161          // InvoiceCalculator$OrderLine
+   #84 = Utf8               Exceptions
+   #85 = Class              #163          // java/io/IOException
+   #86 = Utf8               cents
+   #87 = Utf8               (Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+   #88 = Utf8               format
+   #89 = Utf8               (Ljava/math/BigDecimal;)Ljava/lang/String;
+   #90 = Utf8               access$000
+   #91 = Utf8               ()Ljava/util/regex/Pattern;
+   #92 = Utf8               access$100
+   #93 = Utf8               <clinit>
+   #94 = Utf8               SourceFile
+   #95 = Utf8               InvoiceCalculator.java
+   #96 = NameAndType        #67:#66       // PRICE:Ljava/util/regex/Pattern;
+   #97 = NameAndType        #65:#66       // QUANTITY:Ljava/util/regex/Pattern;
+   #98 = NameAndType        #72:#73       // "<init>":()V
+   #99 = Utf8               java/io/BufferedReader
+  #100 = Utf8               java/io/InputStreamReader
+  #101 = Class              #164          // java/lang/System
+  #102 = NameAndType        #165:#166     // in:Ljava/io/InputStream;
+  #103 = Class              #167          // java/nio/charset/StandardCharsets
+  #104 = NameAndType        #168:#169     // UTF_8:Ljava/nio/charset/Charset;
+  #105 = NameAndType        #72:#170      // "<init>":(Ljava/io/InputStream;Ljava/nio/charset/Charset;)V
+  #106 = NameAndType        #72:#171      // "<init>":(Ljava/io/Reader;)V
+  #107 = Utf8               java/io/PrintWriter
+  #108 = Utf8               java/io/OutputStreamWriter
+  #109 = NameAndType        #172:#173     // out:Ljava/io/PrintStream;
+  #110 = NameAndType        #72:#174      // "<init>":(Ljava/io/OutputStream;Ljava/nio/charset/Charset;)V
+  #111 = NameAndType        #72:#175      // "<init>":(Ljava/io/Writer;)V
+  #112 = NameAndType        #176:#69      // ZERO:Ljava/math/BigDecimal;
+  #113 = NameAndType        #86:#87       // cents:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+  #114 = NameAndType        #177:#178     // readLine:()Ljava/lang/String;
+  #115 = Class              #162          // java/lang/String
+  #116 = NameAndType        #179:#178     // trim:()Ljava/lang/String;
+  #117 = NameAndType        #180:#181     // isEmpty:()Z
+  #118 = NameAndType        #182:#183     // parse:(Ljava/lang/String;)LInvoiceCalculator$OrderLine;
+  #119 = Utf8               java/lang/StringBuilder
+  #120 = Utf8               Invalid line:
+  #121 = NameAndType        #184:#185     // append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  #122 = Utf8               \n
+  #123 = NameAndType        #186:#178     // toString:()Ljava/lang/String;
+  #124 = NameAndType        #187:#188     // print:(Ljava/lang/String;)V
+  #125 = NameAndType        #189:#69      // unitPrice:Ljava/math/BigDecimal;
+  #126 = Utf8               java/math/BigDecimal
+  #127 = NameAndType        #190:#191     // quantity:Ljava/math/BigInteger;
+  #128 = NameAndType        #72:#192      // "<init>":(Ljava/math/BigInteger;)V
+  #129 = NameAndType        #193:#87      // multiply:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+  #130 = NameAndType        #194:#87      // add:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+  #131 = NameAndType        #195:#196     // name:Ljava/lang/String;
+  #132 = Utf8                x
+  #133 = NameAndType        #184:#197     // append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+  #134 = Utf8                @
+  #135 = NameAndType        #88:#89       // format:(Ljava/math/BigDecimal;)Ljava/lang/String;
+  #136 = Utf8                =
+  #137 = NameAndType        #68:#69       // DISCOUNT_THRESHOLD:Ljava/math/BigDecimal;
+  #138 = NameAndType        #198:#199     // compareTo:(Ljava/math/BigDecimal;)I
+  #139 = NameAndType        #70:#69       // DISCOUNT_RATE:Ljava/math/BigDecimal;
+  #140 = NameAndType        #200:#87      // subtract:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+  #141 = NameAndType        #71:#69       // TAX_RATE:Ljava/math/BigDecimal;
+  #142 = Utf8               Subtotal:
+  #143 = Utf8               Discount:
+  #144 = Utf8               Tax:
+  #145 = Utf8               Total:
+  #146 = NameAndType        #201:#73      // flush:()V
+  #147 = Class              #202          // java/math/RoundingMode
+  #148 = NameAndType        #203:#204     // HALF_UP:Ljava/math/RoundingMode;
+  #149 = NameAndType        #205:#206     // setScale:(ILjava/math/RoundingMode;)Ljava/math/BigDecimal;
+  #150 = NameAndType        #207:#178     // toPlainString:()Ljava/lang/String;
+  #151 = Utf8               \+?[0-9]+
+  #152 = Class              #208          // java/util/regex/Pattern
+  #153 = NameAndType        #209:#210     // compile:(Ljava/lang/String;)Ljava/util/regex/Pattern;
+  #154 = Utf8               \+?([0-9]+(\.[0-9]*)?|\.[0-9]+)
+  #155 = Utf8               500.00
+  #156 = NameAndType        #72:#188      // "<init>":(Ljava/lang/String;)V
+  #157 = Utf8               0.10
+  #158 = Utf8               0.0825
+  #159 = Utf8               InvoiceCalculator
+  #160 = Utf8               java/lang/Object
+  #161 = Utf8               InvoiceCalculator$OrderLine
+  #162 = Utf8               java/lang/String
+  #163 = Utf8               java/io/IOException
+  #164 = Utf8               java/lang/System
+  #165 = Utf8               in
+  #166 = Utf8               Ljava/io/InputStream;
+  #167 = Utf8               java/nio/charset/StandardCharsets
+  #168 = Utf8               UTF_8
+  #169 = Utf8               Ljava/nio/charset/Charset;
+  #170 = Utf8               (Ljava/io/InputStream;Ljava/nio/charset/Charset;)V
+  #171 = Utf8               (Ljava/io/Reader;)V
+  #172 = Utf8               out
+  #173 = Utf8               Ljava/io/PrintStream;
+  #174 = Utf8               (Ljava/io/OutputStream;Ljava/nio/charset/Charset;)V
+  #175 = Utf8               (Ljava/io/Writer;)V
+  #176 = Utf8               ZERO
+  #177 = Utf8               readLine
+  #178 = Utf8               ()Ljava/lang/String;
+  #179 = Utf8               trim
+  #180 = Utf8               isEmpty
+  #181 = Utf8               ()Z
+  #182 = Utf8               parse
+  #183 = Utf8               (Ljava/lang/String;)LInvoiceCalculator$OrderLine;
+  #184 = Utf8               append
+  #185 = Utf8               (Ljava/lang/String;)Ljava/lang/StringBuilder;
+  #186 = Utf8               toString
+  #187 = Utf8               print
+  #188 = Utf8               (Ljava/lang/String;)V
+  #189 = Utf8               unitPrice
+  #190 = Utf8               quantity
+  #191 = Utf8               Ljava/math/BigInteger;
+  #192 = Utf8               (Ljava/math/BigInteger;)V
+  #193 = Utf8               multiply
+  #194 = Utf8               add
+  #195 = Utf8               name
+  #196 = Utf8               Ljava/lang/String;
+  #197 = Utf8               (Ljava/lang/Object;)Ljava/lang/StringBuilder;
+  #198 = Utf8               compareTo
+  #199 = Utf8               (Ljava/math/BigDecimal;)I
+  #200 = Utf8               subtract
+  #201 = Utf8               flush
+  #202 = Utf8               java/math/RoundingMode
+  #203 = Utf8               HALF_UP
+  #204 = Utf8               Ljava/math/RoundingMode;
+  #205 = Utf8               setScale
+  #206 = Utf8               (ILjava/math/RoundingMode;)Ljava/math/BigDecimal;
+  #207 = Utf8               toPlainString
+  #208 = Utf8               java/util/regex/Pattern
+  #209 = Utf8               compile
+  #210 = Utf8               (Ljava/lang/String;)Ljava/util/regex/Pattern;
+{
+  private static final java.util.regex.Pattern QUANTITY;
+    descriptor: Ljava/util/regex/Pattern;
+    flags: ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+
+  private static final java.util.regex.Pattern PRICE;
+    descriptor: Ljava/util/regex/Pattern;
+    flags: ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+
+  private static final java.math.BigDecimal DISCOUNT_THRESHOLD;
+    descriptor: Ljava/math/BigDecimal;
+    flags: ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+
+  private static final java.math.BigDecimal DISCOUNT_RATE;
+    descriptor: Ljava/math/BigDecimal;
+    flags: ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+
+  private static final java.math.BigDecimal TAX_RATE;
+    descriptor: Ljava/math/BigDecimal;
+    flags: ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+
+  public InvoiceCalculator();
+    descriptor: ()V
+    flags: ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #3                  // Method java/lang/Object."<init>":()V
+         4: return
+      LineNumberTable:
+        line 12: 0
+
+  public static void main(java.lang.String[]) throws java.io.IOException;
+    descriptor: ([Ljava/lang/String;)V
+    flags: ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=6, locals=9, args_size=1
+         0: new           #4                  // class java/io/BufferedReader
+         3: dup
+         4: new           #5                  // class java/io/InputStreamReader
+         7: dup
+         8: getstatic     #6                  // Field java/lang/System.in:Ljava/io/InputStream;
+        11: getstatic     #7                  // Field java/nio/charset/StandardCharsets.UTF_8:Ljava/nio/charset/Charset;
+        14: invokespecial #8                  // Method java/io/InputStreamReader."<init>":(Ljava/io/InputStream;Ljava/nio/charset/Charset;)V
+        17: invokespecial #9                  // Method java/io/BufferedReader."<init>":(Ljava/io/Reader;)V
+        20: astore_1
+        21: new           #10                 // class java/io/PrintWriter
+        24: dup
+        25: new           #11                 // class java/io/OutputStreamWriter
+        28: dup
+        29: getstatic     #12                 // Field java/lang/System.out:Ljava/io/PrintStream;
+        32: getstatic     #7                  // Field java/nio/charset/StandardCharsets.UTF_8:Ljava/nio/charset/Charset;
+        35: invokespecial #13                 // Method java/io/OutputStreamWriter."<init>":(Ljava/io/OutputStream;Ljava/nio/charset/Charset;)V
+        38: invokespecial #14                 // Method java/io/PrintWriter."<init>":(Ljava/io/Writer;)V
+        41: astore_2
+        42: getstatic     #15                 // Field java/math/BigDecimal.ZERO:Ljava/math/BigDecimal;
+        45: invokestatic  #16                 // Method cents:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+        48: astore_3
+        49: aload_1
+        50: invokevirtual #17                 // Method java/io/BufferedReader.readLine:()Ljava/lang/String;
+        53: dup
+        54: astore        4
+        56: ifnull        221
+        59: aload         4
+        61: invokevirtual #18                 // Method java/lang/String.trim:()Ljava/lang/String;
+        64: invokevirtual #19                 // Method java/lang/String.isEmpty:()Z
+        67: ifeq          73
+        70: goto          49
+        73: aload         4
+        75: invokestatic  #20                 // Method InvoiceCalculator$OrderLine.parse:(Ljava/lang/String;)LInvoiceCalculator$OrderLine;
+        78: astore        5
+        80: aload         5
+        82: ifnonnull     117
+        85: aload_2
+        86: new           #21                 // class java/lang/StringBuilder
+        89: dup
+        90: invokespecial #22                 // Method java/lang/StringBuilder."<init>":()V
+        93: ldc           #23                 // String Invalid line:
+        95: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        98: aload         4
+       100: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       103: ldc           #25                 // String \n
+       105: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       108: invokevirtual #26                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       111: invokevirtual #27                 // Method java/io/PrintWriter.print:(Ljava/lang/String;)V
+       114: goto          49
+       117: aload         5
+       119: getfield      #28                 // Field InvoiceCalculator$OrderLine.unitPrice:Ljava/math/BigDecimal;
+       122: new           #29                 // class java/math/BigDecimal
+       125: dup
+       126: aload         5
+       128: getfield      #30                 // Field InvoiceCalculator$OrderLine.quantity:Ljava/math/BigInteger;
+       131: invokespecial #31                 // Method java/math/BigDecimal."<init>":(Ljava/math/BigInteger;)V
+       134: invokevirtual #32                 // Method java/math/BigDecimal.multiply:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+       137: invokestatic  #16                 // Method cents:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+       140: astore        6
+       142: aload_3
+       143: aload         6
+       145: invokevirtual #33                 // Method java/math/BigDecimal.add:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+       148: astore_3
+       149: aload_2
+       150: new           #21                 // class java/lang/StringBuilder
+       153: dup
+       154: invokespecial #22                 // Method java/lang/StringBuilder."<init>":()V
+       157: aload         5
+       159: getfield      #34                 // Field InvoiceCalculator$OrderLine.name:Ljava/lang/String;
+       162: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       165: ldc           #35                 // String  x
+       167: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       170: aload         5
+       172: getfield      #30                 // Field InvoiceCalculator$OrderLine.quantity:Ljava/math/BigInteger;
+       175: invokevirtual #36                 // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+       178: ldc           #37                 // String  @
+       180: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       183: aload         5
+       185: getfield      #28                 // Field InvoiceCalculator$OrderLine.unitPrice:Ljava/math/BigDecimal;
+       188: invokestatic  #38                 // Method format:(Ljava/math/BigDecimal;)Ljava/lang/String;
+       191: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       194: ldc           #39                 // String  =
+       196: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       199: aload         6
+       201: invokestatic  #38                 // Method format:(Ljava/math/BigDecimal;)Ljava/lang/String;
+       204: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       207: ldc           #25                 // String \n
+       209: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       212: invokevirtual #26                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       215: invokevirtual #27                 // Method java/io/PrintWriter.print:(Ljava/lang/String;)V
+       218: goto          49
+       221: aload_3
+       222: getstatic     #40                 // Field DISCOUNT_THRESHOLD:Ljava/math/BigDecimal;
+       225: invokevirtual #41                 // Method java/math/BigDecimal.compareTo:(Ljava/math/BigDecimal;)I
+       228: iflt          244
+       231: aload_3
+       232: getstatic     #42                 // Field DISCOUNT_RATE:Ljava/math/BigDecimal;
+       235: invokevirtual #32                 // Method java/math/BigDecimal.multiply:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+       238: invokestatic  #16                 // Method cents:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+       241: goto          250
+       244: getstatic     #15                 // Field java/math/BigDecimal.ZERO:Ljava/math/BigDecimal;
+       247: invokestatic  #16                 // Method cents:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+       250: astore        5
+       252: aload_3
+       253: aload         5
+       255: invokevirtual #43                 // Method java/math/BigDecimal.subtract:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+       258: astore        6
+       260: aload         6
+       262: getstatic     #44                 // Field TAX_RATE:Ljava/math/BigDecimal;
+       265: invokevirtual #32                 // Method java/math/BigDecimal.multiply:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+       268: invokestatic  #16                 // Method cents:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+       271: astore        7
+       273: aload         6
+       275: aload         7
+       277: invokevirtual #33                 // Method java/math/BigDecimal.add:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+       280: invokestatic  #16                 // Method cents:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+       283: astore        8
+       285: aload_2
+       286: new           #21                 // class java/lang/StringBuilder
+       289: dup
+       290: invokespecial #22                 // Method java/lang/StringBuilder."<init>":()V
+       293: ldc           #45                 // String Subtotal:
+       295: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       298: aload_3
+       299: invokestatic  #38                 // Method format:(Ljava/math/BigDecimal;)Ljava/lang/String;
+       302: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       305: ldc           #25                 // String \n
+       307: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       310: invokevirtual #26                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       313: invokevirtual #27                 // Method java/io/PrintWriter.print:(Ljava/lang/String;)V
+       316: aload_2
+       317: new           #21                 // class java/lang/StringBuilder
+       320: dup
+       321: invokespecial #22                 // Method java/lang/StringBuilder."<init>":()V
+       324: ldc           #46                 // String Discount:
+       326: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       329: aload         5
+       331: invokestatic  #38                 // Method format:(Ljava/math/BigDecimal;)Ljava/lang/String;
+       334: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       337: ldc           #25                 // String \n
+       339: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       342: invokevirtual #26                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       345: invokevirtual #27                 // Method java/io/PrintWriter.print:(Ljava/lang/String;)V
+       348: aload_2
+       349: new           #21                 // class java/lang/StringBuilder
+       352: dup
+       353: invokespecial #22                 // Method java/lang/StringBuilder."<init>":()V
+       356: ldc           #47                 // String Tax:
+       358: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       361: aload         7
+       363: invokestatic  #38                 // Method format:(Ljava/math/BigDecimal;)Ljava/lang/String;
+       366: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       369: ldc           #25                 // String \n
+       371: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       374: invokevirtual #26                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       377: invokevirtual #27                 // Method java/io/PrintWriter.print:(Ljava/lang/String;)V
+       380: aload_2
+       381: new           #21                 // class java/lang/StringBuilder
+       384: dup
+       385: invokespecial #22                 // Method java/lang/StringBuilder."<init>":()V
+       388: ldc           #48                 // String Total:
+       390: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       393: aload         8
+       395: invokestatic  #38                 // Method format:(Ljava/math/BigDecimal;)Ljava/lang/String;
+       398: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       401: ldc           #25                 // String \n
+       403: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       406: invokevirtual #26                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       409: invokevirtual #27                 // Method java/io/PrintWriter.print:(Ljava/lang/String;)V
+       412: aload_2
+       413: invokevirtual #49                 // Method java/io/PrintWriter.flush:()V
+       416: return
+      LineNumberTable:
+        line 22: 0
+        line 24: 21
+        line 27: 42
+        line 29: 49
+        line 30: 59
+        line 31: 70
+        line 33: 73
+        line 34: 80
+        line 35: 85
+        line 36: 114
+        line 38: 117
+        line 39: 142
+        line 40: 149
+        line 41: 201
+        line 40: 215
+        line 42: 218
+        line 44: 221
+        line 45: 235
+        line 46: 247
+        line 47: 252
+        line 48: 260
+        line 49: 273
+        line 51: 285
+        line 52: 316
+        line 53: 348
+        line 54: 380
+        line 55: 412
+        line 56: 416
+      StackMapTable: number_of_entries = 6
+        frame_type = 254 /* append */
+          offset_delta = 49
+          locals = [ class java/io/BufferedReader, class java/io/PrintWriter, class java/math/BigDecimal ]
+        frame_type = 252 /* append */
+          offset_delta = 23
+          locals = [ class java/lang/String ]
+        frame_type = 252 /* append */
+          offset_delta = 43
+          locals = [ class InvoiceCalculator$OrderLine ]
+        frame_type = 250 /* chop */
+          offset_delta = 103
+        frame_type = 22 /* same */
+        frame_type = 69 /* same_locals_1_stack_item */
+          stack = [ class java/math/BigDecimal ]
+    Exceptions:
+      throws java.io.IOException
+
+  private static java.math.BigDecimal cents(java.math.BigDecimal);
+    descriptor: (Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+    flags: ACC_PRIVATE, ACC_STATIC
+    Code:
+      stack=3, locals=1, args_size=1
+         0: aload_0
+         1: iconst_2
+         2: getstatic     #50                 // Field java/math/RoundingMode.HALF_UP:Ljava/math/RoundingMode;
+         5: invokevirtual #51                 // Method java/math/BigDecimal.setScale:(ILjava/math/RoundingMode;)Ljava/math/BigDecimal;
+         8: areturn
+      LineNumberTable:
+        line 59: 0
+
+  private static java.lang.String format(java.math.BigDecimal);
+    descriptor: (Ljava/math/BigDecimal;)Ljava/lang/String;
+    flags: ACC_PRIVATE, ACC_STATIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokestatic  #16                 // Method cents:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+         4: invokevirtual #52                 // Method java/math/BigDecimal.toPlainString:()Ljava/lang/String;
+         7: areturn
+      LineNumberTable:
+        line 63: 0
+
+  static java.util.regex.Pattern access$000();
+    descriptor: ()Ljava/util/regex/Pattern;
+    flags: ACC_STATIC, ACC_SYNTHETIC
+    Code:
+      stack=1, locals=0, args_size=0
+         0: getstatic     #2                  // Field QUANTITY:Ljava/util/regex/Pattern;
+         3: areturn
+      LineNumberTable:
+        line 12: 0
+
+  static java.util.regex.Pattern access$100();
+    descriptor: ()Ljava/util/regex/Pattern;
+    flags: ACC_STATIC, ACC_SYNTHETIC
+    Code:
+      stack=1, locals=0, args_size=0
+         0: getstatic     #1                  // Field PRICE:Ljava/util/regex/Pattern;
+         3: areturn
+      LineNumberTable:
+        line 12: 0
+
+  static {};
+    descriptor: ()V
+    flags: ACC_STATIC
+    Code:
+      stack=3, locals=0, args_size=0
+         0: ldc           #53                 // String \+?[0-9]+
+         2: invokestatic  #54                 // Method java/util/regex/Pattern.compile:(Ljava/lang/String;)Ljava/util/regex/Pattern;
+         5: putstatic     #2                  // Field QUANTITY:Ljava/util/regex/Pattern;
+         8: ldc           #55                 // String \+?([0-9]+(\.[0-9]*)?|\.[0-9]+)
+        10: invokestatic  #54                 // Method java/util/regex/Pattern.compile:(Ljava/lang/String;)Ljava/util/regex/Pattern;
+        13: putstatic     #1                  // Field PRICE:Ljava/util/regex/Pattern;
+        16: new           #29                 // class java/math/BigDecimal
+        19: dup
+        20: ldc           #56                 // String 500.00
+        22: invokespecial #57                 // Method java/math/BigDecimal."<init>":(Ljava/lang/String;)V
+        25: putstatic     #40                 // Field DISCOUNT_THRESHOLD:Ljava/math/BigDecimal;
+        28: new           #29                 // class java/math/BigDecimal
+        31: dup
+        32: ldc           #58                 // String 0.10
+        34: invokespecial #57                 // Method java/math/BigDecimal."<init>":(Ljava/lang/String;)V
+        37: putstatic     #42                 // Field DISCOUNT_RATE:Ljava/math/BigDecimal;
+        40: new           #29                 // class java/math/BigDecimal
+        43: dup
+        44: ldc           #59                 // String 0.0825
+        46: invokespecial #57                 // Method java/math/BigDecimal."<init>":(Ljava/lang/String;)V
+        49: putstatic     #44                 // Field TAX_RATE:Ljava/math/BigDecimal;
+        52: return
+      LineNumberTable:
+        line 14: 0
+        line 15: 8
+        line 17: 16
+        line 18: 28
+        line 19: 40
+}
+SourceFile: "InvoiceCalculator.java"
+InnerClasses:
+     private static final #63= #62 of #60; //OrderLine=class InvoiceCalculator$OrderLine of class InvoiceCalculator

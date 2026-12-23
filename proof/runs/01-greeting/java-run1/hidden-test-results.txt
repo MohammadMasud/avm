@@ -1,0 +1,9 @@
+TEST named: PASS
+
+TEST no_args: PASS
+
+TEST two_words: PASS
+
+TEST blank: PASS
+
+TEST unicode_name: PASS

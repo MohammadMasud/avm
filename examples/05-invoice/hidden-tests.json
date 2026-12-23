@@ -1,0 +1,68 @@
+{
+  "description": "Hidden acceptance tests written by a human from the requirement. The AVM agent never sees these.",
+  "tests": [
+    {
+      "name": "small_order",
+      "args": [],
+      "stdin": "Widget;3;19.99\nGadget deluxe;1;5\n",
+      "expected_stdout": "Widget x3 @ 19.99 = 59.97\nGadget deluxe x1 @ 5.00 = 5.00\nSubtotal: 64.97\nDiscount: 0.00\nTax: 5.36\nTotal: 70.33\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "discount_threshold",
+      "args": [],
+      "stdin": "Laptop stand;10;50.00\n",
+      "expected_stdout": "Laptop stand x10 @ 50.00 = 500.00\nSubtotal: 500.00\nDiscount: 50.00\nTax: 37.13\nTotal: 487.13\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "below_threshold",
+      "args": [],
+      "stdin": "Cable;100;4.99\n",
+      "expected_stdout": "Cable x100 @ 4.99 = 499.00\nSubtotal: 499.00\nDiscount: 0.00\nTax: 41.17\nTotal: 540.17\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "half_up_tax",
+      "args": [],
+      "stdin": "Pen;2;1.00\n",
+      "expected_stdout": "Pen x2 @ 1.00 = 2.00\nSubtotal: 2.00\nDiscount: 0.00\nTax: 0.17\nTotal: 2.17\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "half_up_discount",
+      "args": [],
+      "stdin": "Desk;1;500.05\n",
+      "expected_stdout": "Desk x1 @ 500.05 = 500.05\nSubtotal: 500.05\nDiscount: 50.01\nTax: 37.13\nTotal: 487.17\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "float_trap",
+      "args": [],
+      "stdin": "Coffee;3;0.10\nTea;1;0.20\n",
+      "expected_stdout": "Coffee x3 @ 0.10 = 0.30\nTea x1 @ 0.20 = 0.20\nSubtotal: 0.50\nDiscount: 0.00\nTax: 0.04\nTotal: 0.54\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "invalid_rows",
+      "args": [],
+      "stdin": "Good item;2;10.00\nbad row\nNeg;-1;5.00\nZero qty;0;5.00\nFrac;1.5;2.00\nBad price;1;abc\nFree sample;1;0\n\nLast;1;1.10\n",
+      "expected_stdout": "Good item x2 @ 10.00 = 20.00\nInvalid line: bad row\nInvalid line: Neg;-1;5.00\nInvalid line: Zero qty;0;5.00\nInvalid line: Frac;1.5;2.00\nInvalid line: Bad price;1;abc\nFree sample x1 @ 0.00 = 0.00\nLast x1 @ 1.10 = 1.10\nSubtotal: 21.10\nDiscount: 0.00\nTax: 1.74\nTotal: 22.84\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "big_order",
+      "args": [],
+      "stdin": "Server rack;3;1299.95\nSupport plan;12;89.50\n",
+      "expected_stdout": "Server rack x3 @ 1299.95 = 3899.85\nSupport plan x12 @ 89.50 = 1074.00\nSubtotal: 4973.85\nDiscount: 497.39\nTax: 369.31\nTotal: 4845.77\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "empty",
+      "args": [],
+      "stdin": "",
+      "expected_stdout": "Subtotal: 0.00\nDiscount: 0.00\nTax: 0.00\nTotal: 0.00\n",
+      "expected_exit": 0
+    }
+  ]
+}

@@ -1,0 +1,303 @@
+```avm
+.class public PasswordPolicyChecker
+.super java/lang/Object
+
+.method public static main([Ljava/lang/String;)V
+    new java/io/InputStreamReader
+    dup
+    getstatic java/lang/System/in Ljava/io/InputStream;
+    ldc "UTF-8"
+    invokespecial java/io/InputStreamReader/<init>(Ljava/io/InputStream;Ljava/lang/String;)V
+    astore_1
+    sipush 4096
+    newarray char
+    astore_2
+    new java/lang/StringBuilder
+    dup
+    invokespecial java/lang/StringBuilder/<init>()V
+    astore_3
+ReadLoop:
+    aload_1
+    aload_2
+    invokevirtual java/io/InputStreamReader/read([C)I
+    istore 4
+    iload 4
+    iflt ReadDone
+    aload_3
+    aload_2
+    iconst_0
+    iload 4
+    invokevirtual java/lang/StringBuilder/append([CII)Ljava/lang/StringBuilder;
+    pop
+    goto ReadLoop
+ReadDone:
+    aload_3
+    invokevirtual java/lang/StringBuilder/toString()Ljava/lang/String;
+    astore 5
+    aload 5
+    invokevirtual java/lang/String/length()I
+    istore 6
+    iconst_0
+    istore 7
+    iconst_0
+    istore 8
+    iconst_3
+    newarray int
+    astore 9
+    new java/lang/StringBuilder
+    dup
+    invokespecial java/lang/StringBuilder/<init>()V
+    astore 11
+    iconst_0
+    istore 12
+Loop:
+    iload 8
+    iload 6
+    if_icmpge AfterLoop
+    aload 5
+    iload 8
+    invokevirtual java/lang/String/charAt(I)C
+    bipush 10
+    if_icmpne Next
+    aload 5
+    iload 7
+    iload 8
+    invokevirtual java/lang/String/substring(II)Ljava/lang/String;
+    aload 11
+    invokestatic PasswordPolicyChecker/handle(Ljava/lang/String;Ljava/lang/StringBuilder;)I
+    istore 12
+    aload 9
+    iload 12
+    dup2
+    iaload
+    iconst_1
+    iadd
+    iastore
+    iload 8
+    iconst_1
+    iadd
+    istore 7
+Next:
+    iinc 8 1
+    goto Loop
+AfterLoop:
+    iload 7
+    iload 6
+    if_icmpge Finish
+    aload 5
+    iload 7
+    iload 6
+    invokevirtual java/lang/String/substring(II)Ljava/lang/String;
+    aload 11
+    invokestatic PasswordPolicyChecker/handle(Ljava/lang/String;Ljava/lang/StringBuilder;)I
+    istore 12
+    aload 9
+    iload 12
+    dup2
+    iaload
+    iconst_1
+    iadd
+    iastore
+Finish:
+    aload 11
+    ldc "Summary: "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    aload 9
+    iconst_1
+    iaload
+    invokevirtual java/lang/StringBuilder/append(I)Ljava/lang/StringBuilder;
+    ldc " accepted, "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    aload 9
+    iconst_2
+    iaload
+    invokevirtual java/lang/StringBuilder/append(I)Ljava/lang/StringBuilder;
+    ldc " rejected\n"
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    pop
+    aload 11
+    invokevirtual java/lang/StringBuilder/toString()Ljava/lang/String;
+    ldc "UTF-8"
+    invokevirtual java/lang/String/getBytes(Ljava/lang/String;)[B
+    astore 13
+    getstatic java/lang/System/out Ljava/io/PrintStream;
+    aload 13
+    invokevirtual java/io/PrintStream/write([B)V
+    getstatic java/lang/System/out Ljava/io/PrintStream;
+    invokevirtual java/io/PrintStream/flush()V
+    return
+.end method
+
+; returns 0 = skipped, 1 = accepted, 2 = rejected
+.method public static handle(Ljava/lang/String;Ljava/lang/StringBuilder;)I
+    aload_0
+    invokevirtual java/lang/String/length()I
+    istore_2
+    iload_2
+    ifle NoCR
+    aload_0
+    iload_2
+    iconst_1
+    isub
+    invokevirtual java/lang/String/charAt(I)C
+    bipush 13
+    if_icmpne NoCR
+    aload_0
+    iconst_0
+    iload_2
+    iconst_1
+    isub
+    invokevirtual java/lang/String/substring(II)Ljava/lang/String;
+    astore_0
+    iinc 2 -1
+NoCR:
+    iload_2
+    ifne NotEmpty
+    iconst_0
+    ireturn
+NotEmpty:
+    aload_0
+    invokestatic PasswordPolicyChecker/reasons(Ljava/lang/String;)Ljava/lang/String;
+    astore_3
+    aload_1
+    aload_0
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    ldc ": "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    pop
+    aload_3
+    invokevirtual java/lang/String/length()I
+    ifne Rejected
+    aload_1
+    ldc "OK\n"
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    pop
+    iconst_1
+    ireturn
+Rejected:
+    aload_1
+    ldc "REJECTED ("
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    aload_3
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    ldc ")\n"
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    pop
+    iconst_2
+    ireturn
+.end method
+
+.method public static add(Ljava/lang/StringBuilder;Ljava/lang/String;)V
+    aload_0
+    invokevirtual java/lang/StringBuilder/length()I
+    ifeq NoSep
+    aload_0
+    ldc ", "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    pop
+NoSep:
+    aload_0
+    aload_1
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    pop
+    return
+.end method
+
+.method public static reasons(Ljava/lang/String;)Ljava/lang/String;
+    aload_0
+    invokevirtual java/lang/String/length()I
+    istore_1
+    iconst_0
+    istore_2
+    iconst_0
+    istore_3
+    iconst_0
+    istore 4
+    iconst_0
+    istore 5
+    iconst_0
+    istore 6
+CLoop:
+    iload 6
+    iload_1
+    if_icmpge CDone
+    aload_0
+    iload 6
+    invokevirtual java/lang/String/charAt(I)C
+    istore 7
+    iload 7
+    bipush 65
+    if_icmplt NotUp
+    iload 7
+    bipush 90
+    if_icmpgt NotUp
+    iconst_1
+    istore_2
+    goto CNext
+NotUp:
+    iload 7
+    bipush 97
+    if_icmplt NotLo
+    iload 7
+    bipush 122
+    if_icmpgt NotLo
+    iconst_1
+    istore_3
+    goto CNext
+NotLo:
+    iload 7
+    bipush 48
+    if_icmplt NotDg
+    iload 7
+    bipush 57
+    if_icmpgt NotDg
+    iconst_1
+    istore 4
+    goto CNext
+NotDg:
+    iconst_1
+    istore 5
+CNext:
+    iinc 6 1
+    goto CLoop
+CDone:
+    new java/lang/StringBuilder
+    dup
+    invokespecial java/lang/StringBuilder/<init>()V
+    astore 8
+    iload_1
+    bipush 8
+    if_icmpge LenOk
+    aload 8
+    ldc "too short"
+    invokestatic PasswordPolicyChecker/add(Ljava/lang/StringBuilder;Ljava/lang/String;)V
+LenOk:
+    iload_2
+    ifne UpOk
+    aload 8
+    ldc "no uppercase"
+    invokestatic PasswordPolicyChecker/add(Ljava/lang/StringBuilder;Ljava/lang/String;)V
+UpOk:
+    iload_3
+    ifne LoOk
+    aload 8
+    ldc "no lowercase"
+    invokestatic PasswordPolicyChecker/add(Ljava/lang/StringBuilder;Ljava/lang/String;)V
+LoOk:
+    iload 4
+    ifne DgOk
+    aload 8
+    ldc "no digit"
+    invokestatic PasswordPolicyChecker/add(Ljava/lang/StringBuilder;Ljava/lang/String;)V
+DgOk:
+    iload 5
+    ifne SyOk
+    aload 8
+    ldc "no symbol"
+    invokestatic PasswordPolicyChecker/add(Ljava/lang/StringBuilder;Ljava/lang/String;)V
+SyOk:
+    aload 8
+    invokevirtual java/lang/StringBuilder/toString()Ljava/lang/String;
+    areturn
+.end method
+```

@@ -1,0 +1,481 @@
+```avm
+.class public FifoInventoryTracker
+.super java/lang/Object
+
+.field private static out Ljava/io/PrintStream;
+.field private static stocks Ljava/util/TreeMap;
+.field private static totalProfit Ljava/math/BigDecimal;
+
+; locals: 0 args, 1 reader, 2 line
+.method public static main([Ljava/lang/String;)V
+    new java/io/PrintStream
+    dup
+    getstatic java/lang/System/out Ljava/io/PrintStream;
+    iconst_0
+    ldc "UTF-8"
+    invokespecial java/io/PrintStream/<init>(Ljava/io/OutputStream;ZLjava/lang/String;)V
+    putstatic FifoInventoryTracker/out Ljava/io/PrintStream;
+    new java/util/TreeMap
+    dup
+    invokespecial java/util/TreeMap/<init>()V
+    putstatic FifoInventoryTracker/stocks Ljava/util/TreeMap;
+    invokestatic FifoInventoryTracker/zeroMoney()Ljava/math/BigDecimal;
+    putstatic FifoInventoryTracker/totalProfit Ljava/math/BigDecimal;
+    new java/io/BufferedReader
+    dup
+    new java/io/InputStreamReader
+    dup
+    getstatic java/lang/System/in Ljava/io/InputStream;
+    ldc "UTF-8"
+    invokespecial java/io/InputStreamReader/<init>(Ljava/io/InputStream;Ljava/lang/String;)V
+    invokespecial java/io/BufferedReader/<init>(Ljava/io/Reader;)V
+    astore_1
+ReadLoop:
+    aload_1
+    invokevirtual java/io/BufferedReader/readLine()Ljava/lang/String;
+    astore_2
+    aload_2
+    ifnull EndRead
+    aload_2
+    invokestatic FifoInventoryTracker/process(Ljava/lang/String;)V
+    goto ReadLoop
+EndRead:
+    invokestatic FifoInventoryTracker/report()V
+    getstatic FifoInventoryTracker/out Ljava/io/PrintStream;
+    invokevirtual java/io/PrintStream/flush()V
+    return
+.end method
+
+.method private static zeroMoney()Ljava/math/BigDecimal;
+    lconst_0
+    iconst_2
+    invokestatic java/math/BigDecimal/valueOf(JI)Ljava/math/BigDecimal;
+    areturn
+.end method
+
+.method private static emit(Ljava/lang/String;)V
+    getstatic FifoInventoryTracker/out Ljava/io/PrintStream;
+    aload_0
+    invokevirtual java/io/PrintStream/println(Ljava/lang/String;)V
+    return
+.end method
+
+; locals: 0 line, 1 trimmed, 2 parts, 3 isBuy, 4 qty, 5 price
+.method private static process(Ljava/lang/String;)V
+    aload_0
+    invokevirtual java/lang/String/trim()Ljava/lang/String;
+    astore_1
+    aload_1
+    invokevirtual java/lang/String/length()I
+    ifne NotBlank
+    return
+NotBlank:
+    aload_1
+    ldc "\\s+"
+    invokevirtual java/lang/String/split(Ljava/lang/String;)[Ljava/lang/String;
+    astore_2
+    aload_2
+    arraylength
+    iconst_4
+    if_icmpne Invalid
+    ldc "BUY"
+    aload_2
+    iconst_0
+    aaload
+    invokevirtual java/lang/String/equals(Ljava/lang/Object;)Z
+    istore_3
+    iload_3
+    ifne KeywordOk
+    ldc "SELL"
+    aload_2
+    iconst_0
+    aaload
+    invokevirtual java/lang/String/equals(Ljava/lang/Object;)Z
+    ifeq Invalid
+KeywordOk:
+    aload_2
+    iconst_2
+    aaload
+    ldc "[0-9]+"
+    invokevirtual java/lang/String/matches(Ljava/lang/String;)Z
+    ifeq Invalid
+    aload_2
+    iconst_3
+    aaload
+    ldc "[0-9]+(\\.[0-9]{1,2})?"
+    invokevirtual java/lang/String/matches(Ljava/lang/String;)Z
+    ifeq Invalid
+    new java/math/BigInteger
+    dup
+    aload_2
+    iconst_2
+    aaload
+    invokespecial java/math/BigInteger/<init>(Ljava/lang/String;)V
+    astore 4
+    aload 4
+    invokevirtual java/math/BigInteger/signum()I
+    ifle Invalid
+    new java/math/BigDecimal
+    dup
+    aload_2
+    iconst_3
+    aaload
+    invokespecial java/math/BigDecimal/<init>(Ljava/lang/String;)V
+    iconst_2
+    invokevirtual java/math/BigDecimal/setScale(I)Ljava/math/BigDecimal;
+    astore 5
+    iload_3
+    ifeq DoSell
+    aload_2
+    iconst_1
+    aaload
+    aload 4
+    aload 5
+    invokestatic FifoInventoryTracker/buy(Ljava/lang/String;Ljava/math/BigInteger;Ljava/math/BigDecimal;)V
+    return
+DoSell:
+    aload_2
+    iconst_1
+    aaload
+    aload 4
+    aload 5
+    invokestatic FifoInventoryTracker/sell(Ljava/lang/String;Ljava/math/BigInteger;Ljava/math/BigDecimal;)V
+    return
+Invalid:
+    new java/lang/StringBuilder
+    dup
+    invokespecial java/lang/StringBuilder/<init>()V
+    ldc "INVALID "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    aload_0
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invokevirtual java/lang/StringBuilder/toString()Ljava/lang/String;
+    invokestatic FifoInventoryTracker/emit(Ljava/lang/String;)V
+    return
+.end method
+
+; price * qty
+; locals: 0 price, 1 qty
+.method private static times(Ljava/math/BigDecimal;Ljava/math/BigInteger;)Ljava/math/BigDecimal;
+    aload_0
+    new java/math/BigDecimal
+    dup
+    aload_1
+    invokespecial java/math/BigDecimal/<init>(Ljava/math/BigInteger;)V
+    invokevirtual java/math/BigDecimal/multiply(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+    areturn
+.end method
+
+; locals: 0 sku, 1 qty, 2 cost, 3 stock
+.method private static buy(Ljava/lang/String;Ljava/math/BigInteger;Ljava/math/BigDecimal;)V
+    getstatic FifoInventoryTracker/stocks Ljava/util/TreeMap;
+    aload_0
+    invokevirtual java/util/TreeMap/get(Ljava/lang/Object;)Ljava/lang/Object;
+    checkcast FifoStock
+    astore_3
+    aload_3
+    ifnonnull HaveStock
+    new FifoStock
+    dup
+    invokespecial FifoStock/<init>()V
+    astore_3
+    getstatic FifoInventoryTracker/stocks Ljava/util/TreeMap;
+    aload_0
+    aload_3
+    invokevirtual java/util/TreeMap/put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    pop
+HaveStock:
+    aload_3
+    getfield FifoStock/lots Ljava/util/LinkedList;
+    new FifoLot
+    dup
+    aload_1
+    aload_2
+    invokespecial FifoLot/<init>(Ljava/math/BigInteger;Ljava/math/BigDecimal;)V
+    invokevirtual java/util/LinkedList/addLast(Ljava/lang/Object;)V
+    aload_3
+    aload_3
+    getfield FifoStock/units Ljava/math/BigInteger;
+    aload_1
+    invokevirtual java/math/BigInteger/add(Ljava/math/BigInteger;)Ljava/math/BigInteger;
+    putfield FifoStock/units Ljava/math/BigInteger;
+    aload_3
+    aload_3
+    getfield FifoStock/value Ljava/math/BigDecimal;
+    aload_2
+    aload_1
+    invokestatic FifoInventoryTracker/times(Ljava/math/BigDecimal;Ljava/math/BigInteger;)Ljava/math/BigDecimal;
+    invokevirtual java/math/BigDecimal/add(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+    putfield FifoStock/value Ljava/math/BigDecimal;
+    new java/lang/StringBuilder
+    dup
+    invokespecial java/lang/StringBuilder/<init>()V
+    ldc "BOUGHT "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    aload_0
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    ldc " "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    aload_1
+    invokevirtual java/math/BigInteger/toString()Ljava/lang/String;
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    ldc " @ "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    aload_2
+    invokevirtual java/math/BigDecimal/toPlainString()Ljava/lang/String;
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invokevirtual java/lang/StringBuilder/toString()Ljava/lang/String;
+    invokestatic FifoInventoryTracker/emit(Ljava/lang/String;)V
+    return
+.end method
+
+; locals: 0 sku, 1 qty, 2 price, 3 stock, 4 available, 5 cost, 6 revenue, 7 profit
+.method private static sell(Ljava/lang/String;Ljava/math/BigInteger;Ljava/math/BigDecimal;)V
+    getstatic java/math/BigInteger/ZERO Ljava/math/BigInteger;
+    astore 4
+    getstatic FifoInventoryTracker/stocks Ljava/util/TreeMap;
+    aload_0
+    invokevirtual java/util/TreeMap/get(Ljava/lang/Object;)Ljava/lang/Object;
+    checkcast FifoStock
+    astore_3
+    aload_3
+    ifnull Reject
+    aload_3
+    getfield FifoStock/units Ljava/math/BigInteger;
+    astore 4
+    aload 4
+    aload_1
+    invokevirtual java/math/BigInteger/compareTo(Ljava/math/BigInteger;)I
+    iflt Reject
+    aload_3
+    aload_1
+    invokestatic FifoInventoryTracker/consume(LFifoStock;Ljava/math/BigInteger;)Ljava/math/BigDecimal;
+    astore 5
+    aload_2
+    aload_1
+    invokestatic FifoInventoryTracker/times(Ljava/math/BigDecimal;Ljava/math/BigInteger;)Ljava/math/BigDecimal;
+    astore 6
+    aload 6
+    aload 5
+    invokevirtual java/math/BigDecimal/subtract(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+    astore 7
+    getstatic FifoInventoryTracker/totalProfit Ljava/math/BigDecimal;
+    aload 7
+    invokevirtual java/math/BigDecimal/add(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+    putstatic FifoInventoryTracker/totalProfit Ljava/math/BigDecimal;
+    new java/lang/StringBuilder
+    dup
+    invokespecial java/lang/StringBuilder/<init>()V
+    ldc "SOLD "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    aload_0
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    ldc " "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    aload_1
+    invokevirtual java/math/BigInteger/toString()Ljava/lang/String;
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    ldc " revenue="
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    aload 6
+    invokevirtual java/math/BigDecimal/toPlainString()Ljava/lang/String;
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    ldc " cost="
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    aload 5
+    invokevirtual java/math/BigDecimal/toPlainString()Ljava/lang/String;
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    ldc " profit="
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    aload 7
+    invokevirtual java/math/BigDecimal/toPlainString()Ljava/lang/String;
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invokevirtual java/lang/StringBuilder/toString()Ljava/lang/String;
+    invokestatic FifoInventoryTracker/emit(Ljava/lang/String;)V
+    return
+Reject:
+    new java/lang/StringBuilder
+    dup
+    invokespecial java/lang/StringBuilder/<init>()V
+    ldc "REJECTED "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    aload_0
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    ldc ": only "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    aload 4
+    invokevirtual java/math/BigInteger/toString()Ljava/lang/String;
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    ldc " in stock"
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invokevirtual java/lang/StringBuilder/toString()Ljava/lang/String;
+    invokestatic FifoInventoryTracker/emit(Ljava/lang/String;)V
+    return
+.end method
+
+; Removes qty units from the oldest lots and returns their cost.
+; locals: 0 stock, 1 qty, 2 remaining, 3 cost, 4 lot, 5 take
+.method private static consume(LFifoStock;Ljava/math/BigInteger;)Ljava/math/BigDecimal;
+    aload_1
+    astore_2
+    invokestatic FifoInventoryTracker/zeroMoney()Ljava/math/BigDecimal;
+    astore_3
+LotLoop:
+    aload_2
+    invokevirtual java/math/BigInteger/signum()I
+    ifle LotsDone
+    aload_0
+    getfield FifoStock/lots Ljava/util/LinkedList;
+    invokevirtual java/util/LinkedList/getFirst()Ljava/lang/Object;
+    checkcast FifoLot
+    astore 4
+    aload 4
+    getfield FifoLot/qty Ljava/math/BigInteger;
+    aload_2
+    invokevirtual java/math/BigInteger/min(Ljava/math/BigInteger;)Ljava/math/BigInteger;
+    astore 5
+    aload_3
+    aload 4
+    getfield FifoLot/cost Ljava/math/BigDecimal;
+    aload 5
+    invokestatic FifoInventoryTracker/times(Ljava/math/BigDecimal;Ljava/math/BigInteger;)Ljava/math/BigDecimal;
+    invokevirtual java/math/BigDecimal/add(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+    astore_3
+    aload 4
+    aload 4
+    getfield FifoLot/qty Ljava/math/BigInteger;
+    aload 5
+    invokevirtual java/math/BigInteger/subtract(Ljava/math/BigInteger;)Ljava/math/BigInteger;
+    putfield FifoLot/qty Ljava/math/BigInteger;
+    aload_2
+    aload 5
+    invokevirtual java/math/BigInteger/subtract(Ljava/math/BigInteger;)Ljava/math/BigInteger;
+    astore_2
+    aload 4
+    getfield FifoLot/qty Ljava/math/BigInteger;
+    invokevirtual java/math/BigInteger/signum()I
+    ifne LotLoop
+    aload_0
+    getfield FifoStock/lots Ljava/util/LinkedList;
+    invokevirtual java/util/LinkedList/removeFirst()Ljava/lang/Object;
+    pop
+    goto LotLoop
+LotsDone:
+    aload_0
+    aload_0
+    getfield FifoStock/units Ljava/math/BigInteger;
+    aload_1
+    invokevirtual java/math/BigInteger/subtract(Ljava/math/BigInteger;)Ljava/math/BigInteger;
+    putfield FifoStock/units Ljava/math/BigInteger;
+    aload_0
+    aload_0
+    getfield FifoStock/value Ljava/math/BigDecimal;
+    aload_3
+    invokevirtual java/math/BigDecimal/subtract(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+    putfield FifoStock/value Ljava/math/BigDecimal;
+    aload_3
+    areturn
+.end method
+
+; locals: 0 iterator, 1 entry, 2 stock
+.method private static report()V
+    ldc "INVENTORY"
+    invokestatic FifoInventoryTracker/emit(Ljava/lang/String;)V
+    getstatic FifoInventoryTracker/stocks Ljava/util/TreeMap;
+    invokevirtual java/util/TreeMap/entrySet()Ljava/util/Set;
+    invokeinterface java/util/Set/iterator()Ljava/util/Iterator;
+    astore_0
+SkuLoop:
+    aload_0
+    invokeinterface java/util/Iterator/hasNext()Z
+    ifeq SkusDone
+    aload_0
+    invokeinterface java/util/Iterator/next()Ljava/lang/Object;
+    checkcast java/util/Map$Entry
+    astore_1
+    aload_1
+    invokeinterface java/util/Map$Entry/getValue()Ljava/lang/Object;
+    checkcast FifoStock
+    astore_2
+    new java/lang/StringBuilder
+    dup
+    invokespecial java/lang/StringBuilder/<init>()V
+    aload_1
+    invokeinterface java/util/Map$Entry/getKey()Ljava/lang/Object;
+    checkcast java/lang/String
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    ldc ": "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    aload_2
+    getfield FifoStock/units Ljava/math/BigInteger;
+    invokevirtual java/math/BigInteger/toString()Ljava/lang/String;
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    ldc " units, value "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    aload_2
+    getfield FifoStock/value Ljava/math/BigDecimal;
+    invokevirtual java/math/BigDecimal/toPlainString()Ljava/lang/String;
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invokevirtual java/lang/StringBuilder/toString()Ljava/lang/String;
+    invokestatic FifoInventoryTracker/emit(Ljava/lang/String;)V
+    goto SkuLoop
+SkusDone:
+    new java/lang/StringBuilder
+    dup
+    invokespecial java/lang/StringBuilder/<init>()V
+    ldc "TOTAL PROFIT: "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    getstatic FifoInventoryTracker/totalProfit Ljava/math/BigDecimal;
+    invokevirtual java/math/BigDecimal/toPlainString()Ljava/lang/String;
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invokevirtual java/lang/StringBuilder/toString()Ljava/lang/String;
+    invokestatic FifoInventoryTracker/emit(Ljava/lang/String;)V
+    return
+.end method
+
+; All stock held for one SKU
+.class public FifoStock
+.super java/lang/Object
+
+.field public lots Ljava/util/LinkedList;
+.field public units Ljava/math/BigInteger;
+.field public value Ljava/math/BigDecimal;
+
+.method public <init>()V
+    aload_0
+    invokespecial java/lang/Object/<init>()V
+    aload_0
+    new java/util/LinkedList
+    dup
+    invokespecial java/util/LinkedList/<init>()V
+    putfield FifoStock/lots Ljava/util/LinkedList;
+    aload_0
+    getstatic java/math/BigInteger/ZERO Ljava/math/BigInteger;
+    putfield FifoStock/units Ljava/math/BigInteger;
+    aload_0
+    lconst_0
+    iconst_2
+    invokestatic java/math/BigDecimal/valueOf(JI)Ljava/math/BigDecimal;
+    putfield FifoStock/value Ljava/math/BigDecimal;
+    return
+.end method
+
+; One purchased lot
+.class public FifoLot
+.super java/lang/Object
+
+.field public qty Ljava/math/BigInteger;
+.field public cost Ljava/math/BigDecimal;
+
+.method public <init>(Ljava/math/BigInteger;Ljava/math/BigDecimal;)V
+    aload_0
+    invokespecial java/lang/Object/<init>()V
+    aload_0
+    aload_1
+    putfield FifoLot/qty Ljava/math/BigInteger;
+    aload_0
+    aload_2
+    putfield FifoLot/cost Ljava/math/BigDecimal;
+    return
+.end method
+```

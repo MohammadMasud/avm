@@ -1,0 +1,61 @@
+```json
+{
+  "main_class": "BankLedger",
+  "summary": "Reads banking commands from standard input, applies them to an in-memory ledger using exact decimal arithmetic, prints a result or error line for each command, and then prints the final balances sorted by account name.",
+  "io_contract": "No command-line arguments are used. Standard input holds zero or more lines, each containing one command. A trailing '\\r' is removed from each line. A line that is then empty is ignored and prints nothing. Otherwise the line is split on single spaces into words. The first word must exactly match (case-sensitive) one of OPEN, DEPOSIT, WITHDRAW, TRANSFER or BALANCE. The required word counts are OPEN 3, DEPOSIT 3, WITHDRAW 3, TRANSFER 4 and BALANCE 2. Any other first word or word count prints 'Error: invalid command'. Doubled spaces produce empty words and are treated as a wrong word count. Rules are checked in this order: (1) invalid command; (2) OPEN of an existing account prints 'Error: account <account> already exists', and any other command naming a missing account prints 'Error: unknown account <account>', with TRANSFER checking <from> before <to>; (3) an amount that is not a valid number or is not greater than zero prints 'Error: amount must be positive'; (4) a WITHDRAW or TRANSFER above the source balance prints 'Error: insufficient funds in <account>'. A failed command has no effect. Success messages are: 'Opened <account> with <amount>', 'Deposited <amount> to <account>. Balance: <balance>', 'Withdrew <amount> from <account>. Balance: <balance>', 'Transferred <amount> from <from> to <to>' and '<account>: <balance>'. Every amount and balance is printed with exactly two decimals, a '.' separator, no thousands separators and no sign. Arithmetic is exact (for example, BigDecimal or integer cents). After all input is processed, the program prints '--- Final balances ---' and then one line '<account>: <balance>' per account, sorted by ordinal, case-sensitive string comparison (uppercase before lowercase). Every output line ends with '\\n'. The exit code is always 0.",
+  "assumptions": [
+    "A valid amount matches the pattern digits, optionally followed by '.' and one or two digits (regex ^[0-9]+(\\.[0-9]{1,2})?$). Anything else, including negative numbers, more than two decimals, '5.', '.5', signs, exponents and non-numeric text, prints 'Error: amount must be positive'. A valid amount equal to zero also prints this error.",
+    "The OPEN initial deposit must also be greater than zero, so 'OPEN x 0' fails and does not create the account.",
+    "Amounts are echoed in normalized form with two decimals, so '100' prints as '100.00' and '0.1' prints as '0.10'.",
+    "Command words are case-sensitive and must be uppercase. Account names are any non-empty word and are case-sensitive, so 'Bob' and 'bob' are different accounts.",
+    "Only a completely empty line (after removing a trailing carriage return) is ignored. Lines with leading, trailing or doubled spaces produce empty words and print 'Error: invalid command'.",
+    "Withdrawing or transferring exactly the full balance is allowed and leaves 0.00.",
+    "TRANSFER from an account to itself is allowed if it passes all rules and leaves the balance unchanged. This is not covered by the tests.",
+    "Error messages go to standard output, and the exit code is 0 even when errors occur."
+  ],
+  "tests": [
+    {
+      "name": "basic_flow",
+      "args": [],
+      "stdin": "OPEN alice 100\nDEPOSIT alice 50.25\nWITHDRAW alice 20.10\nOPEN bob 10\nTRANSFER alice bob 30.15\nBALANCE alice\nBALANCE bob\n",
+      "expected_stdout": "Opened alice with 100.00\nDeposited 50.25 to alice. Balance: 150.25\nWithdrew 20.10 from alice. Balance: 130.15\nOpened bob with 10.00\nTransferred 30.15 from alice to bob\nalice: 100.00\nbob: 40.15\n--- Final balances ---\nalice: 100.00\nbob: 40.15\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "exact_decimal_arithmetic",
+      "args": [],
+      "stdin": "OPEN acc 0.10\nDEPOSIT acc 0.20\nDEPOSIT acc 0.1\nWITHDRAW acc 0.3\nWITHDRAW acc 0.10\n",
+      "expected_stdout": "Opened acc with 0.10\nDeposited 0.20 to acc. Balance: 0.30\nDeposited 0.10 to acc. Balance: 0.40\nWithdrew 0.30 from acc. Balance: 0.10\nWithdrew 0.10 from acc. Balance: 0.00\n--- Final balances ---\nacc: 0.00\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "error_rules_in_order",
+      "args": [],
+      "stdin": "FOO x\nDEPOSIT alice\nOPEN alice 50\nOPEN alice 10\nOPEN alice abc\nDEPOSIT bob 10\nDEPOSIT alice 0\nDEPOSIT alice -5\nWITHDRAW alice abc\nWITHDRAW alice 50.01\nTRANSFER bob carol 5\nTRANSFER alice carol 5\nWITHDRAW alice 50\n",
+      "expected_stdout": "Error: invalid command\nError: invalid command\nOpened alice with 50.00\nError: account alice already exists\nError: account alice already exists\nError: unknown account bob\nError: amount must be positive\nError: amount must be positive\nError: amount must be positive\nError: insufficient funds in alice\nError: unknown account bob\nError: unknown account carol\nWithdrew 50.00 from alice. Balance: 0.00\n--- Final balances ---\nalice: 0.00\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "empty_input_prints_header_only",
+      "args": [],
+      "stdin": "",
+      "expected_stdout": "--- Final balances ---\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "case_sensitive_sorting_and_blank_lines",
+      "args": [],
+      "stdin": "OPEN bob 1\n\nOPEN Zed 2\nOPEN alice 3\n\nOPEN Bob 4\n",
+      "expected_stdout": "Opened bob with 1.00\nOpened Zed with 2.00\nOpened alice with 3.00\nOpened Bob with 4.00\n--- Final balances ---\nBob: 4.00\nZed: 2.00\nalice: 3.00\nbob: 1.00\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "transfer_failures_have_no_effect",
+      "args": [],
+      "stdin": "OPEN a 10\nOPEN b 0\nTRANSFER a b 5\nOPEN b 5\nTRANSFER a b 10.01\nTRANSFER b a 5\nBALANCE b\nBALANCE c\nBALANCE a extra\n",
+      "expected_stdout": "Opened a with 10.00\nError: amount must be positive\nError: unknown account b\nOpened b with 5.00\nError: insufficient funds in a\nTransferred 5.00 from b to a\nb: 0.00\nError: unknown account c\nError: invalid command\n--- Final balances ---\na: 15.00\nb: 0.00\n",
+      "expected_exit": 0
+    }
+  ]
+}
+```

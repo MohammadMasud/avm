@@ -1,0 +1,47 @@
+{
+  "description": "Hidden acceptance tests written by a human from the requirement. The AVM agent never sees these.",
+  "tests": [
+    {
+      "name": "happy_path",
+      "args": [],
+      "stdin": "OPEN alice 100\nOPEN bob 50.5\nDEPOSIT alice 25.25\nWITHDRAW bob 10\nTRANSFER alice bob 40.75\nBALANCE alice\nBALANCE bob\n",
+      "expected_stdout": "Opened alice with 100.00\nOpened bob with 50.50\nDeposited 25.25 to alice. Balance: 125.25\nWithdrew 10.00 from bob. Balance: 40.50\nTransferred 40.75 from alice to bob\nalice: 84.50\nbob: 81.25\n--- Final balances ---\nalice: 84.50\nbob: 81.25\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "errors",
+      "args": [],
+      "stdin": "OPEN alice 10\nOPEN alice 5\nWITHDRAW alice 10.01\nWITHDRAW carol 1\nDEPOSIT alice -5\nDEPOSIT alice abc\nDEPOSIT alice 0\nFLY alice\nBALANCE\nTRANSFER alice dave 1\nTRANSFER erin alice 1\nTRANSFER alice alice 20\n",
+      "expected_stdout": "Opened alice with 10.00\nError: account alice already exists\nError: insufficient funds in alice\nError: unknown account carol\nError: amount must be positive\nError: amount must be positive\nError: amount must be positive\nError: invalid command\nError: invalid command\nError: unknown account dave\nError: unknown account erin\nError: insufficient funds in alice\n--- Final balances ---\nalice: 10.00\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "exact_cents",
+      "args": [],
+      "stdin": "OPEN x 0.10\nDEPOSIT x 0.20\nWITHDRAW x 0.30\nDEPOSIT x 0.07\n",
+      "expected_stdout": "Opened x with 0.10\nDeposited 0.20 to x. Balance: 0.30\nWithdrew 0.30 from x. Balance: 0.00\nDeposited 0.07 to x. Balance: 0.07\n--- Final balances ---\nx: 0.07\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "sorted_final",
+      "args": [],
+      "stdin": "OPEN zed 1\nOPEN Bob 2\nOPEN amy 3\n\nOPEN bob 4\n",
+      "expected_stdout": "Opened zed with 1.00\nOpened Bob with 2.00\nOpened amy with 3.00\nOpened bob with 4.00\n--- Final balances ---\nBob: 2.00\namy: 3.00\nbob: 4.00\nzed: 1.00\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "no_accounts",
+      "args": [],
+      "stdin": "",
+      "expected_stdout": "--- Final balances ---\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "big_numbers",
+      "args": [],
+      "stdin": "OPEN corp 99999999.99\nDEPOSIT corp 0.01\nWITHDRAW corp 100000000\n",
+      "expected_stdout": "Opened corp with 99999999.99\nDeposited 0.01 to corp. Balance: 100000000.00\nWithdrew 100000000.00 from corp. Balance: 0.00\n--- Final balances ---\ncorp: 0.00\n",
+      "expected_exit": 0
+    }
+  ]
+}

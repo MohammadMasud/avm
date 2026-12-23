@@ -1,0 +1,399 @@
+Classfile proof/runs/02-shipping-cost/asm-run2/classes/ParcelShippingCost.class
+  Last modified Dec 22, 2026; size 1956 bytes
+  MD5 checksum dd15a1945dcb89e75200ec834134c222
+  Compiled from "ParcelShippingCost.avm"
+public class ParcelShippingCost
+  minor version: 0
+  major version: 49
+  flags: ACC_PUBLIC, ACC_SUPER
+Constant pool:
+    #1 = Utf8               ParcelShippingCost
+    #2 = Class              #1            // ParcelShippingCost
+    #3 = Utf8               java/lang/Object
+    #4 = Class              #3            // java/lang/Object
+    #5 = Utf8               <init>
+    #6 = Utf8               ()V
+    #7 = NameAndType        #5:#6         // "<init>":()V
+    #8 = Methodref          #4.#7         // java/lang/Object."<init>":()V
+    #9 = Utf8               LineNumberTable
+   #10 = Utf8               Code
+   #11 = Utf8               java/lang/System
+   #12 = Class              #11           // java/lang/System
+   #13 = Utf8               out
+   #14 = Utf8               Ljava/io/PrintStream;
+   #15 = NameAndType        #13:#14       // out:Ljava/io/PrintStream;
+   #16 = Fieldref           #12.#15       // java/lang/System.out:Ljava/io/PrintStream;
+   #17 = Utf8               java/io/PrintStream
+   #18 = Class              #17           // java/io/PrintStream
+   #19 = Utf8               println
+   #20 = Utf8               (Ljava/lang/String;)V
+   #21 = NameAndType        #19:#20       // println:(Ljava/lang/String;)V
+   #22 = Methodref          #18.#21       // java/io/PrintStream.println:(Ljava/lang/String;)V
+   #23 = Utf8               flush
+   #24 = NameAndType        #23:#6        // flush:()V
+   #25 = Methodref          #18.#24       // java/io/PrintStream.flush:()V
+   #26 = Utf8               exit
+   #27 = Utf8               (I)V
+   #28 = NameAndType        #26:#27       // exit:(I)V
+   #29 = Methodref          #12.#28       // java/lang/System.exit:(I)V
+   #30 = Utf8               fail
+   #31 = Utf8               ERROR: usage: <weight> <zone>
+   #32 = String             #31           // ERROR: usage: <weight> <zone>
+   #33 = NameAndType        #30:#20       // fail:(Ljava/lang/String;)V
+   #34 = Methodref          #2.#33        // ParcelShippingCost.fail:(Ljava/lang/String;)V
+   #35 = Utf8               java/lang/Double
+   #36 = Class              #35           // java/lang/Double
+   #37 = Utf8               parseDouble
+   #38 = Utf8               (Ljava/lang/String;)D
+   #39 = NameAndType        #37:#38       // parseDouble:(Ljava/lang/String;)D
+   #40 = Methodref          #36.#39       // java/lang/Double.parseDouble:(Ljava/lang/String;)D
+   #41 = Utf8               ERROR: invalid weight
+   #42 = String             #41           // ERROR: invalid weight
+   #43 = Utf8               isNaN
+   #44 = Utf8               (D)Z
+   #45 = NameAndType        #43:#44       // isNaN:(D)Z
+   #46 = Methodref          #36.#45       // java/lang/Double.isNaN:(D)Z
+   #47 = Utf8               isInfinite
+   #48 = NameAndType        #47:#44       // isInfinite:(D)Z
+   #49 = Methodref          #36.#48       // java/lang/Double.isInfinite:(D)Z
+   #50 = Double             30.0d
+   #52 = Utf8               ERROR: parcel too heavy (max 30 kg)
+   #53 = String             #52           // ERROR: parcel too heavy (max 30 kg)
+   #54 = Utf8               A
+   #55 = String             #54           // A
+   #56 = Utf8               java/lang/String
+   #57 = Class              #56           // java/lang/String
+   #58 = Utf8               equalsIgnoreCase
+   #59 = Utf8               (Ljava/lang/String;)Z
+   #60 = NameAndType        #58:#59       // equalsIgnoreCase:(Ljava/lang/String;)Z
+   #61 = Methodref          #57.#60       // java/lang/String.equalsIgnoreCase:(Ljava/lang/String;)Z
+   #62 = Utf8               B
+   #63 = String             #62           // B
+   #64 = Utf8               C
+   #65 = String             #64           // C
+   #66 = Utf8               java/lang/StringBuilder
+   #67 = Class              #66           // java/lang/StringBuilder
+   #68 = Methodref          #67.#7        // java/lang/StringBuilder."<init>":()V
+   #69 = Utf8               ERROR: unknown zone
+   #70 = String             #69           // ERROR: unknown zone
+   #71 = Utf8               append
+   #72 = Utf8               (Ljava/lang/String;)Ljava/lang/StringBuilder;
+   #73 = NameAndType        #71:#72       // append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+   #74 = Methodref          #67.#73       // java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+   #75 = Utf8               toString
+   #76 = Utf8               ()Ljava/lang/String;
+   #77 = NameAndType        #75:#76       // toString:()Ljava/lang/String;
+   #78 = Methodref          #67.#77       // java/lang/StringBuilder.toString:()Ljava/lang/String;
+   #79 = Utf8               java/lang/Math
+   #80 = Class              #79           // java/lang/Math
+   #81 = Utf8               ceil
+   #82 = Utf8               (D)D
+   #83 = NameAndType        #81:#82       // ceil:(D)D
+   #84 = Methodref          #80.#83       // java/lang/Math.ceil:(D)D
+   #85 = Utf8               Shipping cost: $
+   #86 = String             #85           // Shipping cost: $
+   #87 = Utf8               (I)Ljava/lang/StringBuilder;
+   #88 = NameAndType        #71:#87       // append:(I)Ljava/lang/StringBuilder;
+   #89 = Methodref          #67.#88       // java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+   #90 = Utf8               .
+   #91 = String             #90           // .
+   #92 = Utf8               0
+   #93 = String             #92           // 0
+   #94 = Utf8               java/lang/NumberFormatException
+   #95 = Class              #94           // java/lang/NumberFormatException
+   #96 = Utf8               main
+   #97 = Utf8               ([Ljava/lang/String;)V
+   #98 = Utf8               ParcelShippingCost.avm
+   #99 = Utf8               SourceFile
+{
+  public ParcelShippingCost();
+    descriptor: ()V
+    flags: ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #8                  // Method java/lang/Object."<init>":()V
+         4: return
+      LineNumberTable:
+        line 1: 0
+
+  private static void fail(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+    flags: ACC_PRIVATE, ACC_STATIC
+    Code:
+      stack=2, locals=1, args_size=1
+         0: getstatic     #16                 // Field java/lang/System.out:Ljava/io/PrintStream;
+         3: aload_0
+         4: invokevirtual #22                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+         7: getstatic     #16                 // Field java/lang/System.out:Ljava/io/PrintStream;
+        10: invokevirtual #25                 // Method java/io/PrintStream.flush:()V
+        13: iconst_1
+        14: invokestatic  #29                 // Method java/lang/System.exit:(I)V
+        17: return
+      LineNumberTable:
+        line 5: 0
+        line 6: 3
+        line 7: 4
+        line 8: 7
+        line 9: 10
+        line 10: 13
+        line 11: 14
+        line 12: 17
+
+  public static void main(java.lang.String[]);
+    descriptor: ([Ljava/lang/String;)V
+    flags: ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=4, locals=9, args_size=1
+         0: aload_0
+         1: arraylength
+         2: iconst_2
+         3: if_icmpeq     12
+         6: ldc           #32                 // String ERROR: usage: <weight> <zone>
+         8: invokestatic  #34                 // Method fail:(Ljava/lang/String;)V
+        11: return
+        12: aload_0
+        13: iconst_0
+        14: aaload
+        15: invokestatic  #40                 // Method java/lang/Double.parseDouble:(Ljava/lang/String;)D
+        18: dstore_1
+        19: goto          29
+        22: pop
+        23: ldc           #42                 // String ERROR: invalid weight
+        25: invokestatic  #34                 // Method fail:(Ljava/lang/String;)V
+        28: return
+        29: dload_1
+        30: invokestatic  #46                 // Method java/lang/Double.isNaN:(D)Z
+        33: ifne          49
+        36: dload_1
+        37: invokestatic  #49                 // Method java/lang/Double.isInfinite:(D)Z
+        40: ifne          49
+        43: dload_1
+        44: dconst_0
+        45: dcmpl
+        46: ifgt          55
+        49: ldc           #42                 // String ERROR: invalid weight
+        51: invokestatic  #34                 // Method fail:(Ljava/lang/String;)V
+        54: return
+        55: dload_1
+        56: ldc2_w        #50                 // double 30.0d
+        59: dcmpg
+        60: ifle          69
+        63: ldc           #53                 // String ERROR: parcel too heavy (max 30 kg)
+        65: invokestatic  #34                 // Method fail:(Ljava/lang/String;)V
+        68: return
+        69: aload_0
+        70: iconst_1
+        71: aaload
+        72: astore_3
+        73: aload_3
+        74: ldc           #55                 // String A
+        76: invokevirtual #61                 // Method java/lang/String.equalsIgnoreCase:(Ljava/lang/String;)Z
+        79: ifeq          95
+        82: sipush        500
+        85: istore        4
+        87: sipush        150
+        90: istore        5
+        92: goto          162
+        95: aload_3
+        96: ldc           #63                 // String B
+        98: invokevirtual #61                 // Method java/lang/String.equalsIgnoreCase:(Ljava/lang/String;)Z
+       101: ifeq          117
+       104: sipush        800
+       107: istore        4
+       109: sipush        225
+       112: istore        5
+       114: goto          162
+       117: aload_3
+       118: ldc           #65                 // String C
+       120: invokevirtual #61                 // Method java/lang/String.equalsIgnoreCase:(Ljava/lang/String;)Z
+       123: ifeq          139
+       126: sipush        1200
+       129: istore        4
+       131: sipush        300
+       134: istore        5
+       136: goto          162
+       139: new           #67                 // class java/lang/StringBuilder
+       142: dup
+       143: invokespecial #68                 // Method java/lang/StringBuilder."<init>":()V
+       146: ldc           #70                 // String ERROR: unknown zone
+       148: invokevirtual #74                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       151: aload_3
+       152: invokevirtual #74                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       155: invokevirtual #78                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       158: invokestatic  #34                 // Method fail:(Ljava/lang/String;)V
+       161: return
+       162: dload_1
+       163: invokestatic  #84                 // Method java/lang/Math.ceil:(D)D
+       166: d2i
+       167: istore        6
+       169: iload         6
+       171: iconst_1
+       172: if_icmpge     178
+       175: iconst_1
+       176: istore        6
+       178: iload         4
+       180: iload         6
+       182: iconst_1
+       183: isub
+       184: iload         5
+       186: imul
+       187: iadd
+       188: istore        7
+       190: new           #67                 // class java/lang/StringBuilder
+       193: dup
+       194: invokespecial #68                 // Method java/lang/StringBuilder."<init>":()V
+       197: ldc           #86                 // String Shipping cost: $
+       199: invokevirtual #74                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       202: iload         7
+       204: bipush        100
+       206: idiv
+       207: invokevirtual #89                 // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+       210: ldc           #91                 // String .
+       212: invokevirtual #74                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       215: iload         7
+       217: bipush        100
+       219: irem
+       220: bipush        10
+       222: if_icmpge     230
+       225: ldc           #93                 // String 0
+       227: invokevirtual #74                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       230: iload         7
+       232: bipush        100
+       234: irem
+       235: invokevirtual #89                 // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+       238: invokevirtual #78                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       241: astore        8
+       243: getstatic     #16                 // Field java/lang/System.out:Ljava/io/PrintStream;
+       246: aload         8
+       248: invokevirtual #22                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+       251: return
+      Exception table:
+         from    to  target type
+            12    19    22   Class java/lang/NumberFormatException
+      LineNumberTable:
+        line 18: 0
+        line 19: 1
+        line 20: 2
+        line 21: 3
+        line 22: 6
+        line 23: 8
+        line 24: 11
+        line 27: 12
+        line 28: 13
+        line 29: 14
+        line 30: 15
+        line 31: 18
+        line 33: 19
+        line 35: 22
+        line 36: 23
+        line 37: 25
+        line 38: 28
+        line 40: 29
+        line 41: 30
+        line 42: 33
+        line 43: 36
+        line 44: 37
+        line 45: 40
+        line 46: 43
+        line 47: 44
+        line 48: 45
+        line 49: 46
+        line 51: 49
+        line 52: 51
+        line 53: 54
+        line 55: 55
+        line 56: 56
+        line 57: 59
+        line 58: 60
+        line 59: 63
+        line 60: 65
+        line 61: 68
+        line 63: 69
+        line 64: 70
+        line 65: 71
+        line 66: 72
+        line 67: 73
+        line 68: 74
+        line 69: 76
+        line 70: 79
+        line 71: 82
+        line 72: 85
+        line 73: 87
+        line 74: 90
+        line 75: 92
+        line 77: 95
+        line 78: 96
+        line 79: 98
+        line 80: 101
+        line 81: 104
+        line 82: 107
+        line 83: 109
+        line 84: 112
+        line 85: 114
+        line 87: 117
+        line 88: 118
+        line 89: 120
+        line 90: 123
+        line 91: 126
+        line 92: 129
+        line 93: 131
+        line 94: 134
+        line 95: 136
+        line 97: 139
+        line 98: 142
+        line 99: 143
+        line 100: 146
+        line 101: 148
+        line 102: 151
+        line 103: 152
+        line 104: 155
+        line 105: 158
+        line 106: 161
+        line 108: 162
+        line 109: 163
+        line 110: 166
+        line 111: 167
+        line 112: 169
+        line 113: 171
+        line 114: 172
+        line 115: 175
+        line 116: 176
+        line 118: 178
+        line 119: 180
+        line 120: 182
+        line 121: 183
+        line 122: 184
+        line 123: 186
+        line 124: 187
+        line 125: 188
+        line 126: 190
+        line 127: 193
+        line 128: 194
+        line 129: 197
+        line 130: 199
+        line 131: 202
+        line 132: 204
+        line 133: 206
+        line 134: 207
+        line 135: 210
+        line 136: 212
+        line 137: 215
+        line 138: 217
+        line 139: 219
+        line 140: 220
+        line 141: 222
+        line 142: 225
+        line 143: 227
+        line 145: 230
+        line 146: 232
+        line 147: 234
+        line 148: 235
+        line 149: 238
+        line 150: 241
+        line 151: 243
+        line 152: 246
+        line 153: 248
+        line 154: 251
+}
+SourceFile: "ParcelShippingCost.avm"

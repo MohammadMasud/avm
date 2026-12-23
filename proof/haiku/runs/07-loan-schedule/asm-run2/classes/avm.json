@@ -1,0 +1,48 @@
+{
+  "avm": "0.1.0",
+  "name": "07-loan-schedule",
+  "main_class": "LoanAmortization",
+  "run": "java -cp proof/haiku/runs/07-loan-schedule/asm-run2/classes LoanAmortization",
+  "via": "direct bytecode (AVM-ASM)",
+  "requirement_sha256": "397789517e593a09c896761e0ac2b6fa2fa485d5609f7632916ebc326b3ca150",
+  "summary": "A command-line Java program that takes principal, annual rate in percent, and number of monthly payments, and prints a CSV repayment schedule with total interest and total paid, or an error for invalid input.",
+  "io_contract": "Arguments: exactly three: principal (decimal > 0), annual rate in percent (decimal >= 0), months (whole number 1..600). No stdin is read.\nSuccess (exit 0): stdout is the header line 'Month,Payment,Interest,Principal,Balance', then one line per month '<m>,<payment>,<interest>,<principal part>,<balance>', then 'Total interest: <x>' and 'Total paid: <y>'. Every money value has exactly two decimals. Each line ends with a newline.\nInvalid input (wrong argument count, non-numeric value, principal <= 0, negative rate, months outside 1..600, months not a whole number): stdout is 'ERROR: invalid input' followed by a newline, exit status 1.",
+  "assumptions": [
+    "The requirement gives no worked numeric example, so all tests were computed by hand from the stated formulas.",
+    "Each output line, including the last Total line and the ERROR line, ends with a single newline character.",
+    "The ERROR message goes to standard output, as the requirement's wording 'prints' suggests.",
+    "A months value such as '12.0' or '2.5' is not a whole number and is rejected; '12.0' is treated as invalid since it is not written as an integer.",
+    "Principal and rate are parsed as plain decimals; scientific notation and thousands separators are treated as non-numeric and rejected.",
+    "Intermediate values (monthly rate, payment before rounding) are kept at full double precision; only the stated quantities are rounded to cents, half-up.",
+    "Interest for each month is computed from the balance at the start of that month and rounded half-up to cents.",
+    "Total interest is the sum of the rounded monthly interest amounts; total paid is the sum of the rounded monthly payments.",
+    "Principal with more than two decimal places (e.g. 1000.555) is not specified; it is not tested and is assumed to be accepted and parsed as a decimal.",
+    "Non-finite values such as 'NaN' or 'Infinity' are treated as non-numeric and rejected."
+  ],
+  "tests_source": "derived by analyst from requirement",
+  "tests_passed": 8,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": true,
+      "stage": null,
+      "tests_passed": 8,
+      "tests_total": 8
+    }
+  ],
+  "backend": "claude-cli",
+  "models": [
+    "claude-haiku-5-5"
+  ],
+  "llm_cost_usd": 0.0115,
+  "build_seconds": 87.1,
+  "classes": [
+    {
+      "file": "LoanAmortization.class",
+      "bytes": 3694,
+      "sha256": "12ac97603cbb7749a18323c4e85b7951d54008b7884ee2820f1aaf7ba2748182",
+      "class_version": "49.0"
+    }
+  ],
+  "trace": "proof/haiku/runs/07-loan-schedule/asm-run2/trace/20261222-223913"
+}

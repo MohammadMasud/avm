@@ -1,0 +1,74 @@
+```json
+{
+  "main_class": "LoanAmortization",
+  "summary": "Prints the month-by-month repayment schedule of a fixed-rate loan as CSV, followed by the total interest and the total amount paid.",
+  "io_contract": "Invocation: java LoanAmortization <principal> <annualRatePercent> <months>. Exactly three command-line arguments are required and standard input is not read. principal is a decimal number greater than 0. annualRatePercent is a decimal number of 0 or more. months is a whole number from 1 to 600. Let r = annualRate/1200. The regular payment is principal*r/(1-(1+r)^(-n)), computed in double precision and rounded half-up to cents. When the rate is 0, the payment is principal/n rounded half-up to cents. For each month m from 1 to n: interest = balance*annualRate/1200, computed exactly and rounded half-up to cents. For months before n, payment = the regular payment. For month n, payment = balance + interest. Principal part = payment - interest, and new balance = balance - principal part, so month n ends at 0.00. Output goes to stdout, with each line terminated by '\\n'. The first line is the header 'Month,Payment,Interest,Principal,Balance'. Then there is one line per month: '<m>,<payment>,<interest>,<principal>,<balance>'. Then 'Total interest: <sum of interest>' and 'Total paid: <sum of payments>'. All amounts are printed with exactly two decimals, with no thousands separators and no currency symbol. Exit code is 0 on success. On any invalid input, the program prints 'ERROR: invalid input\\n' to stdout and exits with code 1. Invalid input means: a wrong argument count, a non-numeric value, principal <= 0, a negative rate, months that are not a whole number, or months outside 1..600.",
+  "assumptions": [
+    "The error message is printed to standard output, and nothing else is printed on error.",
+    "Every output line, including the last one, ends with a newline.",
+    "Money arithmetic outside the regular-payment formula uses exact decimal arithmetic (BigDecimal) with HALF_UP rounding to 2 decimals.",
+    "When the rate is zero, interest is 0.00 every month and the zero-rate payment formula is used.",
+    "Months must be written as an integer literal. A value like '12.5' is rejected as not a whole number.",
+    "Negative month numbers are never printed. Month numbers are plain integers starting at 1.",
+    "Totals are the sums of the printed, rounded per-month values."
+  ],
+  "tests": [
+    {
+      "name": "zero_rate_three_months",
+      "args": ["1000", "0", "3"],
+      "stdin": "",
+      "expected_stdout": "Month,Payment,Interest,Principal,Balance\n1,333.33,0.00,333.33,666.67\n2,333.33,0.00,333.33,333.34\n3,333.34,0.00,333.34,0.00\nTotal interest: 0.00\nTotal paid: 1000.00\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "single_month_loan",
+      "args": ["1000", "12", "1"],
+      "stdin": "",
+      "expected_stdout": "Month,Payment,Interest,Principal,Balance\n1,1010.00,10.00,1000.00,0.00\nTotal interest: 10.00\nTotal paid: 1010.00\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "two_month_loan",
+      "args": ["1000", "12", "2"],
+      "stdin": "",
+      "expected_stdout": "Month,Payment,Interest,Principal,Balance\n1,507.51,10.00,497.51,502.49\n2,507.51,5.02,502.49,0.00\nTotal interest: 15.02\nTotal paid: 1015.02\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "three_month_loan_last_payment_adjusted",
+      "args": ["1000", "12", "3"],
+      "stdin": "",
+      "expected_stdout": "Month,Payment,Interest,Principal,Balance\n1,340.02,10.00,330.02,669.98\n2,340.02,6.70,333.32,336.66\n3,340.03,3.37,336.66,0.00\nTotal interest: 20.07\nTotal paid: 1020.07\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "zero_rate_half_up_rounding",
+      "args": ["1250.50", "0", "4"],
+      "stdin": "",
+      "expected_stdout": "Month,Payment,Interest,Principal,Balance\n1,312.63,0.00,312.63,937.87\n2,312.63,0.00,312.63,625.24\n3,312.63,0.00,312.63,312.61\n4,312.61,0.00,312.61,0.00\nTotal interest: 0.00\nTotal paid: 1250.50\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "error_wrong_argument_count",
+      "args": ["1000", "12"],
+      "stdin": "",
+      "expected_stdout": "ERROR: invalid input\n",
+      "expected_exit": 1
+    },
+    {
+      "name": "error_negative_rate",
+      "args": ["1000", "-1", "12"],
+      "stdin": "",
+      "expected_stdout": "ERROR: invalid input\n",
+      "expected_exit": 1
+    },
+    {
+      "name": "error_months_not_whole",
+      "args": ["1000", "5", "12.5"],
+      "stdin": "",
+      "expected_stdout": "ERROR: invalid input\n",
+      "expected_exit": 1
+    }
+  ]
+}
+```

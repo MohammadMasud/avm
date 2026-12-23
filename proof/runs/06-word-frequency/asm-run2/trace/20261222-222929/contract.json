@@ -1,0 +1,84 @@
+{
+  "main_class": "WordFrequencyReport",
+  "summary": "Reads text from standard input, counts case-insensitive words made of ASCII letters (excluding stop words), and prints the total and distinct counts followed by the top N most frequent words.",
+  "io_contract": "Invocation: java WordFrequencyReport [N]. Input: all of standard input is read as text. A word is a maximal run of ASCII letters [A-Za-z]; every other character (digits, punctuation, whitespace, apostrophes, hyphens, underscores, non-ASCII) separates words. Words are lowercased. Stop words (the, a, an, and, or, of, to, in, is, it) are discarded after lowercasing. The optional first argument N is a positive integer giving how many top words to show; the default is 3. Output on stdout when at least one word remains: line 1 is 'Total words: <total>, distinct: <distinct>'. Then come min(N, distinct) lines formatted as '<rank>. <word> (<count>)', with rank starting at 1 and increasing by 1 per line. Lines are sorted by count descending, and equal counts are sorted alphabetically ascending. Every line ends with '\\n'. When no words remain, the only output is 'No words found.\\n'. The exit code is 0 in both cases.",
+  "assumptions": [
+    "Ranks are sequential line numbers (1, 2, 3, ...), even when words share the same count; tied words do not share a rank.",
+    "Stop-word matching is case-insensitive because it is applied after lowercasing.",
+    "Apostrophes and hyphens split words: \"don't\" gives 'don' and 't', and \"e-mail\" gives 'e' and 'mail'.",
+    "Single letters such as 't' and 'e' count as words unless they are stop words ('a' is a stop word).",
+    "Every output line, including the last, ends with a newline.",
+    "Empty standard input is treated the same as having no words and prints 'No words found.'.",
+    "Additional command-line arguments after the first are ignored.",
+    "The requirement does not define behaviour for an invalid N (non-numeric, zero or negative). The assumed behaviour is an error message on stderr and exit code 1. This is not covered by the tests."
+  ],
+  "tests": [
+    {
+      "name": "default_top_three_with_stop_words",
+      "args": [],
+      "stdin": "The cat and the dog. The cat sat on a mat; cat!\n",
+      "expected_stdout": "Total words: 7, distinct: 5\n1. cat (3)\n2. dog (1)\n3. mat (1)\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "case_insensitive_and_alphabetical_ties",
+      "args": [
+        "2"
+      ],
+      "stdin": "Banana apple BANANA Apple cherry\n",
+      "expected_stdout": "Total words: 5, distinct: 3\n1. apple (2)\n2. banana (2)\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "fewer_distinct_than_n",
+      "args": [
+        "10"
+      ],
+      "stdin": "Hello, hello world\n",
+      "expected_stdout": "Total words: 3, distinct: 2\n1. hello (2)\n2. world (1)\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "non_letters_separate_words",
+      "args": [
+        "4"
+      ],
+      "stdin": "don't stop2believing e-mail\n",
+      "expected_stdout": "Total words: 6, distinct: 6\n1. believing (1)\n2. don (1)\n3. e (1)\n4. mail (1)\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "top_one_only",
+      "args": [
+        "1"
+      ],
+      "stdin": "x y y z z z\n",
+      "expected_stdout": "Total words: 6, distinct: 3\n1. z (3)\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "only_stop_words",
+      "args": [],
+      "stdin": "The and OF it is. A an, or to IN!\n",
+      "expected_stdout": "No words found.\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "empty_input",
+      "args": [],
+      "stdin": "",
+      "expected_stdout": "No words found.\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "only_punctuation_and_digits",
+      "args": [
+        "5"
+      ],
+      "stdin": "123 ... !!! 42\n",
+      "expected_stdout": "No words found.\n",
+      "expected_exit": 0
+    }
+  ],
+  "tests_source": "derived by analyst from requirement"
+}

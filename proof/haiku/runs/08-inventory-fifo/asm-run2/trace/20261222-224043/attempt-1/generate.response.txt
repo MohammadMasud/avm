@@ -1,0 +1,544 @@
+```avm
+.class public FifoTracker
+.super java/lang/Object
+
+.field private static lots Ljava/util/Map;
+.field private static totalProfit J
+
+.method public static main([Ljava/lang/String;)V
+    new java/util/TreeMap
+    dup
+    invokespecial java/util/TreeMap/<init>()V
+    putstatic FifoTracker/lots Ljava/util/Map;
+    lconst_0
+    putstatic FifoTracker/totalProfit J
+    new java/io/BufferedReader
+    dup
+    new java/io/InputStreamReader
+    dup
+    getstatic java/lang/System/in Ljava/io/InputStream;
+    ldc "UTF-8"
+    invokespecial java/io/InputStreamReader/<init>(Ljava/io/InputStream;Ljava/lang/String;)V
+    invokespecial java/io/BufferedReader/<init>(Ljava/io/Reader;)V
+    astore_1
+ReadLoop:
+    aload_1
+    invokevirtual java/io/BufferedReader/readLine()Ljava/lang/String;
+    astore_2
+    aload_2
+    ifnull EndRead
+    aload_2
+    invokestatic FifoTracker/process(Ljava/lang/String;)V
+    goto ReadLoop
+EndRead:
+    invokestatic FifoTracker/printInventory()V
+    return
+.end method
+
+.method private static emit(Ljava/lang/String;)V
+    getstatic java/lang/System/out Ljava/io/PrintStream;
+    aload_0
+    invokevirtual java/io/PrintStream/println(Ljava/lang/String;)V
+    return
+.end method
+
+.method private static invalid(Ljava/lang/String;)V
+    new java/lang/StringBuilder
+    dup
+    invokespecial java/lang/StringBuilder/<init>()V
+    ldc "INVALID "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    aload_0
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invokevirtual java/lang/StringBuilder/toString()Ljava/lang/String;
+    invokestatic FifoTracker/emit(Ljava/lang/String;)V
+    return
+.end method
+
+.method private static process(Ljava/lang/String;)V
+    aload_0
+    invokevirtual java/lang/String/trim()Ljava/lang/String;
+    astore_1
+    aload_1
+    invokevirtual java/lang/String/length()I
+    ifne NotEmpty
+    return
+NotEmpty:
+    aload_1
+    ldc " +"
+    invokevirtual java/lang/String/split(Ljava/lang/String;)[Ljava/lang/String;
+    astore_2
+    aload_2
+    arraylength
+    iconst_4
+    if_icmpne Bad
+    aload_2
+    iconst_0
+    aaload
+    ldc "BUY"
+    invokevirtual java/lang/String/equals(Ljava/lang/Object;)Z
+    ifeq NotBuy
+    aload_2
+    aload_0
+    invokestatic FifoTracker/buy([Ljava/lang/String;Ljava/lang/String;)V
+    return
+NotBuy:
+    aload_2
+    iconst_0
+    aaload
+    ldc "SELL"
+    invokevirtual java/lang/String/equals(Ljava/lang/Object;)Z
+    ifeq Bad
+    aload_2
+    aload_0
+    invokestatic FifoTracker/sell([Ljava/lang/String;Ljava/lang/String;)V
+    return
+Bad:
+    aload_0
+    invokestatic FifoTracker/invalid(Ljava/lang/String;)V
+    return
+.end method
+
+.method private static buy([Ljava/lang/String;Ljava/lang/String;)V
+    aload_0
+    iconst_2
+    aaload
+    invokestatic FifoTracker/parseQty(Ljava/lang/String;)I
+    istore_2
+    iload_2
+    iflt BadBuy
+    aload_0
+    iconst_3
+    aaload
+    invokestatic FifoTracker/parseCents(Ljava/lang/String;)J
+    lstore_3
+    lload_3
+    lconst_0
+    lcmp
+    iflt BadBuy
+    aload_0
+    iconst_1
+    aaload
+    iload_2
+    lload_3
+    invokestatic FifoTracker/doBuy(Ljava/lang/String;IJ)V
+    return
+BadBuy:
+    aload_1
+    invokestatic FifoTracker/invalid(Ljava/lang/String;)V
+    return
+.end method
+
+.method private static sell([Ljava/lang/String;Ljava/lang/String;)V
+    aload_0
+    iconst_2
+    aaload
+    invokestatic FifoTracker/parseQty(Ljava/lang/String;)I
+    istore_2
+    iload_2
+    iflt BadSell
+    aload_0
+    iconst_3
+    aaload
+    invokestatic FifoTracker/parseCents(Ljava/lang/String;)J
+    lstore_3
+    lload_3
+    lconst_0
+    lcmp
+    iflt BadSell
+    aload_0
+    iconst_1
+    aaload
+    iload_2
+    lload_3
+    invokestatic FifoTracker/doSell(Ljava/lang/String;IJ)V
+    return
+BadSell:
+    aload_1
+    invokestatic FifoTracker/invalid(Ljava/lang/String;)V
+    return
+.end method
+
+.method private static parseQty(Ljava/lang/String;)I
+    aload_0
+    ldc "0*[1-9][0-9]{0,8}"
+    invokevirtual java/lang/String/matches(Ljava/lang/String;)Z
+    ifeq Bad
+    aload_0
+    invokestatic java/lang/Integer/parseInt(Ljava/lang/String;)I
+    ireturn
+Bad:
+    iconst_m1
+    ireturn
+.end method
+
+.method private static parseCents(Ljava/lang/String;)J
+    aload_0
+    ldc "[0-9]+(\\.[0-9]{1,2})?"
+    invokevirtual java/lang/String/matches(Ljava/lang/String;)Z
+    ifeq Bad
+    new java/math/BigDecimal
+    dup
+    aload_0
+    invokespecial java/math/BigDecimal/<init>(Ljava/lang/String;)V
+    bipush 2
+    invokevirtual java/math/BigDecimal/movePointRight(I)Ljava/math/BigDecimal;
+    invokevirtual java/math/BigDecimal/longValue()J
+    lreturn
+Bad:
+    lconst_1
+    lneg
+    lreturn
+.end method
+
+.method private static doBuy(Ljava/lang/String;IJ)V
+    getstatic FifoTracker/lots Ljava/util/Map;
+    aload_0
+    invokeinterface java/util/Map/get(Ljava/lang/Object;)Ljava/lang/Object;
+    checkcast java/util/List
+    astore 4
+    aload 4
+    ifnonnull Have
+    new java/util/LinkedList
+    dup
+    invokespecial java/util/LinkedList/<init>()V
+    astore 4
+    getstatic FifoTracker/lots Ljava/util/Map;
+    aload_0
+    aload 4
+    invokeinterface java/util/Map/put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    pop
+Have:
+    aload 4
+    iconst_2
+    newarray long
+    astore 5
+    aload 5
+    iconst_0
+    iload_1
+    i2l
+    lastore
+    aload 5
+    iconst_1
+    lload_2
+    lastore
+    aload 4
+    aload 5
+    invokeinterface java/util/List/add(Ljava/lang/Object;)Z
+    pop
+    new java/lang/StringBuilder
+    dup
+    invokespecial java/lang/StringBuilder/<init>()V
+    ldc "BOUGHT "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    aload_0
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    ldc " "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    iload_1
+    invokevirtual java/lang/StringBuilder/append(I)Ljava/lang/StringBuilder;
+    ldc " @ "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    lload_2
+    invokestatic FifoTracker/fmt(J)Ljava/lang/String;
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invokevirtual java/lang/StringBuilder/toString()Ljava/lang/String;
+    invokestatic FifoTracker/emit(Ljava/lang/String;)V
+    return
+.end method
+
+.method private static doSell(Ljava/lang/String;IJ)V
+    getstatic FifoTracker/lots Ljava/util/Map;
+    aload_0
+    invokeinterface java/util/Map/get(Ljava/lang/Object;)Ljava/lang/Object;
+    checkcast java/util/List
+    astore 4
+    aload 4
+    invokestatic FifoTracker/unitsOf(Ljava/util/List;)J
+    lstore 5
+    lload 5
+    iload_1
+    i2l
+    lcmp
+    ifge Enough
+    new java/lang/StringBuilder
+    dup
+    invokespecial java/lang/StringBuilder/<init>()V
+    ldc "REJECTED "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    aload_0
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    ldc ": only "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    lload 5
+    invokevirtual java/lang/StringBuilder/append(J)Ljava/lang/StringBuilder;
+    ldc " in stock"
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invokevirtual java/lang/StringBuilder/toString()Ljava/lang/String;
+    invokestatic FifoTracker/emit(Ljava/lang/String;)V
+    return
+Enough:
+    iload_1
+    i2l
+    lstore 7
+    lconst_0
+    lstore 9
+Loop:
+    lload 7
+    lconst_0
+    lcmp
+    ifle Done
+    aload 4
+    iconst_0
+    invokeinterface java/util/List/get(I)Ljava/lang/Object;
+    checkcast [J
+    astore 11
+    lload 7
+    aload 11
+    iconst_0
+    laload
+    invokestatic java/lang/Math/min(JJ)J
+    lstore 12
+    lload 9
+    lload 12
+    aload 11
+    iconst_1
+    laload
+    lmul
+    ladd
+    lstore 9
+    aload 11
+    iconst_0
+    aload 11
+    iconst_0
+    laload
+    lload 12
+    lsub
+    lastore
+    lload 7
+    lload 12
+    lsub
+    lstore 7
+    aload 11
+    iconst_0
+    laload
+    lconst_0
+    lcmp
+    ifne Loop
+    aload 4
+    iconst_0
+    invokeinterface java/util/List/remove(I)Ljava/lang/Object;
+    pop
+    goto Loop
+Done:
+    iload_1
+    i2l
+    lload_2
+    lmul
+    lstore 14
+    lload 14
+    lload 9
+    lsub
+    lstore 16
+    getstatic FifoTracker/totalProfit J
+    lload 16
+    ladd
+    putstatic FifoTracker/totalProfit J
+    new java/lang/StringBuilder
+    dup
+    invokespecial java/lang/StringBuilder/<init>()V
+    ldc "SOLD "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    aload_0
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    ldc " "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    iload_1
+    invokevirtual java/lang/StringBuilder/append(I)Ljava/lang/StringBuilder;
+    ldc " revenue="
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    lload 14
+    invokestatic FifoTracker/fmt(J)Ljava/lang/String;
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    ldc " cost="
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    lload 9
+    invokestatic FifoTracker/fmt(J)Ljava/lang/String;
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    ldc " profit="
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    lload 16
+    invokestatic FifoTracker/fmt(J)Ljava/lang/String;
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invokevirtual java/lang/StringBuilder/toString()Ljava/lang/String;
+    invokestatic FifoTracker/emit(Ljava/lang/String;)V
+    return
+.end method
+
+.method private static unitsOf(Ljava/util/List;)J
+    aload_0
+    ifnonnull Have
+    lconst_0
+    lreturn
+Have:
+    lconst_0
+    lstore_1
+    aload_0
+    invokeinterface java/util/List/iterator()Ljava/util/Iterator;
+    astore_3
+Loop:
+    aload_3
+    invokeinterface java/util/Iterator/hasNext()Z
+    ifeq Done
+    aload_3
+    invokeinterface java/util/Iterator/next()Ljava/lang/Object;
+    checkcast [J
+    astore 4
+    lload_1
+    aload 4
+    iconst_0
+    laload
+    ladd
+    lstore_1
+    goto Loop
+Done:
+    lload_1
+    lreturn
+.end method
+
+.method private static valueOf(Ljava/util/List;)J
+    lconst_0
+    lstore_1
+    aload_0
+    invokeinterface java/util/List/iterator()Ljava/util/Iterator;
+    astore_3
+Loop:
+    aload_3
+    invokeinterface java/util/Iterator/hasNext()Z
+    ifeq Done
+    aload_3
+    invokeinterface java/util/Iterator/next()Ljava/lang/Object;
+    checkcast [J
+    astore 4
+    lload_1
+    aload 4
+    iconst_0
+    laload
+    aload 4
+    iconst_1
+    laload
+    lmul
+    ladd
+    lstore_1
+    goto Loop
+Done:
+    lload_1
+    lreturn
+.end method
+
+.method private static fmt(J)Ljava/lang/String;
+    new java/lang/StringBuilder
+    dup
+    invokespecial java/lang/StringBuilder/<init>()V
+    astore_2
+    lload_0
+    lconst_0
+    lcmp
+    ifge NonNeg
+    aload_2
+    ldc "-"
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    pop
+    lload_0
+    lneg
+    lstore_0
+NonNeg:
+    aload_2
+    lload_0
+    ldc2_w 100
+    ldiv
+    invokevirtual java/lang/StringBuilder/append(J)Ljava/lang/StringBuilder;
+    pop
+    aload_2
+    ldc "."
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    pop
+    lload_0
+    ldc2_w 100
+    lrem
+    l2i
+    istore_3
+    iload_3
+    bipush 10
+    if_icmpge FracOk
+    aload_2
+    ldc "0"
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    pop
+FracOk:
+    aload_2
+    iload_3
+    invokevirtual java/lang/StringBuilder/append(I)Ljava/lang/StringBuilder;
+    pop
+    aload_2
+    invokevirtual java/lang/StringBuilder/toString()Ljava/lang/String;
+    areturn
+.end method
+
+.method private static printInventory()V
+    ldc "INVENTORY"
+    invokestatic FifoTracker/emit(Ljava/lang/String;)V
+    getstatic FifoTracker/lots Ljava/util/Map;
+    invokeinterface java/util/Map/keySet()Ljava/util/Set;
+    invokeinterface java/util/Set/iterator()Ljava/util/Iterator;
+    astore_0
+Loop:
+    aload_0
+    invokeinterface java/util/Iterator/hasNext()Z
+    ifeq Tail
+    aload_0
+    invokeinterface java/util/Iterator/next()Ljava/lang/Object;
+    checkcast java/lang/String
+    astore_1
+    getstatic FifoTracker/lots Ljava/util/Map;
+    aload_1
+    invokeinterface java/util/Map/get(Ljava/lang/Object;)Ljava/lang/Object;
+    checkcast java/util/List
+    astore_2
+    aload_2
+    invokestatic FifoTracker/unitsOf(Ljava/util/List;)J
+    lstore_3
+    aload_2
+    invokestatic FifoTracker/valueOf(Ljava/util/List;)J
+    lstore 5
+    new java/lang/StringBuilder
+    dup
+    invokespecial java/lang/StringBuilder/<init>()V
+    aload_1
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    ldc ": "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    lload_3
+    invokevirtual java/lang/StringBuilder/append(J)Ljava/lang/StringBuilder;
+    ldc " units, value "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    lload 5
+    invokestatic FifoTracker/fmt(J)Ljava/lang/String;
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invokevirtual java/lang/StringBuilder/toString()Ljava/lang/String;
+    invokestatic FifoTracker/emit(Ljava/lang/String;)V
+    goto Loop
+Tail:
+    new java/lang/StringBuilder
+    dup
+    invokespecial java/lang/StringBuilder/<init>()V
+    ldc "TOTAL PROFIT: "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    getstatic FifoTracker/totalProfit J
+    invokestatic FifoTracker/fmt(J)Ljava/lang/String;
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invokevirtual java/lang/StringBuilder/toString()Ljava/lang/String;
+    invokestatic FifoTracker/emit(Ljava/lang/String;)V
+    return
+.end method
+```

@@ -1,0 +1,11 @@
+AVM build: 05-invoice  (via asm, backend claude-cli)
+[1/5] analyzing requirement
+    analyze-1: 32s, $0.088
+      main class InvoiceCalculator, 8 acceptance tests (derived by analyst from requirement)
+[2/5] generating bytecode (attempt 1)
+    generate: 41s, $0.140
+[3/5] assembling
+[4/5] running 8 tests on the JVM
+      -> PASS (8/8 tests)
+done: 1 class file(s) in proof/runs/05-invoice/asm-run1/classes (1 attempt(s), 75s)
+run it with:  java -cp proof/runs/05-invoice/asm-run1/classes InvoiceCalculator

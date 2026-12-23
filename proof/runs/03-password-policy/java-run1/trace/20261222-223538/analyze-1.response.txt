@@ -1,0 +1,75 @@
+```json
+{
+  "main_class": "PasswordPolicyChecker",
+  "summary": "Reads candidate passwords from standard input, reports whether each one meets the company password policy (with reasons for any rejection), and prints a final summary count.",
+  "io_contract": "Arguments: none; any supplied are ignored. Input: UTF-8 text on standard input, one password per line, read until end of input. Lines end with \\n or \\r\\n, and the terminator is not part of the password; the last line may lack a terminator. Zero-length lines are skipped: they produce no output and are not counted. All other lines are evaluated exactly as given, without trimming. Rules, in order, with their rejection reasons: (1) length of at least 8 characters, else 'too short'; (2) at least one A-Z, else 'no uppercase'; (3) at least one a-z, else 'no lowercase'; (4) at least one 0-9, else 'no digit'; (5) at least one character that is not an ASCII letter or digit, else 'no symbol'. Output: for each password, in input order, one line to standard output: '<password>: OK' if all rules pass, otherwise '<password>: REJECTED (<reasons>)', where reasons lists every failed rule in the order above, separated by ', '. After all passwords, print exactly one line: 'Summary: <n> accepted, <m> rejected', with counts as plain decimal integers. Every output line ends with \\n, with no extra blank lines. Output is UTF-8. Exit code: 0 whenever the input is processed, including when passwords are rejected or the input is empty.",
+  "assumptions": [
+    "The exit code is 0 even when some passwords are rejected, because rejection is a normal result and the requirement specifies no other exit code.",
+    "Only zero-length lines count as empty; a line containing only whitespace is evaluated as a password.",
+    "Leading and trailing whitespace is preserved as part of the password, and a space counts as a symbol because it is not an ASCII letter or digit.",
+    "Non-ASCII characters, including accented letters, count as symbols and not as uppercase, lowercase or digits.",
+    "Length is counted in Unicode characters (code points).",
+    "Duplicate passwords are each evaluated, printed and counted separately.",
+    "If there are no passwords, the summary line is still printed with zero counts.",
+    "Command-line arguments are ignored."
+  ],
+  "tests": [
+    {
+      "name": "example_hello_rejected",
+      "args": [],
+      "stdin": "hello\n",
+      "expected_stdout": "hello: REJECTED (too short, no uppercase, no digit, no symbol)\nSummary: 0 accepted, 1 rejected\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "mixed_batch_in_input_order",
+      "args": [],
+      "stdin": "Secret#2024\nhello\nGood-Pass1\n",
+      "expected_stdout": "Secret#2024: OK\nhello: REJECTED (too short, no uppercase, no digit, no symbol)\nGood-Pass1: OK\nSummary: 2 accepted, 1 rejected\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "length_boundary_seven_and_eight",
+      "args": [],
+      "stdin": "Abcde1!\nAbcdef1!\n",
+      "expected_stdout": "Abcde1!: REJECTED (too short)\nAbcdef1!: OK\nSummary: 1 accepted, 1 rejected\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "each_character_rule_fails_alone",
+      "args": [],
+      "stdin": "password1!\nPASSWORD1!\nPassword!\nPassword1\n",
+      "expected_stdout": "password1!: REJECTED (no uppercase)\nPASSWORD1!: REJECTED (no lowercase)\nPassword!: REJECTED (no digit)\nPassword1: REJECTED (no symbol)\nSummary: 0 accepted, 4 rejected\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "multiple_reasons_in_rule_order",
+      "args": [],
+      "stdin": "12345678\n!!!\nABC\n",
+      "expected_stdout": "12345678: REJECTED (no uppercase, no lowercase, no symbol)\n!!!: REJECTED (too short, no uppercase, no lowercase, no digit)\nABC: REJECTED (too short, no lowercase, no digit, no symbol)\nSummary: 0 accepted, 3 rejected\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "empty_lines_skipped",
+      "args": [],
+      "stdin": "\nAbcdef1!\n\n\nhello\n\n",
+      "expected_stdout": "Abcdef1!: OK\nhello: REJECTED (too short, no uppercase, no digit, no symbol)\nSummary: 1 accepted, 1 rejected\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "no_input",
+      "args": [],
+      "stdin": "",
+      "expected_stdout": "Summary: 0 accepted, 0 rejected\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "inner_space_counts_as_symbol",
+      "args": [],
+      "stdin": "Pass word1\n",
+      "expected_stdout": "Pass word1: OK\nSummary: 1 accepted, 0 rejected\n",
+      "expected_exit": 0
+    }
+  ]
+}
+```

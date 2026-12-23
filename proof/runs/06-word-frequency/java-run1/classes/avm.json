@@ -1,0 +1,47 @@
+{
+  "avm": "0.1.0",
+  "name": "06-word-frequency",
+  "main_class": "WordFrequencyReport",
+  "run": "java -cp proof/runs/06-word-frequency/java-run1/classes WordFrequencyReport",
+  "via": "java baseline",
+  "requirement_sha256": "c57c0b46e5819f457738d1cab63876639c26f77137c5e924e04da3ffc4659d9e",
+  "summary": "Reads customer feedback text from standard input and prints the total and distinct word counts, followed by the top N most frequent non-stop words.",
+  "io_contract": "Arguments: optional first argument N, a positive decimal integer giving the maximum number of top words to show; default 3 when absent. Standard input: all text is read until end of file and may be empty or span multiple lines. A word is a maximal run of ASCII letters (a-z, A-Z); every other character, including digits, apostrophes, hyphens, underscores, whitespace and non-ASCII letters, is a separator. Words are converted to lowercase (locale-independent), then the stop words the, a, an, and, or, of, to, in, is, it are removed. Standard output, when at least one word remains: the first line is 'Total words: <count>, distinct: <count>', where both counts are taken after stop-word removal and cover all remaining words, not only the top N. It is followed by min(N, distinct) lines formatted '<rank>. <word> (<count>)', with rank starting at 1 and increasing by 1 per line, sorted by count descending and then by word alphabetically ascending. When no words remain, the only output is the line 'No words found.'. Every output line ends with a newline, with no blank lines or extra spaces. Exit code: 0 on success, including when no words are found. If N is not a positive integer, print an error message to standard error, print nothing to standard output, and exit with code 1.",
+  "assumptions": [
+    "Apostrophes, hyphens, digits and underscores split words, so \"don't\" yields the words 'don' and 't'.",
+    "Non-ASCII letters are separators, so 'café' yields the word 'caf'.",
+    "Stop words are matched case-insensitively, after lowercasing.",
+    "The total and distinct counts cover all words remaining after stop-word removal, regardless of N.",
+    "Tied words receive consecutive ranks rather than a shared rank.",
+    "The requirement does not define behaviour for an invalid N (non-numeric, zero or negative); it is treated as an error with a message on standard error, no standard output and exit code 1. This is not covered by the tests.",
+    "Command-line arguments after the first are ignored.",
+    "Finding no words is a normal outcome and exits with code 0.",
+    "Each output line, including the last, ends with a newline."
+  ],
+  "tests_source": "derived by analyst from requirement",
+  "tests_passed": 7,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": true,
+      "stage": null,
+      "tests_passed": 7,
+      "tests_total": 7
+    }
+  ],
+  "backend": "claude-cli",
+  "models": [
+    "claude-opus-5-6"
+  ],
+  "llm_cost_usd": 0.1041,
+  "build_seconds": 34.5,
+  "classes": [
+    {
+      "file": "WordFrequencyReport.class",
+      "bytes": 5512,
+      "sha256": "33759d984e8c21b891b430344dd4d0f1d7caaa706994739247c5a08a3f4bc2b4",
+      "class_version": "52.0"
+    }
+  ],
+  "trace": "proof/runs/06-word-frequency/java-run1/trace/20261222-223606"
+}

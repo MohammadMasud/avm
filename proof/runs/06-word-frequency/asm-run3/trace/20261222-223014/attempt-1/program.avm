@@ -1,0 +1,358 @@
+.class public WordFrequencyReport
+.super java/lang/Object
+
+.method public static main([Ljava/lang/String;)V
+    .catch java/lang/NumberFormatException from TryStart to TryEnd using Handler
+    iconst_3
+    istore_1
+    aload_0
+    arraylength
+    ifle ArgsDone
+TryStart:
+    aload_0
+    iconst_0
+    aaload
+    invokevirtual java/lang/String/trim()Ljava/lang/String;
+    invokestatic java/lang/Integer/parseInt(Ljava/lang/String;)I
+    istore_1
+TryEnd:
+    iload_1
+    ifgt ArgsDone
+    goto BadArg
+Handler:
+    pop
+BadArg:
+    getstatic java/lang/System/err Ljava/io/PrintStream;
+    ldc "Invalid N: must be a positive integer.\n"
+    invokevirtual java/io/PrintStream/print(Ljava/lang/String;)V
+    iconst_1
+    invokestatic java/lang/System/exit(I)V
+    return
+ArgsDone:
+    invokestatic WordFrequencyReport/readAll()Ljava/lang/String;
+    astore_2
+    new java/util/HashMap
+    dup
+    invokespecial java/util/HashMap/<init>()V
+    astore_3
+    iconst_0
+    istore 4
+    new java/lang/StringBuilder
+    dup
+    invokespecial java/lang/StringBuilder/<init>()V
+    astore 7
+    iconst_0
+    istore 5
+    aload_2
+    invokevirtual java/lang/String/length()I
+    istore 6
+Loop:
+    iload 5
+    iload 6
+    if_icmpge EndLoop
+    aload_2
+    iload 5
+    invokevirtual java/lang/String/charAt(I)C
+    istore 8
+    iload 8
+    invokestatic WordFrequencyReport/isLetter(I)Z
+    ifeq Sep
+    aload 7
+    iload 8
+    invokevirtual java/lang/StringBuilder/append(C)Ljava/lang/StringBuilder;
+    pop
+    goto Next
+Sep:
+    iload 4
+    aload 7
+    aload_3
+    invokestatic WordFrequencyReport/flush(Ljava/lang/StringBuilder;Ljava/util/Map;)I
+    iadd
+    istore 4
+Next:
+    iinc 5 1
+    goto Loop
+EndLoop:
+    iload 4
+    aload 7
+    aload_3
+    invokestatic WordFrequencyReport/flush(Ljava/lang/StringBuilder;Ljava/util/Map;)I
+    iadd
+    istore 4
+    iload 4
+    ifne HaveWords
+    getstatic java/lang/System/out Ljava/io/PrintStream;
+    ldc "No words found.\n"
+    invokevirtual java/io/PrintStream/print(Ljava/lang/String;)V
+    getstatic java/lang/System/out Ljava/io/PrintStream;
+    invokevirtual java/io/PrintStream/flush()V
+    return
+HaveWords:
+    new java/util/ArrayList
+    dup
+    aload_3
+    invokeinterface java/util/Map/entrySet()Ljava/util/Set;
+    invokespecial java/util/ArrayList/<init>(Ljava/util/Collection;)V
+    astore 9
+    aload 9
+    new WordFrequencyComparator
+    dup
+    invokespecial WordFrequencyComparator/<init>()V
+    invokestatic java/util/Collections/sort(Ljava/util/List;Ljava/util/Comparator;)V
+    ; header
+    getstatic java/lang/System/out Ljava/io/PrintStream;
+    new java/lang/StringBuilder
+    dup
+    invokespecial java/lang/StringBuilder/<init>()V
+    ldc "Total words: "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    iload 4
+    invokevirtual java/lang/StringBuilder/append(I)Ljava/lang/StringBuilder;
+    ldc ", distinct: "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    aload 9
+    invokeinterface java/util/List/size()I
+    invokevirtual java/lang/StringBuilder/append(I)Ljava/lang/StringBuilder;
+    ldc "\n"
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invokevirtual java/lang/StringBuilder/toString()Ljava/lang/String;
+    invokevirtual java/io/PrintStream/print(Ljava/lang/String;)V
+    ; limit
+    iload_1
+    aload 9
+    invokeinterface java/util/List/size()I
+    invokestatic java/lang/Math/min(II)I
+    istore 12
+    iconst_0
+    istore 10
+OutLoop:
+    iload 10
+    iload 12
+    if_icmpge OutDone
+    aload 9
+    iload 10
+    invokeinterface java/util/List/get(I)Ljava/lang/Object;
+    checkcast java/util/Map$Entry
+    astore 11
+    getstatic java/lang/System/out Ljava/io/PrintStream;
+    new java/lang/StringBuilder
+    dup
+    invokespecial java/lang/StringBuilder/<init>()V
+    iload 10
+    iconst_1
+    iadd
+    invokevirtual java/lang/StringBuilder/append(I)Ljava/lang/StringBuilder;
+    ldc ". "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    aload 11
+    invokeinterface java/util/Map$Entry/getKey()Ljava/lang/Object;
+    checkcast java/lang/String
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    ldc " ("
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    aload 11
+    invokeinterface java/util/Map$Entry/getValue()Ljava/lang/Object;
+    checkcast java/lang/Integer
+    invokevirtual java/lang/Integer/intValue()I
+    invokevirtual java/lang/StringBuilder/append(I)Ljava/lang/StringBuilder;
+    ldc ")\n"
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invokevirtual java/lang/StringBuilder/toString()Ljava/lang/String;
+    invokevirtual java/io/PrintStream/print(Ljava/lang/String;)V
+    iinc 10 1
+    goto OutLoop
+OutDone:
+    getstatic java/lang/System/out Ljava/io/PrintStream;
+    invokevirtual java/io/PrintStream/flush()V
+    return
+.end method
+
+.method private static readAll()Ljava/lang/String;
+    new java/io/InputStreamReader
+    dup
+    getstatic java/lang/System/in Ljava/io/InputStream;
+    ldc "UTF-8"
+    invokespecial java/io/InputStreamReader/<init>(Ljava/io/InputStream;Ljava/lang/String;)V
+    astore_0
+    new java/lang/StringBuilder
+    dup
+    invokespecial java/lang/StringBuilder/<init>()V
+    astore_1
+    sipush 4096
+    newarray char
+    astore_2
+RLoop:
+    aload_0
+    aload_2
+    invokevirtual java/io/InputStreamReader/read([C)I
+    istore_3
+    iload_3
+    iflt RDone
+    aload_1
+    aload_2
+    iconst_0
+    iload_3
+    invokevirtual java/lang/StringBuilder/append([CII)Ljava/lang/StringBuilder;
+    pop
+    goto RLoop
+RDone:
+    aload_1
+    invokevirtual java/lang/StringBuilder/toString()Ljava/lang/String;
+    areturn
+.end method
+
+.method private static isLetter(I)Z
+    iload_0
+    bipush 97
+    if_icmplt CheckUpper
+    iload_0
+    bipush 122
+    if_icmpgt CheckUpper
+    iconst_1
+    ireturn
+CheckUpper:
+    iload_0
+    bipush 65
+    if_icmplt No
+    iload_0
+    bipush 90
+    if_icmpgt No
+    iconst_1
+    ireturn
+No:
+    iconst_0
+    ireturn
+.end method
+
+.method private static isStop(Ljava/lang/String;)Z
+    aload_0
+    ldc "the"
+    invokevirtual java/lang/String/equals(Ljava/lang/Object;)Z
+    ifne Yes
+    aload_0
+    ldc "a"
+    invokevirtual java/lang/String/equals(Ljava/lang/Object;)Z
+    ifne Yes
+    aload_0
+    ldc "an"
+    invokevirtual java/lang/String/equals(Ljava/lang/Object;)Z
+    ifne Yes
+    aload_0
+    ldc "and"
+    invokevirtual java/lang/String/equals(Ljava/lang/Object;)Z
+    ifne Yes
+    aload_0
+    ldc "or"
+    invokevirtual java/lang/String/equals(Ljava/lang/Object;)Z
+    ifne Yes
+    aload_0
+    ldc "of"
+    invokevirtual java/lang/String/equals(Ljava/lang/Object;)Z
+    ifne Yes
+    aload_0
+    ldc "to"
+    invokevirtual java/lang/String/equals(Ljava/lang/Object;)Z
+    ifne Yes
+    aload_0
+    ldc "in"
+    invokevirtual java/lang/String/equals(Ljava/lang/Object;)Z
+    ifne Yes
+    aload_0
+    ldc "is"
+    invokevirtual java/lang/String/equals(Ljava/lang/Object;)Z
+    ifne Yes
+    aload_0
+    ldc "it"
+    invokevirtual java/lang/String/equals(Ljava/lang/Object;)Z
+    ifne Yes
+    iconst_0
+    ireturn
+Yes:
+    iconst_1
+    ireturn
+.end method
+
+.method private static flush(Ljava/lang/StringBuilder;Ljava/util/Map;)I
+    aload_0
+    invokevirtual java/lang/StringBuilder/length()I
+    ifne Has
+    iconst_0
+    ireturn
+Has:
+    aload_0
+    invokevirtual java/lang/StringBuilder/toString()Ljava/lang/String;
+    getstatic java/util/Locale/ROOT Ljava/util/Locale;
+    invokevirtual java/lang/String/toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+    astore_2
+    aload_0
+    iconst_0
+    invokevirtual java/lang/StringBuilder/setLength(I)V
+    aload_2
+    invokestatic WordFrequencyReport/isStop(Ljava/lang/String;)Z
+    ifeq Count
+    iconst_0
+    ireturn
+Count:
+    aload_1
+    aload_2
+    invokeinterface java/util/Map/get(Ljava/lang/Object;)Ljava/lang/Object;
+    checkcast java/lang/Integer
+    astore_3
+    aload_3
+    ifnonnull Inc
+    iconst_1
+    istore 4
+    goto Put
+Inc:
+    aload_3
+    invokevirtual java/lang/Integer/intValue()I
+    iconst_1
+    iadd
+    istore 4
+Put:
+    aload_1
+    aload_2
+    iload 4
+    invokestatic java/lang/Integer/valueOf(I)Ljava/lang/Integer;
+    invokeinterface java/util/Map/put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    pop
+    iconst_1
+    ireturn
+.end method
+
+.class public WordFrequencyComparator
+.super java/lang/Object
+.implements java/util/Comparator
+
+.method public compare(Ljava/lang/Object;Ljava/lang/Object;)I
+    aload_1
+    checkcast java/util/Map$Entry
+    invokeinterface java/util/Map$Entry/getValue()Ljava/lang/Object;
+    checkcast java/lang/Integer
+    invokevirtual java/lang/Integer/intValue()I
+    istore_3
+    aload_2
+    checkcast java/util/Map$Entry
+    invokeinterface java/util/Map$Entry/getValue()Ljava/lang/Object;
+    checkcast java/lang/Integer
+    invokevirtual java/lang/Integer/intValue()I
+    istore 4
+    iload_3
+    iload 4
+    if_icmpeq SameCount
+    iload 4
+    iload_3
+    isub
+    ireturn
+SameCount:
+    aload_1
+    checkcast java/util/Map$Entry
+    invokeinterface java/util/Map$Entry/getKey()Ljava/lang/Object;
+    checkcast java/lang/String
+    aload_2
+    checkcast java/util/Map$Entry
+    invokeinterface java/util/Map$Entry/getKey()Ljava/lang/Object;
+    checkcast java/lang/String
+    invokevirtual java/lang/String/compareTo(Ljava/lang/String;)I
+    ireturn
+.end method

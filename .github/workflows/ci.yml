@@ -1,0 +1,21 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        java: ["8", "17", "21"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+      - name: Offline tests (assembler + agent loop with a scripted model)
+        run: python -m unittest discover -s tests -v
+      - name: Committed proof artifacts still pass their hidden tests on this JVM
+        run: python scripts/regrade.py

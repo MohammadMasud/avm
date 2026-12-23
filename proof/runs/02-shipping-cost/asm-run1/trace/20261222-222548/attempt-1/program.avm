@@ -1,0 +1,172 @@
+.class public ParcelShippingCost
+.super java/lang/Object
+
+.method private static fail(Ljava/lang/String;)V
+    getstatic java/lang/System/out Ljava/io/PrintStream;
+    aload_0
+    invokevirtual java/io/PrintStream/println(Ljava/lang/String;)V
+    getstatic java/lang/System/out Ljava/io/PrintStream;
+    invokevirtual java/io/PrintStream/flush()V
+    iconst_1
+    invokestatic java/lang/System/exit(I)V
+    return
+.end method
+
+.method private static parseWeight(Ljava/lang/String;)Ljava/math/BigDecimal;
+    .catch java/lang/NumberFormatException from TryStart to TryEnd using Handler
+TryStart:
+    new java/math/BigDecimal
+    dup
+    aload_0
+    invokespecial java/math/BigDecimal/<init>(Ljava/lang/String;)V
+    areturn
+TryEnd:
+Handler:
+    pop
+    aconst_null
+    areturn
+.end method
+
+.method public static main([Ljava/lang/String;)V
+    aconst_null
+    astore_1
+    aconst_null
+    astore_2
+    aconst_null
+    astore_3
+    aconst_null
+    astore 4
+    aconst_null
+    astore 5
+
+    aload_0
+    arraylength
+    iconst_2
+    if_icmpeq ArgsOk
+    ldc "ERROR: usage: <weight> <zone>"
+    invokestatic ParcelShippingCost/fail(Ljava/lang/String;)V
+    return
+ArgsOk:
+    aload_0
+    iconst_0
+    aaload
+    invokestatic ParcelShippingCost/parseWeight(Ljava/lang/String;)Ljava/math/BigDecimal;
+    astore_1
+    aload_1
+    ifnull BadWeight
+    aload_1
+    invokevirtual java/math/BigDecimal/signum()I
+    ifgt WeightPositive
+BadWeight:
+    ldc "ERROR: invalid weight"
+    invokestatic ParcelShippingCost/fail(Ljava/lang/String;)V
+    return
+WeightPositive:
+    aload_1
+    new java/math/BigDecimal
+    dup
+    ldc "30"
+    invokespecial java/math/BigDecimal/<init>(Ljava/lang/String;)V
+    invokevirtual java/math/BigDecimal/compareTo(Ljava/math/BigDecimal;)I
+    ifle WeightOk
+    ldc "ERROR: parcel too heavy (max 30 kg)"
+    invokestatic ParcelShippingCost/fail(Ljava/lang/String;)V
+    return
+WeightOk:
+    aload_0
+    iconst_1
+    aaload
+    astore_2
+
+    ldc "A"
+    aload_2
+    invokevirtual java/lang/String/equalsIgnoreCase(Ljava/lang/String;)Z
+    ifeq NotA
+    new java/math/BigDecimal
+    dup
+    ldc "5.00"
+    invokespecial java/math/BigDecimal/<init>(Ljava/lang/String;)V
+    astore_3
+    new java/math/BigDecimal
+    dup
+    ldc "1.50"
+    invokespecial java/math/BigDecimal/<init>(Ljava/lang/String;)V
+    astore 4
+    goto Compute
+NotA:
+    ldc "B"
+    aload_2
+    invokevirtual java/lang/String/equalsIgnoreCase(Ljava/lang/String;)Z
+    ifeq NotB
+    new java/math/BigDecimal
+    dup
+    ldc "8.00"
+    invokespecial java/math/BigDecimal/<init>(Ljava/lang/String;)V
+    astore_3
+    new java/math/BigDecimal
+    dup
+    ldc "2.25"
+    invokespecial java/math/BigDecimal/<init>(Ljava/lang/String;)V
+    astore 4
+    goto Compute
+NotB:
+    ldc "C"
+    aload_2
+    invokevirtual java/lang/String/equalsIgnoreCase(Ljava/lang/String;)Z
+    ifeq UnknownZone
+    new java/math/BigDecimal
+    dup
+    ldc "12.00"
+    invokespecial java/math/BigDecimal/<init>(Ljava/lang/String;)V
+    astore_3
+    new java/math/BigDecimal
+    dup
+    ldc "3.00"
+    invokespecial java/math/BigDecimal/<init>(Ljava/lang/String;)V
+    astore 4
+    goto Compute
+UnknownZone:
+    new java/lang/StringBuilder
+    dup
+    invokespecial java/lang/StringBuilder/<init>()V
+    ldc "ERROR: unknown zone "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    aload_2
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invokevirtual java/lang/StringBuilder/toString()Ljava/lang/String;
+    invokestatic ParcelShippingCost/fail(Ljava/lang/String;)V
+    return
+
+Compute:
+    ; billable = ceil(weight)
+    aload_1
+    iconst_0
+    getstatic java/math/RoundingMode/CEILING Ljava/math/RoundingMode;
+    invokevirtual java/math/BigDecimal/setScale(ILjava/math/RoundingMode;)Ljava/math/BigDecimal;
+    astore 5
+    ; cost = base + (billable - 1) * rate
+    aload_3
+    aload 5
+    getstatic java/math/BigDecimal/ONE Ljava/math/BigDecimal;
+    invokevirtual java/math/BigDecimal/subtract(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+    aload 4
+    invokevirtual java/math/BigDecimal/multiply(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+    invokevirtual java/math/BigDecimal/add(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+    iconst_2
+    getstatic java/math/RoundingMode/HALF_UP Ljava/math/RoundingMode;
+    invokevirtual java/math/BigDecimal/setScale(ILjava/math/RoundingMode;)Ljava/math/BigDecimal;
+    astore 5
+
+    getstatic java/lang/System/out Ljava/io/PrintStream;
+    new java/lang/StringBuilder
+    dup
+    invokespecial java/lang/StringBuilder/<init>()V
+    ldc "Shipping cost: $"
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    aload 5
+    invokevirtual java/math/BigDecimal/toPlainString()Ljava/lang/String;
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invokevirtual java/lang/StringBuilder/toString()Ljava/lang/String;
+    invokevirtual java/io/PrintStream/println(Ljava/lang/String;)V
+    return
+.end method

@@ -1,0 +1,68 @@
+.class public Greeting
+.super java/lang/Object
+
+; joinArgs: joins all arguments with single spaces
+; locals: 0 = args, 1 = StringBuilder, 2 = i
+.method private static joinArgs([Ljava/lang/String;)Ljava/lang/String;
+    new java/lang/StringBuilder
+    dup
+    invokespecial java/lang/StringBuilder/<init>()V
+    astore_1
+    iconst_0
+    istore_2
+JoinLoop:
+    iload_2
+    aload_0
+    arraylength
+    if_icmpge JoinEnd
+    iload_2
+    ifeq NoSpace
+    aload_1
+    bipush 32
+    invokevirtual java/lang/StringBuilder/append(C)Ljava/lang/StringBuilder;
+    pop
+NoSpace:
+    aload_1
+    aload_0
+    iload_2
+    aaload
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    pop
+    iinc 2 1
+    goto JoinLoop
+JoinEnd:
+    aload_1
+    invokevirtual java/lang/StringBuilder/toString()Ljava/lang/String;
+    areturn
+.end method
+
+; main: locals 0 = args, 1 = name, 2 = output line
+.method public static main([Ljava/lang/String;)V
+    aload_0
+    invokestatic Greeting/joinArgs([Ljava/lang/String;)Ljava/lang/String;
+    invokevirtual java/lang/String/trim()Ljava/lang/String;
+    astore_1
+    aload_1
+    invokevirtual java/lang/String/length()I
+    ifne HaveName
+    ldc "stranger"
+    astore_1
+HaveName:
+    new java/lang/StringBuilder
+    dup
+    invokespecial java/lang/StringBuilder/<init>()V
+    ldc "Hello, "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    aload_1
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    ldc "! Welcome to AVM.\n"
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invokevirtual java/lang/StringBuilder/toString()Ljava/lang/String;
+    astore_2
+    getstatic java/lang/System/out Ljava/io/PrintStream;
+    aload_2
+    invokevirtual java/io/PrintStream/print(Ljava/lang/String;)V
+    getstatic java/lang/System/out Ljava/io/PrintStream;
+    invokevirtual java/io/PrintStream/flush()V
+    return
+.end method

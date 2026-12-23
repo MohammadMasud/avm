@@ -1,0 +1,50 @@
+{
+  "avm": "0.1.0",
+  "name": "08-inventory-fifo",
+  "main_class": "FifoTracker",
+  "run": "java -cp proof/haiku/runs/08-inventory-fifo/asm-run2/classes FifoTracker",
+  "via": "direct bytecode (AVM-ASM)",
+  "requirement_sha256": "f04178dfd81e75ee0c33e35cb526504d432b0450d01414514ee9bfba17f53e88",
+  "summary": "A command-line program reads BUY and SELL transactions from standard input, costs sales FIFO with exact decimal arithmetic, and prints per-transaction results, the remaining inventory per SKU, and the total profit.",
+  "io_contract": "Input: standard input only, one transaction per line. Empty lines are skipped. Accepted forms: 'BUY <sku> <quantity> <unit cost>' and 'SELL <sku> <quantity> <unit price>', where tokens are separated by spaces, quantity is a positive whole number, and money is a non-negative decimal with at most two decimal places. Command-line arguments are unused.\nOutput: one line per transaction in input order. A valid BUY prints 'BOUGHT <sku> <quantity> @ <unit cost>'. A valid SELL with enough stock prints 'SOLD <sku> <quantity> revenue=<revenue> cost=<cost> profit=<profit>'. A SELL with too little stock prints 'REJECTED <sku>: only <units in stock> in stock' and changes nothing. Any other line prints 'INVALID <line>' with the original line text. All money has exactly two decimals, and profit may carry a leading minus sign.\nAfter the last input line, print 'INVENTORY', then one line per SKU that has ever had a valid BUY, sorted alphabetically by SKU in ASCII order: '<sku>: <units> units, value <remaining value at cost>'. Then print 'TOTAL PROFIT: <sum of profits of all sold transactions>'.\nExit code: 0 on normal completion, including when some lines were INVALID or REJECTED.",
+  "assumptions": [
+    "Tokens are separated by one or more spaces; the keywords BUY and SELL are case-sensitive; SKUs are case-sensitive strings.",
+    "Unit costs and unit prices are printed with exactly two decimals (for example, input 2.5 prints as 2.50) in BOUGHT, and all money in SOLD, INVENTORY and TOTAL PROFIT is also printed with two decimals.",
+    "Quantities must be positive integers; a quantity of 0, a negative number, or a non-integer makes the line INVALID.",
+    "A money value with more than two decimals, more than one decimal point, or a missing value makes the line INVALID.",
+    "An INVALID line is echoed exactly as read, with no trailing whitespace.",
+    "A SELL for a SKU that has never been bought is REJECTED with 'only 0 in stock'.",
+    "A REJECTED sale leaves the inventory unchanged and contributes nothing to the total profit.",
+    "A SKU that was bought and later fully sold still appears in INVENTORY with 0 units and value 0.00.",
+    "When no SKU has ever been bought, INVENTORY is printed with no SKU lines, followed by TOTAL PROFIT: 0.00.",
+    "Lots are consumed oldest first across BUY transactions of the same SKU, and a sale may span several lots.",
+    "Alphabetical sorting uses plain ASCII/lexicographic order of SKU strings.",
+    "The program exits with code 0 even when some input lines are INVALID or REJECTED."
+  ],
+  "tests_source": "derived by analyst from requirement",
+  "tests_passed": 6,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": true,
+      "stage": null,
+      "tests_passed": 6,
+      "tests_total": 6
+    }
+  ],
+  "backend": "claude-cli",
+  "models": [
+    "claude-haiku-5-5"
+  ],
+  "llm_cost_usd": 0.0162,
+  "build_seconds": 117.3,
+  "classes": [
+    {
+      "file": "FifoTracker.class",
+      "bytes": 5827,
+      "sha256": "864048f0f456049b3d785bb17cc86198b8c019f1397b8b107f6747a3006557e4",
+      "class_version": "49.0"
+    }
+  ],
+  "trace": "proof/haiku/runs/08-inventory-fifo/asm-run2/trace/20261222-224043"
+}

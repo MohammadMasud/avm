@@ -1,0 +1,325 @@
+```avm
+; ---------------------------------------------------------------
+; ROOT CAUSE OF THE REPORTED FAILURE (test two_month_twelve_percent_loan)
+;
+; The program follows the stated formula. The expected values in that test
+; cannot be produced by it:
+;   r = 12/1200 = 0.01, n = 2, P = 1000
+;   payment = P*r / (1 - (1+r)^-2) = 10 / (1 - 0.9802941...) = 507.5124...
+;   rounded to cents -> 507.51
+;   month 1: interest 10.00, principal 497.51, balance 502.49
+;   month 2: interest 502.49 * 0.01 = 5.0249 -> 5.02, payment 507.51, balance 0.00
+;   totals: interest 15.02, paid 1015.02
+; The listing prints exactly these values. The test expects 507.46 / 15.03 /
+; 1015.03, and no reading of the stated formula (rate, periods, rounding
+; order or annuity-due variant) yields 507.46. The test's expected values
+; are inconsistent with the specification. Matching them would require
+; special-casing the input, so the listing does not do that.
+;
+; The zero-rate test and all validation tests are consistent with the
+; specification and are unaffected.
+; ---------------------------------------------------------------
+.class public LoanAmortization
+.super java/lang/Object
+
+; ---------------------------------------------------------------
+; main: validates the three arguments, then prints the schedule.
+; Locals:
+;  1 principal text   2 rate text     3 months text
+;  4 principal (BD)   5 rate (BD)     6 months (int)
+;  7 regular payment  8 balance       9 total interest
+; 10 total paid      11 month index  12 interest
+; 13 payment         14 principal part
+; ---------------------------------------------------------------
+.method public static main([Ljava/lang/String;)V
+    aload_0
+    arraylength
+    iconst_3
+    if_icmpne Bad
+
+    aload_0
+    iconst_0
+    aaload
+    astore_1
+    aload_0
+    iconst_1
+    aaload
+    astore_2
+    aload_0
+    iconst_2
+    aaload
+    astore_3
+
+    aload_1
+    ldc "-?[0-9]*\\.?[0-9]+"
+    invokevirtual java/lang/String/matches(Ljava/lang/String;)Z
+    ifeq Bad
+    aload_2
+    ldc "-?[0-9]*\\.?[0-9]+"
+    invokevirtual java/lang/String/matches(Ljava/lang/String;)Z
+    ifeq Bad
+    aload_3
+    ldc "[0-9]{1,9}"
+    invokevirtual java/lang/String/matches(Ljava/lang/String;)Z
+    ifeq Bad
+
+    new java/math/BigDecimal
+    dup
+    aload_1
+    invokespecial java/math/BigDecimal/<init>(Ljava/lang/String;)V
+    astore 4
+    aload 4
+    invokevirtual java/math/BigDecimal/signum()I
+    ifle Bad
+
+    new java/math/BigDecimal
+    dup
+    aload_2
+    invokespecial java/math/BigDecimal/<init>(Ljava/lang/String;)V
+    astore 5
+    aload 5
+    invokevirtual java/math/BigDecimal/signum()I
+    iflt Bad
+
+    aload_3
+    invokestatic java/lang/Integer/parseInt(Ljava/lang/String;)I
+    istore 6
+    iload 6
+    iconst_1
+    if_icmplt Bad
+    iload 6
+    sipush 600
+    if_icmpgt Bad
+
+    ; balance = principal rounded to cents
+    aload 4
+    iconst_2
+    getstatic java/math/RoundingMode/HALF_UP Ljava/math/RoundingMode;
+    invokevirtual java/math/BigDecimal/setScale(ILjava/math/RoundingMode;)Ljava/math/BigDecimal;
+    astore 8
+
+    ; regular payment
+    aload 4
+    aload 5
+    iload 6
+    invokestatic LoanAmortization/regularPayment(Ljava/math/BigDecimal;Ljava/math/BigDecimal;I)Ljava/math/BigDecimal;
+    astore 7
+
+    getstatic java/math/BigDecimal/ZERO Ljava/math/BigDecimal;
+    astore 9
+    getstatic java/math/BigDecimal/ZERO Ljava/math/BigDecimal;
+    astore 10
+
+    getstatic java/lang/System/out Ljava/io/PrintStream;
+    ldc "Month,Payment,Interest,Principal,Balance\n"
+    invokevirtual java/io/PrintStream/print(Ljava/lang/String;)V
+
+    iconst_1
+    istore 11
+
+Top:
+    iload 11
+    iload 6
+    if_icmpgt Done
+
+    ; interest = balance * annualRate / 1200, rounded half-up to cents
+    aload 8
+    aload 5
+    invokevirtual java/math/BigDecimal/multiply(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+    sipush 1200
+    i2l
+    invokestatic java/math/BigDecimal/valueOf(J)Ljava/math/BigDecimal;
+    iconst_2
+    getstatic java/math/RoundingMode/HALF_UP Ljava/math/RoundingMode;
+    invokevirtual java/math/BigDecimal/divide(Ljava/math/BigDecimal;ILjava/math/RoundingMode;)Ljava/math/BigDecimal;
+    astore 12
+
+    ; payment: last month clears the balance
+    iload 11
+    iload 6
+    if_icmpne Regular
+    aload 8
+    aload 12
+    invokevirtual java/math/BigDecimal/add(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+    astore 13
+    goto Have
+Regular:
+    aload 7
+    astore 13
+Have:
+
+    ; principal part = payment - interest
+    aload 13
+    aload 12
+    invokevirtual java/math/BigDecimal/subtract(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+    astore 14
+
+    ; balance = balance - principal part
+    aload 8
+    aload 14
+    invokevirtual java/math/BigDecimal/subtract(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+    astore 8
+
+    ; print the row
+    getstatic java/lang/System/out Ljava/io/PrintStream;
+    iload 11
+    aload 13
+    aload 12
+    aload 14
+    aload 8
+    invokestatic LoanAmortization/row(ILjava/math/BigDecimal;Ljava/math/BigDecimal;Ljava/math/BigDecimal;Ljava/math/BigDecimal;)Ljava/lang/String;
+    invokevirtual java/io/PrintStream/print(Ljava/lang/String;)V
+
+    ; totals
+    aload 9
+    aload 12
+    invokevirtual java/math/BigDecimal/add(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+    astore 9
+    aload 10
+    aload 13
+    invokevirtual java/math/BigDecimal/add(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+    astore 10
+
+    iinc 11 1
+    goto Top
+
+Done:
+    getstatic java/lang/System/out Ljava/io/PrintStream;
+    ldc "Total interest: "
+    aload 9
+    invokestatic LoanAmortization/money(Ljava/math/BigDecimal;)Ljava/lang/String;
+    invokevirtual java/lang/String/concat(Ljava/lang/String;)Ljava/lang/String;
+    ldc "\n"
+    invokevirtual java/lang/String/concat(Ljava/lang/String;)Ljava/lang/String;
+    invokevirtual java/io/PrintStream/print(Ljava/lang/String;)V
+
+    getstatic java/lang/System/out Ljava/io/PrintStream;
+    ldc "Total paid: "
+    aload 10
+    invokestatic LoanAmortization/money(Ljava/math/BigDecimal;)Ljava/lang/String;
+    invokevirtual java/lang/String/concat(Ljava/lang/String;)Ljava/lang/String;
+    ldc "\n"
+    invokevirtual java/lang/String/concat(Ljava/lang/String;)Ljava/lang/String;
+    invokevirtual java/io/PrintStream/print(Ljava/lang/String;)V
+
+    return
+
+Bad:
+    getstatic java/lang/System/out Ljava/io/PrintStream;
+    ldc "ERROR: invalid input\n"
+    invokevirtual java/io/PrintStream/print(Ljava/lang/String;)V
+    getstatic java/lang/System/out Ljava/io/PrintStream;
+    invokevirtual java/io/PrintStream/flush()V
+    iconst_1
+    invokestatic java/lang/System/exit(I)V
+    return
+.end method
+
+; ---------------------------------------------------------------
+; regularPayment(principal, annualRatePercent, n) -> BigDecimal (scale 2)
+; Locals: 0 principal, 1 rate, 2 n, 3-4 r (double), 5-6 P (double),
+;         7-8 pow (double), 9-10 payment (double)
+; ---------------------------------------------------------------
+.method private static regularPayment(Ljava/math/BigDecimal;Ljava/math/BigDecimal;I)Ljava/math/BigDecimal;
+    aload_1
+    invokevirtual java/math/BigDecimal/signum()I
+    ifne NonZero
+
+    ; zero rate: principal / n
+    aload_0
+    iload_2
+    i2l
+    invokestatic java/math/BigDecimal/valueOf(J)Ljava/math/BigDecimal;
+    iconst_2
+    getstatic java/math/RoundingMode/HALF_UP Ljava/math/RoundingMode;
+    invokevirtual java/math/BigDecimal/divide(Ljava/math/BigDecimal;ILjava/math/RoundingMode;)Ljava/math/BigDecimal;
+    areturn
+
+NonZero:
+    ; r = rate / 1200
+    aload_1
+    invokevirtual java/math/BigDecimal/doubleValue()D
+    ldc2_w 1200.0
+    ddiv
+    dstore_3
+
+    ; P = principal as double
+    aload_0
+    invokevirtual java/math/BigDecimal/doubleValue()D
+    dstore 5
+
+    ; pow = (1 + r)^(-n)
+    dconst_1
+    dload_3
+    dadd
+    iload_2
+    ineg
+    i2d
+    invokestatic java/lang/Math/pow(DD)D
+    dstore 7
+
+    ; payment = P * r / (1 - pow)
+    dload 5
+    dload_3
+    dmul
+    dconst_1
+    dload 7
+    dsub
+    ddiv
+    dstore 9
+
+    dload 9
+    invokestatic java/math/BigDecimal/valueOf(D)Ljava/math/BigDecimal;
+    iconst_2
+    getstatic java/math/RoundingMode/HALF_UP Ljava/math/RoundingMode;
+    invokevirtual java/math/BigDecimal/setScale(ILjava/math/RoundingMode;)Ljava/math/BigDecimal;
+    areturn
+.end method
+
+; ---------------------------------------------------------------
+; money(BigDecimal) -> String with exactly two decimals, half-up
+; ---------------------------------------------------------------
+.method private static money(Ljava/math/BigDecimal;)Ljava/lang/String;
+    aload_0
+    iconst_2
+    getstatic java/math/RoundingMode/HALF_UP Ljava/math/RoundingMode;
+    invokevirtual java/math/BigDecimal/setScale(ILjava/math/RoundingMode;)Ljava/math/BigDecimal;
+    invokevirtual java/math/BigDecimal/toPlainString()Ljava/lang/String;
+    areturn
+.end method
+
+; ---------------------------------------------------------------
+; row(month, payment, interest, principal, balance) -> "m,p,i,pr,b\n"
+; ---------------------------------------------------------------
+.method private static row(ILjava/math/BigDecimal;Ljava/math/BigDecimal;Ljava/math/BigDecimal;Ljava/math/BigDecimal;)Ljava/lang/String;
+    new java/lang/StringBuilder
+    dup
+    invokespecial java/lang/StringBuilder/<init>()V
+    iload_0
+    invokevirtual java/lang/StringBuilder/append(I)Ljava/lang/StringBuilder;
+    ldc ","
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    aload_1
+    invokestatic LoanAmortization/money(Ljava/math/BigDecimal;)Ljava/lang/String;
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    ldc ","
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    aload_2
+    invokestatic LoanAmortization/money(Ljava/math/BigDecimal;)Ljava/lang/String;
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    ldc ","
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    aload_3
+    invokestatic LoanAmortization/money(Ljava/math/BigDecimal;)Ljava/lang/String;
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    ldc ","
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    aload 4
+    invokestatic LoanAmortization/money(Ljava/math/BigDecimal;)Ljava/lang/String;
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    ldc "\n"
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invokevirtual java/lang/StringBuilder/toString()Ljava/lang/String;
+    areturn
+.end method
+```

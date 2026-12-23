@@ -1,0 +1,47 @@
+{
+  "avm": "0.1.0",
+  "name": "04-bank-ledger",
+  "main_class": "BankLedger",
+  "run": "java -cp proof/runs/04-bank-ledger/asm-run1/classes BankLedger",
+  "via": "direct bytecode (AVM-ASM)",
+  "requirement_sha256": "3def394a6eb97a0c6768d009f1aea132d1a5ea9886d4f85cf9a76ff81f5bade8",
+  "summary": "Reads banking commands (OPEN, DEPOSIT, WITHDRAW, TRANSFER, BALANCE) from standard input, applies them with exact decimal arithmetic, prints a result or error line per command, and ends with the final balances sorted by account name.",
+  "io_contract": "Invocation: java BankLedger (no command-line arguments). Input: standard input, read to end of input, one command per line. Lines that are empty are ignored and produce no output. A line is split into words on single spaces. Commands: 'OPEN <account> <amount>' (3 words), 'DEPOSIT <account> <amount>' (3 words), 'WITHDRAW <account> <amount>' (3 words), 'TRANSFER <from> <to> <amount>' (4 words), 'BALANCE <account>' (2 words). Command words are case-sensitive and uppercase. Validation for each command happens in this order, and the first failure prints its error with no effect on state: (1) unknown command word or wrong word count prints 'Error: invalid command'; (2) OPEN of an existing account prints 'Error: account <account> already exists', and any other command naming a non-existent account prints 'Error: unknown account <account>' (for TRANSFER, <from> is checked before <to>); (3) an amount that is not a valid number, or is not greater than zero, prints 'Error: amount must be positive'; (4) a WITHDRAW or TRANSFER larger than the source balance prints 'Error: insufficient funds in <account>'. Withdrawing or transferring exactly the full balance is allowed. Success outputs: 'Opened <account> with <amount>', 'Deposited <amount> to <account>. Balance: <balance>', 'Withdrew <amount> from <account>. Balance: <balance>', 'Transferred <amount> from <from> to <to>', '<account>: <balance>'. All amounts and balances are printed with exactly two decimals, a '.' decimal separator, no thousands grouping and no currency symbol. Arithmetic must be exact (BigDecimal or integer cents). After the input ends, the program prints '--- Final balances ---' and then one line '<account>: <balance>' per account, sorted by plain case-sensitive string comparison (ordinal: uppercase before lowercase). If there are no accounts, only the header is printed. Every output line ends with '\\n'. Exit code is always 0.",
+  "assumptions": [
+    "A valid amount matches the pattern of one or more digits, optionally followed by '.' and one or two digits (for example 10, 10.5, 10.50). Anything else is treated as not a valid number and prints 'Error: amount must be positive'. This includes signs, more than two decimals, exponents, letters and a leading or trailing '.'. A negative value such as -5 also gets this error.",
+    "Amounts are echoed in normalized two-decimal form (for example 100 prints as 100.00 and 0.1 prints as 0.10).",
+    "Command words are case-sensitive, so 'deposit' is an invalid command.",
+    "Since words are separated by single spaces, a line is split on single spaces exactly. Extra spaces create empty words, which makes the word count wrong. A trailing '\\r' (Windows line ending) is stripped before parsing.",
+    "Account names are any non-empty token without spaces and are case-sensitive ('Alice' and 'alice' are different accounts).",
+    "A withdrawal or transfer equal to the available balance is allowed and leaves a balance of 0.00. Only amounts strictly greater than the balance are rejected.",
+    "OPEN with an invalid or non-positive initial amount fails with 'Error: amount must be positive' and does not create the account.",
+    "The requirement does not address TRANSFER from an account to itself. If all checks pass it is treated as a normal transfer with no net change. This case is not tested.",
+    "The program always exits with code 0. Command errors are reported on standard output, not as a failing exit code."
+  ],
+  "tests_source": "derived by analyst from requirement",
+  "tests_passed": 8,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": true,
+      "stage": null,
+      "tests_passed": 8,
+      "tests_total": 8
+    }
+  ],
+  "backend": "claude-cli",
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "llm_cost_usd": 0.3578,
+  "build_seconds": 114.9,
+  "classes": [
+    {
+      "file": "BankLedger.class",
+      "bytes": 5741,
+      "sha256": "4ff3e50fda602b4a1536f532fcd4fd8b6842d6a77516e7de3d14c8cf8dc6d6c0",
+      "class_version": "49.0"
+    }
+  ],
+  "trace": "proof/runs/04-bank-ledger/asm-run1/trace/20261222-222705"
+}

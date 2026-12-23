@@ -1,0 +1,19 @@
+TEST one_year_12pct: PASS
+
+TEST six_months: PASS
+
+TEST zero_rate: PASS
+
+TEST single_payment: PASS
+
+TEST cents_principal: PASS
+
+TEST bad_rate: PASS
+
+TEST zero_months: PASS
+
+TEST negative_principal: PASS
+
+TEST missing_args: PASS
+
+TEST fractional_months: PASS

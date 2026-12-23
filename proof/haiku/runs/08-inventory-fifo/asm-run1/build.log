@@ -1,0 +1,11 @@
+AVM build: 08-inventory-fifo  (via asm, backend claude-cli)
+[1/5] analyzing requirement
+    analyze-1: 24s, $0.003
+      main class FifoInventory, 6 acceptance tests (derived by analyst from requirement)
+[2/5] generating bytecode (attempt 1)
+    generate: 115s, $0.017
+[3/5] assembling
+[4/5] running 6 tests on the JVM
+      -> PASS (6/6 tests)
+done: 1 class file(s) in proof/haiku/runs/08-inventory-fifo/asm-run1/classes (1 attempt(s), 141s)
+run it with:  java -cp proof/haiku/runs/08-inventory-fifo/asm-run1/classes FifoInventory

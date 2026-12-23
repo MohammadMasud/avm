@@ -1,0 +1,45 @@
+{
+  "avm": "0.1.0",
+  "name": "07-loan-schedule",
+  "main_class": "LoanAmortization",
+  "run": "java -cp proof/runs/07-loan-schedule/asm-run2/classes LoanAmortization",
+  "via": "direct bytecode (AVM-ASM)",
+  "requirement_sha256": "397789517e593a09c896761e0ac2b6fa2fa485d5609f7632916ebc326b3ca150",
+  "summary": "Prints the month-by-month repayment schedule of a fixed-rate loan as CSV, followed by the total interest and the total amount paid.",
+  "io_contract": "Invocation: java LoanAmortization <principal> <annualRatePercent> <months>. Exactly three command-line arguments are required and standard input is not read. principal is a decimal number greater than 0. annualRatePercent is a decimal number of 0 or more. months is a whole number from 1 to 600. Let r = annualRate/1200. The regular payment is principal*r/(1-(1+r)^(-n)), computed in double precision and rounded half-up to cents. When the rate is 0, the payment is principal/n rounded half-up to cents. For each month m from 1 to n: interest = balance*annualRate/1200, computed exactly and rounded half-up to cents. For months before n, payment = the regular payment. For month n, payment = balance + interest. Principal part = payment - interest, and new balance = balance - principal part, so month n ends at 0.00. Output goes to stdout, with each line terminated by '\\n'. The first line is the header 'Month,Payment,Interest,Principal,Balance'. Then there is one line per month: '<m>,<payment>,<interest>,<principal>,<balance>'. Then 'Total interest: <sum of interest>' and 'Total paid: <sum of payments>'. All amounts are printed with exactly two decimals, with no thousands separators and no currency symbol. Exit code is 0 on success. On any invalid input, the program prints 'ERROR: invalid input\\n' to stdout and exits with code 1. Invalid input means: a wrong argument count, a non-numeric value, principal <= 0, a negative rate, months that are not a whole number, or months outside 1..600.",
+  "assumptions": [
+    "The error message is printed to standard output, and nothing else is printed on error.",
+    "Every output line, including the last one, ends with a newline.",
+    "Money arithmetic outside the regular-payment formula uses exact decimal arithmetic (BigDecimal) with HALF_UP rounding to 2 decimals.",
+    "When the rate is zero, interest is 0.00 every month and the zero-rate payment formula is used.",
+    "Months must be written as an integer literal. A value like '12.5' is rejected as not a whole number.",
+    "Negative month numbers are never printed. Month numbers are plain integers starting at 1.",
+    "Totals are the sums of the printed, rounded per-month values."
+  ],
+  "tests_source": "derived by analyst from requirement",
+  "tests_passed": 8,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": true,
+      "stage": null,
+      "tests_passed": 8,
+      "tests_total": 8
+    }
+  ],
+  "backend": "claude-cli",
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "llm_cost_usd": 0.2386,
+  "build_seconds": 93.4,
+  "classes": [
+    {
+      "file": "LoanAmortization.class",
+      "bytes": 3110,
+      "sha256": "18a4528b286774ff31fd668445ca4d5c98fde88f4f84e22868ab49b3decc0cb4",
+      "class_version": "49.0"
+    }
+  ],
+  "trace": "proof/runs/07-loan-schedule/asm-run2/trace/20261222-223220"
+}

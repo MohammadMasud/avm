@@ -1,0 +1,54 @@
+{
+  "avm": "0.1.0",
+  "name": "05-invoice",
+  "main_class": "InvoiceCalculator",
+  "run": "java -cp proof/runs/05-invoice/java-run1/classes InvoiceCalculator",
+  "via": "java baseline",
+  "requirement_sha256": "347fa2092986af3c40fbdc561f0c4f7bf7390b9122b6f689efe089c4ec8d9b38",
+  "summary": "Reads semicolon-separated order lines from standard input and prints each line total followed by an invoice summary with subtotal, discount, tax and total.",
+  "io_contract": "Arguments: none; any given are ignored. Standard input: zero or more rows, each formatted `<item name>;<quantity>;<unit price>`, read until end of input. Empty rows are ignored and produce no output. A row is valid when it has exactly three semicolon-separated fields, the quantity is a positive whole number, and the unit price is a non-negative decimal number. Standard output: for each non-empty row, in input order, either `<item name> x<quantity> @ <unit price> = <line total>` if valid, or `Invalid line: <row>` (the original row text) if malformed. Malformed rows do not contribute to any amount. After all rows, exactly four lines are always printed: `Subtotal: <subtotal>`, `Discount: <discount>`, `Tax: <tax>`, `Total: <total>`. Computation uses exact decimal arithmetic, rounding each result to cents half-up: line total = quantity * unit price; subtotal = sum of line totals; discount = 10% of subtotal if subtotal >= 500.00, otherwise 0.00; tax = 8.25% of (subtotal - discount); total = subtotal - discount + tax. All amounts are printed with exactly two decimals, a '.' decimal point regardless of locale, no currency symbol and no thousands separator. Every output line ends with a newline (\\n). Nothing is written to standard error. Exit code: always 0, including when rows are malformed or input is empty.",
+  "assumptions": [
+    "The exit code is 0 even when some or all rows are malformed, because the requirement says to skip them and carry on.",
+    "If there are no valid order lines, including when input is empty, the four summary lines are still printed with 0.00 amounts.",
+    "Invalid line messages go to standard output, in the position where the order line would have appeared.",
+    "Rows containing only whitespace are treated as empty and ignored.",
+    "Whitespace around individual fields is trimmed before validation and printing, while the Invalid line message shows the row as it was entered.",
+    "A unit price of zero is valid because the requirement only rejects prices that are not non-negative numbers.",
+    "Unit prices with fewer than two decimals are accepted and printed with two decimals, for example 1.5 is printed as 1.50.",
+    "If a unit price has more than two decimals, the exact price is used to calculate the line total, which is then rounded half-up; the displayed unit price is also rounded half-up to two decimals.",
+    "The item name is not validated, since the requirement does not list an empty name as a malformed condition.",
+    "Repeated item names are treated as separate order lines and are not merged."
+  ],
+  "tests_source": "derived by analyst from requirement",
+  "tests_passed": 7,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": true,
+      "stage": null,
+      "tests_passed": 7,
+      "tests_total": 7
+    }
+  ],
+  "backend": "claude-cli",
+  "models": [
+    "claude-opus-5-6"
+  ],
+  "llm_cost_usd": 0.1302,
+  "build_seconds": 38.1,
+  "classes": [
+    {
+      "file": "InvoiceCalculator$OrderLine.class",
+      "bytes": 1361,
+      "sha256": "e8738e26ea94ecd851eb3956f21ac892363540fa7b2ed00ba342c2003fe47f64",
+      "class_version": "52.0"
+    },
+    {
+      "file": "InvoiceCalculator.class",
+      "bytes": 3374,
+      "sha256": "fa58e1de9e06bed4de16e571c6cdc81b18cad74692410d8343dfe694f279367d",
+      "class_version": "52.0"
+    }
+  ],
+  "trace": "proof/runs/05-invoice/java-run1/trace/20261222-223559"
+}

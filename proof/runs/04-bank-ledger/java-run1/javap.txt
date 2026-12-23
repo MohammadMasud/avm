@@ -1,0 +1,1178 @@
+Classfile proof/runs/04-bank-ledger/java-run1/classes/BankLedger.class
+  Last modified Dec 22, 2026; size 5872 bytes
+  MD5 checksum cb3a41ee644b9d13895318e2dca3229b
+  Compiled from "BankLedger.java"
+public class BankLedger
+  minor version: 0
+  major version: 52
+  flags: ACC_PUBLIC, ACC_SUPER
+Constant pool:
+    #1 = Methodref          #88.#133      // java/lang/Object."<init>":()V
+    #2 = Class              #134          // java/util/TreeMap
+    #3 = Methodref          #2.#133       // java/util/TreeMap."<init>":()V
+    #4 = Fieldref           #16.#135      // BankLedger.accounts:Ljava/util/Map;
+    #5 = Class              #136          // java/io/BufferedReader
+    #6 = Class              #137          // java/io/InputStreamReader
+    #7 = Fieldref           #138.#139     // java/lang/System.in:Ljava/io/InputStream;
+    #8 = Fieldref           #140.#141     // java/nio/charset/StandardCharsets.UTF_8:Ljava/nio/charset/Charset;
+    #9 = Methodref          #6.#142       // java/io/InputStreamReader."<init>":(Ljava/io/InputStream;Ljava/nio/charset/Charset;)V
+   #10 = Methodref          #5.#143       // java/io/BufferedReader."<init>":(Ljava/io/Reader;)V
+   #11 = Class              #144          // java/io/PrintWriter
+   #12 = Class              #145          // java/io/OutputStreamWriter
+   #13 = Fieldref           #138.#146     // java/lang/System.out:Ljava/io/PrintStream;
+   #14 = Methodref          #12.#147      // java/io/OutputStreamWriter."<init>":(Ljava/io/OutputStream;Ljava/nio/charset/Charset;)V
+   #15 = Methodref          #11.#148      // java/io/PrintWriter."<init>":(Ljava/io/Writer;)V
+   #16 = Class              #149          // BankLedger
+   #17 = Methodref          #16.#133      // BankLedger."<init>":()V
+   #18 = Methodref          #5.#150       // java/io/BufferedReader.readLine:()Ljava/lang/String;
+   #19 = Methodref          #35.#151      // java/lang/String.trim:()Ljava/lang/String;
+   #20 = Methodref          #35.#152      // java/lang/String.isEmpty:()Z
+   #21 = Class              #153          // java/lang/StringBuilder
+   #22 = Methodref          #21.#133      // java/lang/StringBuilder."<init>":()V
+   #23 = Methodref          #16.#154      // BankLedger.process:(Ljava/lang/String;)Ljava/lang/String;
+   #24 = Methodref          #21.#155      // java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+   #25 = String             #156          // \n
+   #26 = Methodref          #21.#157      // java/lang/StringBuilder.toString:()Ljava/lang/String;
+   #27 = Methodref          #11.#158      // java/io/PrintWriter.print:(Ljava/lang/String;)V
+   #28 = String             #159          // --- Final balances ---\n
+   #29 = InterfaceMethodref #160.#161     // java/util/Map.entrySet:()Ljava/util/Set;
+   #30 = InterfaceMethodref #162.#163     // java/util/Set.iterator:()Ljava/util/Iterator;
+   #31 = InterfaceMethodref #164.#165     // java/util/Iterator.hasNext:()Z
+   #32 = InterfaceMethodref #164.#166     // java/util/Iterator.next:()Ljava/lang/Object;
+   #33 = Class              #167          // java/util/Map$Entry
+   #34 = InterfaceMethodref #33.#170      // java/util/Map$Entry.getKey:()Ljava/lang/Object;
+   #35 = Class              #171          // java/lang/String
+   #36 = String             #172          // :
+   #37 = InterfaceMethodref #33.#173      // java/util/Map$Entry.getValue:()Ljava/lang/Object;
+   #38 = Class              #174          // java/math/BigDecimal
+   #39 = Methodref          #16.#175      // BankLedger.format:(Ljava/math/BigDecimal;)Ljava/lang/String;
+   #40 = Methodref          #11.#176      // java/io/PrintWriter.flush:()V
+   #41 = String             #177          //
+   #42 = Methodref          #35.#178      // java/lang/String.split:(Ljava/lang/String;I)[Ljava/lang/String;
+   #43 = String             #179          // Error: invalid command
+   #44 = Methodref          #35.#180      // java/lang/String.hashCode:()I
+   #45 = String             #181          // OPEN
+   #46 = Methodref          #35.#182      // java/lang/String.equals:(Ljava/lang/Object;)Z
+   #47 = String             #183          // DEPOSIT
+   #48 = String             #184          // WITHDRAW
+   #49 = String             #185          // TRANSFER
+   #50 = String             #186          // BALANCE
+   #51 = Methodref          #16.#187      // BankLedger.open:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+   #52 = Methodref          #16.#188      // BankLedger.deposit:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+   #53 = Methodref          #16.#189      // BankLedger.withdraw:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+   #54 = Methodref          #16.#190      // BankLedger.transfer:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+   #55 = Methodref          #16.#191      // BankLedger.balance:(Ljava/lang/String;)Ljava/lang/String;
+   #56 = InterfaceMethodref #160.#192     // java/util/Map.containsKey:(Ljava/lang/Object;)Z
+   #57 = String             #193          // Error: account
+   #58 = String             #194          //  already exists
+   #59 = Methodref          #16.#195      // BankLedger.parseAmount:(Ljava/lang/String;)Ljava/math/BigDecimal;
+   #60 = String             #196          // Error: amount must be positive
+   #61 = InterfaceMethodref #160.#197     // java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+   #62 = String             #198          // Opened
+   #63 = String             #199          //  with
+   #64 = Methodref          #16.#200      // BankLedger.unknown:(Ljava/lang/String;)Ljava/lang/String;
+   #65 = InterfaceMethodref #160.#201     // java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+   #66 = Methodref          #38.#202      // java/math/BigDecimal.add:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+   #67 = String             #203          // Deposited
+   #68 = String             #204          //  to
+   #69 = String             #205          // . Balance:
+   #70 = Methodref          #38.#206      // java/math/BigDecimal.compareTo:(Ljava/math/BigDecimal;)I
+   #71 = Methodref          #16.#207      // BankLedger.insufficient:(Ljava/lang/String;)Ljava/lang/String;
+   #72 = Methodref          #38.#208      // java/math/BigDecimal.subtract:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+   #73 = String             #209          // Withdrew
+   #74 = String             #210          //  from
+   #75 = String             #211          // Transferred
+   #76 = String             #212          // Error: unknown account
+   #77 = String             #213          // Error: insufficient funds in
+   #78 = Fieldref           #16.#214      // BankLedger.AMOUNT:Ljava/util/regex/Pattern;
+   #79 = Methodref          #215.#216     // java/util/regex/Pattern.matcher:(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+   #80 = Methodref          #217.#218     // java/util/regex/Matcher.matches:()Z
+   #81 = Methodref          #38.#219      // java/math/BigDecimal."<init>":(Ljava/lang/String;)V
+   #82 = Methodref          #38.#220      // java/math/BigDecimal.signum:()I
+   #83 = Fieldref           #221.#222     // java/math/RoundingMode.UNNECESSARY:Ljava/math/RoundingMode;
+   #84 = Methodref          #38.#223      // java/math/BigDecimal.setScale:(ILjava/math/RoundingMode;)Ljava/math/BigDecimal;
+   #85 = Methodref          #38.#224      // java/math/BigDecimal.toPlainString:()Ljava/lang/String;
+   #86 = String             #225          // \+?([0-9]+(\.[0-9]{0,2})?|\.[0-9]{1,2})
+   #87 = Methodref          #215.#226     // java/util/regex/Pattern.compile:(Ljava/lang/String;)Ljava/util/regex/Pattern;
+   #88 = Class              #227          // java/lang/Object
+   #89 = Utf8               INVALID_COMMAND
+   #90 = Utf8               Ljava/lang/String;
+   #91 = Utf8               ConstantValue
+   #92 = Utf8               INVALID_AMOUNT
+   #93 = Utf8               AMOUNT
+   #94 = Utf8               Ljava/util/regex/Pattern;
+   #95 = Utf8               accounts
+   #96 = Utf8               Ljava/util/Map;
+   #97 = Utf8               Signature
+   #98 = Utf8               Ljava/util/Map<Ljava/lang/String;Ljava/math/BigDecimal;>;
+   #99 = Utf8               <init>
+  #100 = Utf8               ()V
+  #101 = Utf8               Code
+  #102 = Utf8               LineNumberTable
+  #103 = Utf8               main
+  #104 = Utf8               ([Ljava/lang/String;)V
+  #105 = Utf8               StackMapTable
+  #106 = Class              #136          // java/io/BufferedReader
+  #107 = Class              #144          // java/io/PrintWriter
+  #108 = Class              #149          // BankLedger
+  #109 = Class              #171          // java/lang/String
+  #110 = Class              #228          // java/util/Iterator
+  #111 = Utf8               Exceptions
+  #112 = Class              #229          // java/io/IOException
+  #113 = Utf8               process
+  #114 = Utf8               (Ljava/lang/String;)Ljava/lang/String;
+  #115 = Class              #230          // "[Ljava/lang/String;"
+  #116 = Utf8               open
+  #117 = Utf8               (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+  #118 = Class              #174          // java/math/BigDecimal
+  #119 = Utf8               deposit
+  #120 = Utf8               withdraw
+  #121 = Utf8               transfer
+  #122 = Utf8               (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+  #123 = Utf8               balance
+  #124 = Utf8               unknown
+  #125 = Utf8               insufficient
+  #126 = Utf8               parseAmount
+  #127 = Utf8               (Ljava/lang/String;)Ljava/math/BigDecimal;
+  #128 = Utf8               format
+  #129 = Utf8               (Ljava/math/BigDecimal;)Ljava/lang/String;
+  #130 = Utf8               <clinit>
+  #131 = Utf8               SourceFile
+  #132 = Utf8               BankLedger.java
+  #133 = NameAndType        #99:#100      // "<init>":()V
+  #134 = Utf8               java/util/TreeMap
+  #135 = NameAndType        #95:#96       // accounts:Ljava/util/Map;
+  #136 = Utf8               java/io/BufferedReader
+  #137 = Utf8               java/io/InputStreamReader
+  #138 = Class              #231          // java/lang/System
+  #139 = NameAndType        #232:#233     // in:Ljava/io/InputStream;
+  #140 = Class              #234          // java/nio/charset/StandardCharsets
+  #141 = NameAndType        #235:#236     // UTF_8:Ljava/nio/charset/Charset;
+  #142 = NameAndType        #99:#237      // "<init>":(Ljava/io/InputStream;Ljava/nio/charset/Charset;)V
+  #143 = NameAndType        #99:#238      // "<init>":(Ljava/io/Reader;)V
+  #144 = Utf8               java/io/PrintWriter
+  #145 = Utf8               java/io/OutputStreamWriter
+  #146 = NameAndType        #239:#240     // out:Ljava/io/PrintStream;
+  #147 = NameAndType        #99:#241      // "<init>":(Ljava/io/OutputStream;Ljava/nio/charset/Charset;)V
+  #148 = NameAndType        #99:#242      // "<init>":(Ljava/io/Writer;)V
+  #149 = Utf8               BankLedger
+  #150 = NameAndType        #243:#244     // readLine:()Ljava/lang/String;
+  #151 = NameAndType        #245:#244     // trim:()Ljava/lang/String;
+  #152 = NameAndType        #246:#247     // isEmpty:()Z
+  #153 = Utf8               java/lang/StringBuilder
+  #154 = NameAndType        #113:#114     // process:(Ljava/lang/String;)Ljava/lang/String;
+  #155 = NameAndType        #248:#249     // append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  #156 = Utf8               \n
+  #157 = NameAndType        #250:#244     // toString:()Ljava/lang/String;
+  #158 = NameAndType        #251:#252     // print:(Ljava/lang/String;)V
+  #159 = Utf8               --- Final balances ---\n
+  #160 = Class              #253          // java/util/Map
+  #161 = NameAndType        #254:#255     // entrySet:()Ljava/util/Set;
+  #162 = Class              #256          // java/util/Set
+  #163 = NameAndType        #257:#258     // iterator:()Ljava/util/Iterator;
+  #164 = Class              #228          // java/util/Iterator
+  #165 = NameAndType        #259:#247     // hasNext:()Z
+  #166 = NameAndType        #260:#261     // next:()Ljava/lang/Object;
+  #167 = Utf8               java/util/Map$Entry
+  #168 = Utf8               Entry
+  #169 = Utf8               InnerClasses
+  #170 = NameAndType        #262:#261     // getKey:()Ljava/lang/Object;
+  #171 = Utf8               java/lang/String
+  #172 = Utf8               :
+  #173 = NameAndType        #263:#261     // getValue:()Ljava/lang/Object;
+  #174 = Utf8               java/math/BigDecimal
+  #175 = NameAndType        #128:#129     // format:(Ljava/math/BigDecimal;)Ljava/lang/String;
+  #176 = NameAndType        #264:#100     // flush:()V
+  #177 = Utf8
+  #178 = NameAndType        #265:#266     // split:(Ljava/lang/String;I)[Ljava/lang/String;
+  #179 = Utf8               Error: invalid command
+  #180 = NameAndType        #267:#268     // hashCode:()I
+  #181 = Utf8               OPEN
+  #182 = NameAndType        #269:#270     // equals:(Ljava/lang/Object;)Z
+  #183 = Utf8               DEPOSIT
+  #184 = Utf8               WITHDRAW
+  #185 = Utf8               TRANSFER
+  #186 = Utf8               BALANCE
+  #187 = NameAndType        #116:#117     // open:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+  #188 = NameAndType        #119:#117     // deposit:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+  #189 = NameAndType        #120:#117     // withdraw:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+  #190 = NameAndType        #121:#122     // transfer:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+  #191 = NameAndType        #123:#114     // balance:(Ljava/lang/String;)Ljava/lang/String;
+  #192 = NameAndType        #271:#270     // containsKey:(Ljava/lang/Object;)Z
+  #193 = Utf8               Error: account
+  #194 = Utf8                already exists
+  #195 = NameAndType        #126:#127     // parseAmount:(Ljava/lang/String;)Ljava/math/BigDecimal;
+  #196 = Utf8               Error: amount must be positive
+  #197 = NameAndType        #272:#273     // put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+  #198 = Utf8               Opened
+  #199 = Utf8                with
+  #200 = NameAndType        #124:#114     // unknown:(Ljava/lang/String;)Ljava/lang/String;
+  #201 = NameAndType        #274:#275     // get:(Ljava/lang/Object;)Ljava/lang/Object;
+  #202 = NameAndType        #276:#277     // add:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+  #203 = Utf8               Deposited
+  #204 = Utf8                to
+  #205 = Utf8               . Balance:
+  #206 = NameAndType        #278:#279     // compareTo:(Ljava/math/BigDecimal;)I
+  #207 = NameAndType        #125:#114     // insufficient:(Ljava/lang/String;)Ljava/lang/String;
+  #208 = NameAndType        #280:#277     // subtract:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+  #209 = Utf8               Withdrew
+  #210 = Utf8                from
+  #211 = Utf8               Transferred
+  #212 = Utf8               Error: unknown account
+  #213 = Utf8               Error: insufficient funds in
+  #214 = NameAndType        #93:#94       // AMOUNT:Ljava/util/regex/Pattern;
+  #215 = Class              #281          // java/util/regex/Pattern
+  #216 = NameAndType        #282:#283     // matcher:(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+  #217 = Class              #284          // java/util/regex/Matcher
+  #218 = NameAndType        #285:#247     // matches:()Z
+  #219 = NameAndType        #99:#252      // "<init>":(Ljava/lang/String;)V
+  #220 = NameAndType        #286:#268     // signum:()I
+  #221 = Class              #287          // java/math/RoundingMode
+  #222 = NameAndType        #288:#289     // UNNECESSARY:Ljava/math/RoundingMode;
+  #223 = NameAndType        #290:#291     // setScale:(ILjava/math/RoundingMode;)Ljava/math/BigDecimal;
+  #224 = NameAndType        #292:#244     // toPlainString:()Ljava/lang/String;
+  #225 = Utf8               \+?([0-9]+(\.[0-9]{0,2})?|\.[0-9]{1,2})
+  #226 = NameAndType        #293:#294     // compile:(Ljava/lang/String;)Ljava/util/regex/Pattern;
+  #227 = Utf8               java/lang/Object
+  #228 = Utf8               java/util/Iterator
+  #229 = Utf8               java/io/IOException
+  #230 = Utf8               [Ljava/lang/String;
+  #231 = Utf8               java/lang/System
+  #232 = Utf8               in
+  #233 = Utf8               Ljava/io/InputStream;
+  #234 = Utf8               java/nio/charset/StandardCharsets
+  #235 = Utf8               UTF_8
+  #236 = Utf8               Ljava/nio/charset/Charset;
+  #237 = Utf8               (Ljava/io/InputStream;Ljava/nio/charset/Charset;)V
+  #238 = Utf8               (Ljava/io/Reader;)V
+  #239 = Utf8               out
+  #240 = Utf8               Ljava/io/PrintStream;
+  #241 = Utf8               (Ljava/io/OutputStream;Ljava/nio/charset/Charset;)V
+  #242 = Utf8               (Ljava/io/Writer;)V
+  #243 = Utf8               readLine
+  #244 = Utf8               ()Ljava/lang/String;
+  #245 = Utf8               trim
+  #246 = Utf8               isEmpty
+  #247 = Utf8               ()Z
+  #248 = Utf8               append
+  #249 = Utf8               (Ljava/lang/String;)Ljava/lang/StringBuilder;
+  #250 = Utf8               toString
+  #251 = Utf8               print
+  #252 = Utf8               (Ljava/lang/String;)V
+  #253 = Utf8               java/util/Map
+  #254 = Utf8               entrySet
+  #255 = Utf8               ()Ljava/util/Set;
+  #256 = Utf8               java/util/Set
+  #257 = Utf8               iterator
+  #258 = Utf8               ()Ljava/util/Iterator;
+  #259 = Utf8               hasNext
+  #260 = Utf8               next
+  #261 = Utf8               ()Ljava/lang/Object;
+  #262 = Utf8               getKey
+  #263 = Utf8               getValue
+  #264 = Utf8               flush
+  #265 = Utf8               split
+  #266 = Utf8               (Ljava/lang/String;I)[Ljava/lang/String;
+  #267 = Utf8               hashCode
+  #268 = Utf8               ()I
+  #269 = Utf8               equals
+  #270 = Utf8               (Ljava/lang/Object;)Z
+  #271 = Utf8               containsKey
+  #272 = Utf8               put
+  #273 = Utf8               (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+  #274 = Utf8               get
+  #275 = Utf8               (Ljava/lang/Object;)Ljava/lang/Object;
+  #276 = Utf8               add
+  #277 = Utf8               (Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+  #278 = Utf8               compareTo
+  #279 = Utf8               (Ljava/math/BigDecimal;)I
+  #280 = Utf8               subtract
+  #281 = Utf8               java/util/regex/Pattern
+  #282 = Utf8               matcher
+  #283 = Utf8               (Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+  #284 = Utf8               java/util/regex/Matcher
+  #285 = Utf8               matches
+  #286 = Utf8               signum
+  #287 = Utf8               java/math/RoundingMode
+  #288 = Utf8               UNNECESSARY
+  #289 = Utf8               Ljava/math/RoundingMode;
+  #290 = Utf8               setScale
+  #291 = Utf8               (ILjava/math/RoundingMode;)Ljava/math/BigDecimal;
+  #292 = Utf8               toPlainString
+  #293 = Utf8               compile
+  #294 = Utf8               (Ljava/lang/String;)Ljava/util/regex/Pattern;
+{
+  private static final java.lang.String INVALID_COMMAND;
+    descriptor: Ljava/lang/String;
+    flags: ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+    ConstantValue: String Error: invalid command
+
+  private static final java.lang.String INVALID_AMOUNT;
+    descriptor: Ljava/lang/String;
+    flags: ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+    ConstantValue: String Error: amount must be positive
+
+  private static final java.util.regex.Pattern AMOUNT;
+    descriptor: Ljava/util/regex/Pattern;
+    flags: ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+
+  private final java.util.Map<java.lang.String, java.math.BigDecimal> accounts;
+    descriptor: Ljava/util/Map;
+    flags: ACC_PRIVATE, ACC_FINAL
+    Signature: #98                          // Ljava/util/Map<Ljava/lang/String;Ljava/math/BigDecimal;>;
+
+  public BankLedger();
+    descriptor: ()V
+    flags: ACC_PUBLIC
+    Code:
+      stack=3, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: new           #2                  // class java/util/TreeMap
+         8: dup
+         9: invokespecial #3                  // Method java/util/TreeMap."<init>":()V
+        12: putfield      #4                  // Field accounts:Ljava/util/Map;
+        15: return
+      LineNumberTable:
+        line 13: 0
+        line 18: 4
+
+  public static void main(java.lang.String[]) throws java.io.IOException;
+    descriptor: ([Ljava/lang/String;)V
+    flags: ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=6, locals=7, args_size=1
+         0: new           #5                  // class java/io/BufferedReader
+         3: dup
+         4: new           #6                  // class java/io/InputStreamReader
+         7: dup
+         8: getstatic     #7                  // Field java/lang/System.in:Ljava/io/InputStream;
+        11: getstatic     #8                  // Field java/nio/charset/StandardCharsets.UTF_8:Ljava/nio/charset/Charset;
+        14: invokespecial #9                  // Method java/io/InputStreamReader."<init>":(Ljava/io/InputStream;Ljava/nio/charset/Charset;)V
+        17: invokespecial #10                 // Method java/io/BufferedReader."<init>":(Ljava/io/Reader;)V
+        20: astore_1
+        21: new           #11                 // class java/io/PrintWriter
+        24: dup
+        25: new           #12                 // class java/io/OutputStreamWriter
+        28: dup
+        29: getstatic     #13                 // Field java/lang/System.out:Ljava/io/PrintStream;
+        32: getstatic     #8                  // Field java/nio/charset/StandardCharsets.UTF_8:Ljava/nio/charset/Charset;
+        35: invokespecial #14                 // Method java/io/OutputStreamWriter."<init>":(Ljava/io/OutputStream;Ljava/nio/charset/Charset;)V
+        38: invokespecial #15                 // Method java/io/PrintWriter."<init>":(Ljava/io/Writer;)V
+        41: astore_2
+        42: new           #16                 // class BankLedger
+        45: dup
+        46: invokespecial #17                 // Method "<init>":()V
+        49: astore_3
+        50: aload_1
+        51: invokevirtual #18                 // Method java/io/BufferedReader.readLine:()Ljava/lang/String;
+        54: dup
+        55: astore        4
+        57: ifnull        105
+        60: aload         4
+        62: invokevirtual #19                 // Method java/lang/String.trim:()Ljava/lang/String;
+        65: invokevirtual #20                 // Method java/lang/String.isEmpty:()Z
+        68: ifeq          74
+        71: goto          50
+        74: aload_2
+        75: new           #21                 // class java/lang/StringBuilder
+        78: dup
+        79: invokespecial #22                 // Method java/lang/StringBuilder."<init>":()V
+        82: aload_3
+        83: aload         4
+        85: invokespecial #23                 // Method process:(Ljava/lang/String;)Ljava/lang/String;
+        88: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        91: ldc           #25                 // String \n
+        93: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        96: invokevirtual #26                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        99: invokevirtual #27                 // Method java/io/PrintWriter.print:(Ljava/lang/String;)V
+       102: goto          50
+       105: aload_2
+       106: ldc           #28                 // String --- Final balances ---\n
+       108: invokevirtual #27                 // Method java/io/PrintWriter.print:(Ljava/lang/String;)V
+       111: aload_3
+       112: getfield      #4                  // Field accounts:Ljava/util/Map;
+       115: invokeinterface #29,  1           // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+       120: invokeinterface #30,  1           // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+       125: astore        5
+       127: aload         5
+       129: invokeinterface #31,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+       134: ifeq          205
+       137: aload         5
+       139: invokeinterface #32,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       144: checkcast     #33                 // class java/util/Map$Entry
+       147: astore        6
+       149: aload_2
+       150: new           #21                 // class java/lang/StringBuilder
+       153: dup
+       154: invokespecial #22                 // Method java/lang/StringBuilder."<init>":()V
+       157: aload         6
+       159: invokeinterface #34,  1           // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+       164: checkcast     #35                 // class java/lang/String
+       167: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       170: ldc           #36                 // String :
+       172: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       175: aload         6
+       177: invokeinterface #37,  1           // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+       182: checkcast     #38                 // class java/math/BigDecimal
+       185: invokestatic  #39                 // Method format:(Ljava/math/BigDecimal;)Ljava/lang/String;
+       188: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       191: ldc           #25                 // String \n
+       193: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       196: invokevirtual #26                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       199: invokevirtual #27                 // Method java/io/PrintWriter.print:(Ljava/lang/String;)V
+       202: goto          127
+       205: aload_2
+       206: invokevirtual #40                 // Method java/io/PrintWriter.flush:()V
+       209: return
+      LineNumberTable:
+        line 21: 0
+        line 23: 21
+        line 25: 42
+        line 27: 50
+        line 28: 60
+        line 29: 71
+        line 31: 74
+        line 33: 105
+        line 34: 111
+        line 35: 149
+        line 36: 202
+        line 37: 205
+        line 38: 209
+      StackMapTable: number_of_entries = 5
+        frame_type = 254 /* append */
+          offset_delta = 50
+          locals = [ class java/io/BufferedReader, class java/io/PrintWriter, class BankLedger ]
+        frame_type = 252 /* append */
+          offset_delta = 23
+          locals = [ class java/lang/String ]
+        frame_type = 30 /* same */
+        frame_type = 252 /* append */
+          offset_delta = 21
+          locals = [ class java/util/Iterator ]
+        frame_type = 250 /* chop */
+          offset_delta = 77
+    Exceptions:
+      throws java.io.IOException
+
+  private java.lang.String process(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+    flags: ACC_PRIVATE
+    Code:
+      stack=5, locals=7, args_size=2
+         0: aload_1
+         1: ldc           #41                 // String
+         3: iconst_m1
+         4: invokevirtual #42                 // Method java/lang/String.split:(Ljava/lang/String;I)[Ljava/lang/String;
+         7: astore_2
+         8: aload_2
+         9: astore_3
+        10: aload_3
+        11: arraylength
+        12: istore        4
+        14: iconst_0
+        15: istore        5
+        17: iload         5
+        19: iload         4
+        21: if_icmpge     47
+        24: aload_3
+        25: iload         5
+        27: aaload
+        28: astore        6
+        30: aload         6
+        32: invokevirtual #20                 // Method java/lang/String.isEmpty:()Z
+        35: ifeq          41
+        38: ldc           #43                 // String Error: invalid command
+        40: areturn
+        41: iinc          5, 1
+        44: goto          17
+        47: aload_2
+        48: iconst_0
+        49: aaload
+        50: astore        4
+        52: iconst_m1
+        53: istore        5
+        55: aload         4
+        57: invokevirtual #44                 // Method java/lang/String.hashCode:()I
+        60: lookupswitch  { // 5
+             -2022530434: 128
+              -157615350: 144
+                 2432586: 112
+               378796732: 176
+              2063509483: 160
+                 default: 189
+            }
+       112: aload         4
+       114: ldc           #45                 // String OPEN
+       116: invokevirtual #46                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       119: ifeq          189
+       122: iconst_0
+       123: istore        5
+       125: goto          189
+       128: aload         4
+       130: ldc           #47                 // String DEPOSIT
+       132: invokevirtual #46                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       135: ifeq          189
+       138: iconst_1
+       139: istore        5
+       141: goto          189
+       144: aload         4
+       146: ldc           #48                 // String WITHDRAW
+       148: invokevirtual #46                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       151: ifeq          189
+       154: iconst_2
+       155: istore        5
+       157: goto          189
+       160: aload         4
+       162: ldc           #49                 // String TRANSFER
+       164: invokevirtual #46                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       167: ifeq          189
+       170: iconst_3
+       171: istore        5
+       173: goto          189
+       176: aload         4
+       178: ldc           #50                 // String BALANCE
+       180: invokevirtual #46                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       183: ifeq          189
+       186: iconst_4
+       187: istore        5
+       189: iload         5
+       191: tableswitch   { // 0 to 4
+                       0: 224
+                       1: 224
+                       2: 224
+                       3: 229
+                       4: 234
+                 default: 239
+            }
+       224: iconst_3
+       225: istore_3
+       226: goto          242
+       229: iconst_4
+       230: istore_3
+       231: goto          242
+       234: iconst_2
+       235: istore_3
+       236: goto          242
+       239: ldc           #43                 // String Error: invalid command
+       241: areturn
+       242: aload_2
+       243: arraylength
+       244: iload_3
+       245: if_icmpeq     251
+       248: ldc           #43                 // String Error: invalid command
+       250: areturn
+       251: aload_2
+       252: iconst_0
+       253: aaload
+       254: astore        4
+       256: iconst_m1
+       257: istore        5
+       259: aload         4
+       261: invokevirtual #44                 // Method java/lang/String.hashCode:()I
+       264: lookupswitch  { // 4
+             -2022530434: 324
+              -157615350: 340
+                 2432586: 308
+              2063509483: 356
+                 default: 369
+            }
+       308: aload         4
+       310: ldc           #45                 // String OPEN
+       312: invokevirtual #46                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       315: ifeq          369
+       318: iconst_0
+       319: istore        5
+       321: goto          369
+       324: aload         4
+       326: ldc           #47                 // String DEPOSIT
+       328: invokevirtual #46                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       331: ifeq          369
+       334: iconst_1
+       335: istore        5
+       337: goto          369
+       340: aload         4
+       342: ldc           #48                 // String WITHDRAW
+       344: invokevirtual #46                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       347: ifeq          369
+       350: iconst_2
+       351: istore        5
+       353: goto          369
+       356: aload         4
+       358: ldc           #49                 // String TRANSFER
+       360: invokevirtual #46                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       363: ifeq          369
+       366: iconst_3
+       367: istore        5
+       369: iload         5
+       371: tableswitch   { // 0 to 3
+                       0: 400
+                       1: 411
+                       2: 422
+                       3: 433
+                 default: 447
+            }
+       400: aload_0
+       401: aload_2
+       402: iconst_1
+       403: aaload
+       404: aload_2
+       405: iconst_2
+       406: aaload
+       407: invokespecial #51                 // Method open:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+       410: areturn
+       411: aload_0
+       412: aload_2
+       413: iconst_1
+       414: aaload
+       415: aload_2
+       416: iconst_2
+       417: aaload
+       418: invokespecial #52                 // Method deposit:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+       421: areturn
+       422: aload_0
+       423: aload_2
+       424: iconst_1
+       425: aaload
+       426: aload_2
+       427: iconst_2
+       428: aaload
+       429: invokespecial #53                 // Method withdraw:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+       432: areturn
+       433: aload_0
+       434: aload_2
+       435: iconst_1
+       436: aaload
+       437: aload_2
+       438: iconst_2
+       439: aaload
+       440: aload_2
+       441: iconst_3
+       442: aaload
+       443: invokespecial #54                 // Method transfer:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+       446: areturn
+       447: aload_0
+       448: aload_2
+       449: iconst_1
+       450: aaload
+       451: invokespecial #55                 // Method balance:(Ljava/lang/String;)Ljava/lang/String;
+       454: areturn
+      LineNumberTable:
+        line 41: 0
+        line 42: 8
+        line 43: 30
+        line 44: 38
+        line 42: 41
+        line 48: 47
+        line 52: 224
+        line 53: 226
+        line 55: 229
+        line 56: 231
+        line 58: 234
+        line 59: 236
+        line 61: 239
+        line 63: 242
+        line 64: 248
+        line 66: 251
+        line 68: 400
+        line 70: 411
+        line 72: 422
+        line 74: 433
+        line 76: 447
+      StackMapTable: number_of_entries = 25
+        frame_type = 255 /* full_frame */
+          offset_delta = 17
+          locals = [ class BankLedger, class java/lang/String, class "[Ljava/lang/String;", class "[Ljava/lang/String;", int, int ]
+          stack = []
+        frame_type = 23 /* same */
+        frame_type = 248 /* chop */
+          offset_delta = 5
+        frame_type = 254 /* append */
+          offset_delta = 64
+          locals = [ top, class java/lang/String, int ]
+        frame_type = 15 /* same */
+        frame_type = 15 /* same */
+        frame_type = 15 /* same */
+        frame_type = 15 /* same */
+        frame_type = 12 /* same */
+        frame_type = 34 /* same */
+        frame_type = 4 /* same */
+        frame_type = 4 /* same */
+        frame_type = 4 /* same */
+        frame_type = 255 /* full_frame */
+          offset_delta = 2
+          locals = [ class BankLedger, class java/lang/String, class "[Ljava/lang/String;", int ]
+          stack = []
+        frame_type = 8 /* same */
+        frame_type = 253 /* append */
+          offset_delta = 56
+          locals = [ class java/lang/String, int ]
+        frame_type = 15 /* same */
+        frame_type = 15 /* same */
+        frame_type = 15 /* same */
+        frame_type = 12 /* same */
+        frame_type = 30 /* same */
+        frame_type = 10 /* same */
+        frame_type = 10 /* same */
+        frame_type = 10 /* same */
+        frame_type = 13 /* same */
+
+  private java.lang.String open(java.lang.String, java.lang.String);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    flags: ACC_PRIVATE
+    Code:
+      stack=3, locals=4, args_size=3
+         0: aload_0
+         1: getfield      #4                  // Field accounts:Ljava/util/Map;
+         4: aload_1
+         5: invokeinterface #56,  2           // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+        10: ifeq          38
+        13: new           #21                 // class java/lang/StringBuilder
+        16: dup
+        17: invokespecial #22                 // Method java/lang/StringBuilder."<init>":()V
+        20: ldc           #57                 // String Error: account
+        22: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        25: aload_1
+        26: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        29: ldc           #58                 // String  already exists
+        31: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        34: invokevirtual #26                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        37: areturn
+        38: aload_2
+        39: invokestatic  #59                 // Method parseAmount:(Ljava/lang/String;)Ljava/math/BigDecimal;
+        42: astore_3
+        43: aload_3
+        44: ifnonnull     50
+        47: ldc           #60                 // String Error: amount must be positive
+        49: areturn
+        50: aload_0
+        51: getfield      #4                  // Field accounts:Ljava/util/Map;
+        54: aload_1
+        55: aload_3
+        56: invokeinterface #61,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        61: pop
+        62: new           #21                 // class java/lang/StringBuilder
+        65: dup
+        66: invokespecial #22                 // Method java/lang/StringBuilder."<init>":()V
+        69: ldc           #62                 // String Opened
+        71: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        74: aload_1
+        75: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        78: ldc           #63                 // String  with
+        80: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        83: aload_3
+        84: invokestatic  #39                 // Method format:(Ljava/math/BigDecimal;)Ljava/lang/String;
+        87: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        90: invokevirtual #26                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        93: areturn
+      LineNumberTable:
+        line 81: 0
+        line 82: 13
+        line 84: 38
+        line 85: 43
+        line 86: 47
+        line 88: 50
+        line 89: 62
+      StackMapTable: number_of_entries = 2
+        frame_type = 38 /* same */
+        frame_type = 252 /* append */
+          offset_delta = 11
+          locals = [ class java/math/BigDecimal ]
+
+  private java.lang.String deposit(java.lang.String, java.lang.String);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    flags: ACC_PRIVATE
+    Code:
+      stack=3, locals=5, args_size=3
+         0: aload_0
+         1: getfield      #4                  // Field accounts:Ljava/util/Map;
+         4: aload_1
+         5: invokeinterface #56,  2           // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+        10: ifne          18
+        13: aload_1
+        14: invokestatic  #64                 // Method unknown:(Ljava/lang/String;)Ljava/lang/String;
+        17: areturn
+        18: aload_2
+        19: invokestatic  #59                 // Method parseAmount:(Ljava/lang/String;)Ljava/math/BigDecimal;
+        22: astore_3
+        23: aload_3
+        24: ifnonnull     30
+        27: ldc           #60                 // String Error: amount must be positive
+        29: areturn
+        30: aload_0
+        31: getfield      #4                  // Field accounts:Ljava/util/Map;
+        34: aload_1
+        35: invokeinterface #65,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        40: checkcast     #38                 // class java/math/BigDecimal
+        43: aload_3
+        44: invokevirtual #66                 // Method java/math/BigDecimal.add:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+        47: astore        4
+        49: aload_0
+        50: getfield      #4                  // Field accounts:Ljava/util/Map;
+        53: aload_1
+        54: aload         4
+        56: invokeinterface #61,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        61: pop
+        62: new           #21                 // class java/lang/StringBuilder
+        65: dup
+        66: invokespecial #22                 // Method java/lang/StringBuilder."<init>":()V
+        69: ldc           #67                 // String Deposited
+        71: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        74: aload_3
+        75: invokestatic  #39                 // Method format:(Ljava/math/BigDecimal;)Ljava/lang/String;
+        78: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        81: ldc           #68                 // String  to
+        83: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        86: aload_1
+        87: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        90: ldc           #69                 // String . Balance:
+        92: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        95: aload         4
+        97: invokestatic  #39                 // Method format:(Ljava/math/BigDecimal;)Ljava/lang/String;
+       100: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       103: invokevirtual #26                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       106: areturn
+      LineNumberTable:
+        line 93: 0
+        line 94: 13
+        line 96: 18
+        line 97: 23
+        line 98: 27
+        line 100: 30
+        line 101: 49
+        line 102: 62
+        line 103: 97
+        line 102: 106
+      StackMapTable: number_of_entries = 2
+        frame_type = 18 /* same */
+        frame_type = 252 /* append */
+          offset_delta = 11
+          locals = [ class java/math/BigDecimal ]
+
+  private java.lang.String withdraw(java.lang.String, java.lang.String);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    flags: ACC_PRIVATE
+    Code:
+      stack=3, locals=6, args_size=3
+         0: aload_0
+         1: getfield      #4                  // Field accounts:Ljava/util/Map;
+         4: aload_1
+         5: invokeinterface #56,  2           // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+        10: ifne          18
+        13: aload_1
+        14: invokestatic  #64                 // Method unknown:(Ljava/lang/String;)Ljava/lang/String;
+        17: areturn
+        18: aload_2
+        19: invokestatic  #59                 // Method parseAmount:(Ljava/lang/String;)Ljava/math/BigDecimal;
+        22: astore_3
+        23: aload_3
+        24: ifnonnull     30
+        27: ldc           #60                 // String Error: amount must be positive
+        29: areturn
+        30: aload_0
+        31: getfield      #4                  // Field accounts:Ljava/util/Map;
+        34: aload_1
+        35: invokeinterface #65,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        40: checkcast     #38                 // class java/math/BigDecimal
+        43: astore        4
+        45: aload_3
+        46: aload         4
+        48: invokevirtual #70                 // Method java/math/BigDecimal.compareTo:(Ljava/math/BigDecimal;)I
+        51: ifle          59
+        54: aload_1
+        55: invokestatic  #71                 // Method insufficient:(Ljava/lang/String;)Ljava/lang/String;
+        58: areturn
+        59: aload         4
+        61: aload_3
+        62: invokevirtual #72                 // Method java/math/BigDecimal.subtract:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+        65: astore        5
+        67: aload_0
+        68: getfield      #4                  // Field accounts:Ljava/util/Map;
+        71: aload_1
+        72: aload         5
+        74: invokeinterface #61,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        79: pop
+        80: new           #21                 // class java/lang/StringBuilder
+        83: dup
+        84: invokespecial #22                 // Method java/lang/StringBuilder."<init>":()V
+        87: ldc           #73                 // String Withdrew
+        89: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        92: aload_3
+        93: invokestatic  #39                 // Method format:(Ljava/math/BigDecimal;)Ljava/lang/String;
+        96: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        99: ldc           #74                 // String  from
+       101: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       104: aload_1
+       105: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       108: ldc           #69                 // String . Balance:
+       110: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       113: aload         5
+       115: invokestatic  #39                 // Method format:(Ljava/math/BigDecimal;)Ljava/lang/String;
+       118: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       121: invokevirtual #26                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       124: areturn
+      LineNumberTable:
+        line 107: 0
+        line 108: 13
+        line 110: 18
+        line 111: 23
+        line 112: 27
+        line 114: 30
+        line 115: 45
+        line 116: 54
+        line 118: 59
+        line 119: 67
+        line 120: 80
+        line 121: 115
+        line 120: 124
+      StackMapTable: number_of_entries = 3
+        frame_type = 18 /* same */
+        frame_type = 252 /* append */
+          offset_delta = 11
+          locals = [ class java/math/BigDecimal ]
+        frame_type = 252 /* append */
+          offset_delta = 28
+          locals = [ class java/math/BigDecimal ]
+
+  private java.lang.String transfer(java.lang.String, java.lang.String, java.lang.String);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    flags: ACC_PRIVATE
+    Code:
+      stack=4, locals=5, args_size=4
+         0: aload_0
+         1: getfield      #4                  // Field accounts:Ljava/util/Map;
+         4: aload_1
+         5: invokeinterface #56,  2           // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+        10: ifne          18
+        13: aload_1
+        14: invokestatic  #64                 // Method unknown:(Ljava/lang/String;)Ljava/lang/String;
+        17: areturn
+        18: aload_0
+        19: getfield      #4                  // Field accounts:Ljava/util/Map;
+        22: aload_2
+        23: invokeinterface #56,  2           // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+        28: ifne          36
+        31: aload_2
+        32: invokestatic  #64                 // Method unknown:(Ljava/lang/String;)Ljava/lang/String;
+        35: areturn
+        36: aload_3
+        37: invokestatic  #59                 // Method parseAmount:(Ljava/lang/String;)Ljava/math/BigDecimal;
+        40: astore        4
+        42: aload         4
+        44: ifnonnull     50
+        47: ldc           #60                 // String Error: amount must be positive
+        49: areturn
+        50: aload         4
+        52: aload_0
+        53: getfield      #4                  // Field accounts:Ljava/util/Map;
+        56: aload_1
+        57: invokeinterface #65,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        62: checkcast     #38                 // class java/math/BigDecimal
+        65: invokevirtual #70                 // Method java/math/BigDecimal.compareTo:(Ljava/math/BigDecimal;)I
+        68: ifle          76
+        71: aload_1
+        72: invokestatic  #71                 // Method insufficient:(Ljava/lang/String;)Ljava/lang/String;
+        75: areturn
+        76: aload_0
+        77: getfield      #4                  // Field accounts:Ljava/util/Map;
+        80: aload_1
+        81: aload_0
+        82: getfield      #4                  // Field accounts:Ljava/util/Map;
+        85: aload_1
+        86: invokeinterface #65,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        91: checkcast     #38                 // class java/math/BigDecimal
+        94: aload         4
+        96: invokevirtual #72                 // Method java/math/BigDecimal.subtract:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+        99: invokeinterface #61,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       104: pop
+       105: aload_0
+       106: getfield      #4                  // Field accounts:Ljava/util/Map;
+       109: aload_2
+       110: aload_0
+       111: getfield      #4                  // Field accounts:Ljava/util/Map;
+       114: aload_2
+       115: invokeinterface #65,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+       120: checkcast     #38                 // class java/math/BigDecimal
+       123: aload         4
+       125: invokevirtual #66                 // Method java/math/BigDecimal.add:(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
+       128: invokeinterface #61,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       133: pop
+       134: new           #21                 // class java/lang/StringBuilder
+       137: dup
+       138: invokespecial #22                 // Method java/lang/StringBuilder."<init>":()V
+       141: ldc           #75                 // String Transferred
+       143: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       146: aload         4
+       148: invokestatic  #39                 // Method format:(Ljava/math/BigDecimal;)Ljava/lang/String;
+       151: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       154: ldc           #74                 // String  from
+       156: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       159: aload_1
+       160: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       163: ldc           #68                 // String  to
+       165: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       168: aload_2
+       169: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+       172: invokevirtual #26                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+       175: areturn
+      LineNumberTable:
+        line 125: 0
+        line 126: 13
+        line 128: 18
+        line 129: 31
+        line 131: 36
+        line 132: 42
+        line 133: 47
+        line 135: 50
+        line 136: 71
+        line 139: 76
+        line 140: 105
+        line 141: 134
+      StackMapTable: number_of_entries = 4
+        frame_type = 18 /* same */
+        frame_type = 17 /* same */
+        frame_type = 252 /* append */
+          offset_delta = 13
+          locals = [ class java/math/BigDecimal ]
+        frame_type = 25 /* same */
+
+  private java.lang.String balance(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+    flags: ACC_PRIVATE
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: getfield      #4                  // Field accounts:Ljava/util/Map;
+         4: aload_1
+         5: invokeinterface #56,  2           // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+        10: ifne          18
+        13: aload_1
+        14: invokestatic  #64                 // Method unknown:(Ljava/lang/String;)Ljava/lang/String;
+        17: areturn
+        18: new           #21                 // class java/lang/StringBuilder
+        21: dup
+        22: invokespecial #22                 // Method java/lang/StringBuilder."<init>":()V
+        25: aload_1
+        26: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        29: ldc           #36                 // String :
+        31: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        34: aload_0
+        35: getfield      #4                  // Field accounts:Ljava/util/Map;
+        38: aload_1
+        39: invokeinterface #65,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        44: checkcast     #38                 // class java/math/BigDecimal
+        47: invokestatic  #39                 // Method format:(Ljava/math/BigDecimal;)Ljava/lang/String;
+        50: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        53: invokevirtual #26                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        56: areturn
+      LineNumberTable:
+        line 145: 0
+        line 146: 13
+        line 148: 18
+      StackMapTable: number_of_entries = 1
+        frame_type = 18 /* same */
+
+  private static java.lang.String unknown(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+    flags: ACC_PRIVATE, ACC_STATIC
+    Code:
+      stack=2, locals=1, args_size=1
+         0: new           #21                 // class java/lang/StringBuilder
+         3: dup
+         4: invokespecial #22                 // Method java/lang/StringBuilder."<init>":()V
+         7: ldc           #76                 // String Error: unknown account
+         9: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        12: aload_0
+        13: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        16: invokevirtual #26                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        19: areturn
+      LineNumberTable:
+        line 152: 0
+
+  private static java.lang.String insufficient(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+    flags: ACC_PRIVATE, ACC_STATIC
+    Code:
+      stack=2, locals=1, args_size=1
+         0: new           #21                 // class java/lang/StringBuilder
+         3: dup
+         4: invokespecial #22                 // Method java/lang/StringBuilder."<init>":()V
+         7: ldc           #77                 // String Error: insufficient funds in
+         9: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        12: aload_0
+        13: invokevirtual #24                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        16: invokevirtual #26                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        19: areturn
+      LineNumberTable:
+        line 156: 0
+
+  private static java.math.BigDecimal parseAmount(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/math/BigDecimal;
+    flags: ACC_PRIVATE, ACC_STATIC
+    Code:
+      stack=3, locals=2, args_size=1
+         0: getstatic     #78                 // Field AMOUNT:Ljava/util/regex/Pattern;
+         3: aload_0
+         4: invokevirtual #79                 // Method java/util/regex/Pattern.matcher:(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+         7: invokevirtual #80                 // Method java/util/regex/Matcher.matches:()Z
+        10: ifne          15
+        13: aconst_null
+        14: areturn
+        15: new           #38                 // class java/math/BigDecimal
+        18: dup
+        19: aload_0
+        20: invokespecial #81                 // Method java/math/BigDecimal."<init>":(Ljava/lang/String;)V
+        23: astore_1
+        24: aload_1
+        25: invokevirtual #82                 // Method java/math/BigDecimal.signum:()I
+        28: ifgt          33
+        31: aconst_null
+        32: areturn
+        33: aload_1
+        34: iconst_2
+        35: getstatic     #83                 // Field java/math/RoundingMode.UNNECESSARY:Ljava/math/RoundingMode;
+        38: invokevirtual #84                 // Method java/math/BigDecimal.setScale:(ILjava/math/RoundingMode;)Ljava/math/BigDecimal;
+        41: areturn
+      LineNumberTable:
+        line 161: 0
+        line 162: 13
+        line 164: 15
+        line 165: 24
+        line 166: 31
+        line 168: 33
+      StackMapTable: number_of_entries = 2
+        frame_type = 15 /* same */
+        frame_type = 252 /* append */
+          offset_delta = 17
+          locals = [ class java/math/BigDecimal ]
+
+  private static java.lang.String format(java.math.BigDecimal);
+    descriptor: (Ljava/math/BigDecimal;)Ljava/lang/String;
+    flags: ACC_PRIVATE, ACC_STATIC
+    Code:
+      stack=3, locals=1, args_size=1
+         0: aload_0
+         1: iconst_2
+         2: getstatic     #83                 // Field java/math/RoundingMode.UNNECESSARY:Ljava/math/RoundingMode;
+         5: invokevirtual #84                 // Method java/math/BigDecimal.setScale:(ILjava/math/RoundingMode;)Ljava/math/BigDecimal;
+         8: invokevirtual #85                 // Method java/math/BigDecimal.toPlainString:()Ljava/lang/String;
+        11: areturn
+      LineNumberTable:
+        line 172: 0
+
+  static {};
+    descriptor: ()V
+    flags: ACC_STATIC
+    Code:
+      stack=1, locals=0, args_size=0
+         0: ldc           #86                 // String \+?([0-9]+(\.[0-9]{0,2})?|\.[0-9]{1,2})
+         2: invokestatic  #87                 // Method java/util/regex/Pattern.compile:(Ljava/lang/String;)Ljava/util/regex/Pattern;
+         5: putstatic     #78                 // Field AMOUNT:Ljava/util/regex/Pattern;
+         8: return
+      LineNumberTable:
+        line 16: 0
+}
+SourceFile: "BankLedger.java"
+InnerClasses:
+     public static #168= #33 of #160; //Entry=class java/util/Map$Entry of class java/util/Map

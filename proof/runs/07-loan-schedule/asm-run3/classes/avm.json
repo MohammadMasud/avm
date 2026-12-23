@@ -1,0 +1,45 @@
+{
+  "avm": "0.1.0",
+  "name": "07-loan-schedule",
+  "main_class": "LoanAmortization",
+  "run": "java -cp proof/runs/07-loan-schedule/asm-run3/classes LoanAmortization",
+  "via": "direct bytecode (AVM-ASM)",
+  "requirement_sha256": "397789517e593a09c896761e0ac2b6fa2fa485d5609f7632916ebc326b3ca150",
+  "summary": "Prints a month-by-month CSV repayment schedule for a fixed-rate loan, followed by total interest and total paid, with all money rounded half-up to cents.",
+  "io_contract": "Input: exactly three command-line arguments: principal (decimal number > 0), annual interest rate in percent (decimal number >= 0), and number of monthly payments (whole number 1..600). Standard input is not used. Calculation: r = rate/1200. Regular payment = principal*r/(1-(1+r)^(-n)) computed in double and rounded half-up to cents. When the rate is 0, the payment is principal/n rounded half-up to cents. For each month, interest = balance*rate/1200 computed exactly (decimal arithmetic) and rounded half-up to cents. Principal part = payment - interest. New balance = balance - principal part. In the last month, payment = remaining balance + that month's interest, principal part = remaining balance, and new balance = 0.00. Output on standard output: the header line 'Month,Payment,Interest,Principal,Balance', then one line per month 'm,payment,interest,principal,balance' for m = 1..n, then 'Total interest: X' and 'Total paid: Y', where X is the sum of the rounded monthly interest and Y is the sum of all payments, including the adjusted last payment. Every amount is printed with exactly two decimals, a '.' separator, no thousands separators and no currency symbol. Each line ends with '\\n'. Exit code is 0. On invalid input (argument count not equal to 3, non-numeric values, principal <= 0, negative rate, months not a whole number, or months outside 1..600), the program prints exactly 'ERROR: invalid input\\n' to standard output, prints nothing else, and exits with code 1.",
+  "assumptions": [
+    "The error message goes to standard output, not standard error, and no partial schedule is printed before it.",
+    "The months argument must be written as an integer literal. A value such as '2.5' or '12.0' counts as not a whole number and is invalid.",
+    "Principal and rate accept plain decimal notation, such as '5000', '1250.50' or '7.5'.",
+    "Months are numbered from 1. The Balance column shows the balance after that month's payment.",
+    "Total interest is the sum of the per-month rounded interest amounts. Total paid is the sum of the printed payments, including the adjusted final payment.",
+    "When n = 1, the single month is the last month, so its payment is principal + interest.",
+    "Every output line, including the final 'Total paid' line and the error line, ends with a newline character."
+  ],
+  "tests_source": "derived by analyst from requirement",
+  "tests_passed": 8,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": true,
+      "stage": null,
+      "tests_passed": 8,
+      "tests_total": 8
+    }
+  ],
+  "backend": "claude-cli",
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "llm_cost_usd": 0.2218,
+  "build_seconds": 91.3,
+  "classes": [
+    {
+      "file": "LoanAmortization.class",
+      "bytes": 2922,
+      "sha256": "8596f179ff2a67751bd7aff0c288de0f34fdfb30e0eb8b4fb8ba09aaf45fd7ab",
+      "class_version": "49.0"
+    }
+  ],
+  "trace": "proof/runs/07-loan-schedule/asm-run3/trace/20261222-223220"
+}

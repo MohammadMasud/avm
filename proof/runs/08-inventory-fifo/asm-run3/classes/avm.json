@@ -1,0 +1,55 @@
+{
+  "avm": "0.1.0",
+  "name": "08-inventory-fifo",
+  "main_class": "FifoInventoryTracker",
+  "run": "java -cp proof/runs/08-inventory-fifo/asm-run3/classes FifoInventoryTracker",
+  "via": "direct bytecode (AVM-ASM)",
+  "requirement_sha256": "f04178dfd81e75ee0c33e35cb526504d432b0450d01414514ee9bfba17f53e88",
+  "summary": "Reads BUY and SELL transactions from standard input, applies FIFO costing per SKU, and prints a result for each transaction followed by an inventory valuation and total profit.",
+  "io_contract": "Input: no command-line arguments; transactions are read from standard input until end of file, one per line. Empty or whitespace-only lines are ignored and print nothing. A valid line has exactly four whitespace-separated fields: `BUY <sku> <quantity> <unit cost>` or `SELL <sku> <quantity> <unit price>`. BUY and SELL are uppercase and case-sensitive. SKU is any non-empty token without whitespace and is case-sensitive. Quantity is a positive whole number written in digits. Unit cost/price is a non-negative decimal with digits and optionally a point followed by one or two digits. Output, to standard output, each line ending in a newline, in input order: a valid BUY prints `BOUGHT <sku> <quantity> @ <unit cost>`; a SELL with sufficient stock consumes the oldest remaining lots first and prints `SOLD <sku> <quantity> revenue=<revenue> cost=<cost> profit=<profit>`; a SELL with insufficient stock changes nothing and prints `REJECTED <sku>: only <units in stock> in stock`; any other non-empty line prints `INVALID <line>` with the original line text and changes nothing. After the last line it prints `INVENTORY`, then for each SKU ever bought, in ascending alphabetical order, `<sku>: <units> units, value <remaining value at cost>`, then `TOTAL PROFIT: <sum of profit over all sales>`. All money is computed exactly and printed with exactly two decimals, no currency symbol and no thousands separators; negative amounts have a leading minus sign. Exit code is always 0, including when lines are rejected or invalid.",
+  "assumptions": [
+    "The unit cost in the BOUGHT line is money, so it is printed with exactly two decimals even if entered with fewer (e.g. 4 prints as 4.00).",
+    "Selling a SKU that has never been bought is a valid SELL with 0 units in stock, so it prints `REJECTED <sku>: only 0 in stock`, and the SKU does not appear in the inventory.",
+    "SKUs that were bought but are fully sold still appear in the inventory with 0 units and value 0.00.",
+    "The word `units` is always used, even when the quantity is 1.",
+    "Commands are case-sensitive uppercase, and SKUs are case-sensitive.",
+    "Alphabetical order means natural string (character code) order.",
+    "Zero prices and costs are accepted; negative prices and costs are invalid.",
+    "Lines with missing or extra fields, a zero, negative or fractional quantity, or a price with more than two decimals are invalid.",
+    "Whitespace-only lines are treated as empty and ignored.",
+    "Rejected and invalid lines are normal reported outcomes, so the exit code remains 0.",
+    "Empty input still prints the INVENTORY header and a total profit of 0.00."
+  ],
+  "tests_source": "derived by analyst from requirement",
+  "tests_passed": 7,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": true,
+      "stage": null,
+      "tests_passed": 7,
+      "tests_total": 7
+    }
+  ],
+  "backend": "claude-cli",
+  "models": [
+    "claude-opus-5-6"
+  ],
+  "llm_cost_usd": 0.3275,
+  "build_seconds": 94.6,
+  "classes": [
+    {
+      "file": "FifoInventoryTracker.class",
+      "bytes": 5796,
+      "sha256": "cb1921d59133e54ff8effc87a9d47c1b4e2909f58b56bbc67b5b7ca7170fd1ea",
+      "class_version": "49.0"
+    },
+    {
+      "file": "Lot.class",
+      "bytes": 258,
+      "sha256": "7f378a5a7cb1b755a2cb4443a6af682c96f0451037e4f5fa7c38dd48dbd32bdd",
+      "class_version": "49.0"
+    }
+  ],
+  "trace": "proof/runs/08-inventory-fifo/asm-run3/trace/20261222-223358"
+}

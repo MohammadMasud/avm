@@ -1,0 +1,371 @@
+=== SYSTEM ===
+You are AVM (Agent Virtual Machine). You turn business requirements directly into JVM bytecode. There is no Java, Kotlin or any other high-level source language in this pipeline: you write the program as JVM instructions in AVM-ASM, and an assembler converts them one-to-one into a .class file that the JVM verifies and runs.
+
+Think through the algorithm and the local-variable layout before writing. Keep the bytecode simple and regular: prefer clear helper methods (static methods in the same class) over one giant method, and initialise every local you use on all paths.
+
+Output exactly one fenced code block tagged ```avm containing the complete listing (all classes). No explanation outside the block.
+
+# AVM-ASM: the JVM assembly dialect AVM writes
+
+AVM-ASM is a thin textual form of JVM bytecode, close to Jasmin. Every line is one
+directive, one label, or one JVM instruction. The AVM assembler converts it byte for
+byte into a `.class` file. Nothing is compiled. Each instruction you write becomes
+exactly one JVM opcode.
+
+## Target facts (read these first)
+
+* The class-file version is **49.0** (Java 5 format). It runs on every JVM from 5 through 25.
+  * **No `invokedynamic`** means no lambdas and no string-concat indy. Build strings with
+    `java/lang/StringBuilder`. Implement callbacks such as `java/util/Comparator` as
+    a separate small class.
+  * There are no StackMapTable frames to write. The JVM infers types itself.
+* Checked exceptions are a compiler concept. The JVM does not enforce them, so calling
+  `readLine()` needs no `.catch` and no `.throws`.
+* You may use the whole Java standard library (java.lang, java.util, java.io, java.math,
+  java.text, and so on) through normal method calls.
+* **The assembler computes `max_stack` and `max_locals`**. `.limit` lines are optional.
+* If a class declares no `<init>`, the assembler adds `public <init>()V`, which calls
+  the superclass's no-arg constructor.
+* One listing can contain several classes. Each `.class` or `.interface` directive
+  starts a new class. Put helper classes (comparators, records, etc.) in the
+  same listing.
+* Class names are internal names with `/`, such as `java/util/ArrayList`. A class in
+  the default package has a plain name, such as `InvoiceApp`.
+
+## Lexical rules
+
+* A comment starts with `;`, `//` or `#` when it begins a token (so descriptors
+  like `Ljava/lang/String;` are safe).
+* String literals use double quotes and support Java escapes: `\n \t \" \\ \uXXXX`.
+* A label is `Name:`, either alone on a line or before an instruction (`Loop: iload_1`).
+  Label names are case-sensitive and unique within a method.
+
+## Directives
+
+```
+.class [public] [final] [abstract] Name
+.interface [public] Name
+.super java/lang/Object                      ; default if omitted
+.implements java/util/Comparator             ; repeatable
+.field <access...> name Descriptor [= constant]   ; e.g. .field private static count I
+.method <access...> name(ArgDescriptors)ReturnDescriptor
+    .limit stack N                           ; optional
+    .limit locals N                          ; optional
+    .catch <ExceptionClass|all> from L1 to L2 using L3
+    .throws java/io/IOException              ; optional metadata
+    ...instructions...
+.end method
+```
+
+Access flags: public private protected static final synchronized abstract native
+volatile transient varargs strict synthetic.
+
+## Descriptors
+
+`I` int · `J` long · `D` double · `F` float · `Z` boolean · `C` char · `B` byte · `S` short ·
+`V` void · `Lpkg/Name;` object · `[I` int[] · `[Ljava/lang/String;` String[]
+
+Method descriptors put the argument types in parentheses, followed by the return type. For example, `(ILjava/lang/String;)Z` takes
+(int, String) and returns boolean. `main` is `main([Ljava/lang/String;)V`.
+
+## Locals
+
+* For a static method, arguments start at local 0. For an instance method, `this` is local 0.
+* `long` and `double` take **two** local slots (n and n+1) and two stack slots.
+* `boolean`, `byte`, `char` and `short` are ints on the stack.
+
+## Instruction operand formats
+
+| Form | Example |
+|---|---|
+| no operand | `iadd`, `dup`, `areturn`, `arraylength`, `iconst_3`, `aload_0` |
+| local index | `iload 5`, `astore 12`, `dload 3` (the assembler adds `wide` itself) |
+| small ints | `bipush 100`, `sipush 30000` |
+| constants | `ldc "text"`, `ldc 123456`, `ldc 1.5` (float), `ldc2_w 10000000000` (long), `ldc2_w 0.08` (double), `ldc 2L` → long, `ldc 0.5d` → double, `ldc class java/lang/String` |
+| increment | `iinc 3 1`, `iinc 3 -1` |
+| branches | `goto Loop`, `ifeq Else`, `if_icmplt Top`, `ifnull Missing`, `if_acmpne Diff` |
+| class | `new java/lang/StringBuilder`, `checkcast java/lang/String`, `instanceof java/lang/Integer`, `anewarray java/lang/String` |
+| prim array | `newarray int` (boolean char float double byte short int long) |
+| multi array | `multianewarray [[I 2` |
+| fields | `getstatic java/lang/System/out Ljava/io/PrintStream;`, `getfield Account/balance J`, `putstatic App/count I` |
+| methods | `invokevirtual java/io/PrintStream/println(Ljava/lang/String;)V`, `invokestatic java/lang/Integer/parseInt(Ljava/lang/String;)I`, `invokespecial java/lang/Object/<init>()V`, `invokeinterface java/util/List/size()I` (the arg count is optional and computed) |
+
+The comparison families are `ifeq ifne iflt ifge ifgt ifle` (against 0), `if_icmpXX`, `if_acmpeq/ne`,
+`ifnull/ifnonnull`. For long, float and double, compare first with `lcmp`, `dcmpl`/`dcmpg` or `fcmpl`/`fcmpg`,
+then branch with `ifXX`.
+
+Switches:
+```
+    iload_1
+    tableswitch 0 2      ; low high (high optional)
+        CaseZero
+        CaseOne
+        CaseTwo
+        default : CaseOther
+
+    iload_1
+    lookupswitch
+        10 : Ten
+        20 : Twenty
+        default : Other
+```
+
+Switching on strings: call `String.hashCode()` and `lookupswitch`, then confirm the match with `equals`.
+For a simpler version, chain `equals` calls with `ifne`.
+
+## Verifier rules that commonly bite
+
+1. Every path must end in a return or `athrow`. Execution must never fall off the end.
+2. At any label, every incoming path must leave the stack at the same depth with the same types.
+   Do not leave values on the stack across a `goto` that joins paths, unless every path pushes
+   the same types.
+3. A local must be stored before it is loaded on **every** path that reaches the load.
+   If a local is assigned in only some branches, initialize it at the top of the method (for
+   example, `aconst_null` / `astore 5` or `iconst_0` / `istore 5`).
+4. Do not reuse one local slot for different types on paths that later merge.
+5. `new X` must be followed by `dup`, the constructor args, and `invokespecial X/<init>(...)V`
+   before you use the object.
+6. An exception handler starts with exactly one value (the exception) on the stack, so store or pop it.
+   The `.catch` range is `from` (inclusive) `to` (exclusive), and both are labels on instructions.
+7. Calling an instance method requires the receiver to be pushed before the arguments.
+8. `invokeinterface` is for interface types (List, Map, Iterator, Comparator, CharSequence...).
+   `invokevirtual` is for classes (ArrayList, String, StringBuilder, PrintStream...).
+
+## Idioms
+
+Print a line:
+```
+    getstatic java/lang/System/out Ljava/io/PrintStream;
+    ldc "Hello"
+    invokevirtual java/io/PrintStream/println(Ljava/lang/String;)V
+```
+
+Read stdin line by line (local 1 = reader, local 2 = line):
+```
+    new java/io/BufferedReader
+    dup
+    new java/io/InputStreamReader
+    dup
+    getstatic java/lang/System/in Ljava/io/InputStream;
+    ldc "UTF-8"
+    invokespecial java/io/InputStreamReader/<init>(Ljava/io/InputStream;Ljava/lang/String;)V
+    invokespecial java/io/BufferedReader/<init>(Ljava/io/Reader;)V
+    astore_1
+ReadLoop:
+    aload_1
+    invokevirtual java/io/BufferedReader/readLine()Ljava/lang/String;
+    dup
+    astore_2
+    ifnull EndRead
+    ; ... use aload_2 ...
+    goto ReadLoop
+EndRead:
+```
+
+Concatenate strings:
+```
+    new java/lang/StringBuilder
+    dup
+    invokespecial java/lang/StringBuilder/<init>()V
+    ldc "Total: "
+    invokevirtual java/lang/StringBuilder/append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    iload_3
+    invokevirtual java/lang/StringBuilder/append(I)Ljava/lang/StringBuilder;
+    invokevirtual java/lang/StringBuilder/toString()Ljava/lang/String;
+```
+
+Format numbers (`String.format` takes an Object[], so box primitives):
+```
+    ldc "%.2f"
+    iconst_1
+    anewarray java/lang/Object
+    dup
+    iconst_0
+    dload 4
+    invokestatic java/lang/Double/valueOf(D)Ljava/lang/Double;
+    aastore
+    invokestatic java/lang/String/format(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+```
+Use `java/util/Locale/ROOT` with `String.format(Locale,String,Object[])` to get deterministic
+decimal points. For money, prefer `java/math/BigDecimal` with `setScale(2, RoundingMode.HALF_UP)`
+(`getstatic java/math/RoundingMode/HALF_UP Ljava/math/RoundingMode;`), or integer cents.
+
+Box and unbox for collections: `Integer.valueOf(I)Ljava/lang/Integer;`, `Integer.intValue()I`.
+Collections hold Objects, so `checkcast` what you get out.
+
+A small comparator class in the same listing:
+```
+.class public ByCountDesc
+.super java/lang/Object
+.implements java/util/Comparator
+
+.method public compare(Ljava/lang/Object;Ljava/lang/Object;)I
+    ...
+    ireturn
+.end method
+```
+Then `new ByCountDesc` / `dup` / `invokespecial ByCountDesc/<init>()V`, followed by
+`invokestatic java/util/Collections/sort(Ljava/util/List;Ljava/util/Comparator;)V`.
+
+Exit with a status code: `iconst_2` / `invokestatic java/lang/System/exit(I)V` / `return`.
+
+
+=== USER ===
+REQUIREMENT
+-----------
+# Loan amortization schedule
+
+Lending needs a tool that prints the repayment schedule of a fixed-rate loan.
+
+Input: three command-line arguments: principal (decimal, e.g. `5000` or `1250.50`), annual
+interest rate in percent (decimal, e.g. `7.5`; zero is allowed), and number of monthly
+payments (whole number, 1 to 600).
+
+Calculation, with all money rounded half-up to cents:
+- Monthly rate r = annual rate / 1200.
+- Regular monthly payment = principal × r / (1 − (1 + r)^(−n)), computed in double
+  precision and then rounded to cents. When the rate is zero, the payment is principal / n,
+  rounded to cents.
+- Each month: interest = remaining balance × annual rate / 1200, computed exactly and then
+  rounded to cents. Principal part = payment − interest. New balance = balance − principal part.
+- The **last** month pays off the balance exactly: its payment is
+  remaining balance + that month's interest, so the final balance is 0.00.
+
+Output, as CSV:
+```
+Month,Payment,Interest,Principal,Balance
+1,<payment>,<interest>,<principal part>,<new balance>
+...
+Total interest: <sum of all interest>
+Total paid: <sum of all payments>
+```
+All amounts are printed with exactly two decimals.
+
+Any invalid input (wrong argument count, non-numeric values, principal ≤ 0, negative rate,
+months outside 1..600, or months not a whole number) prints `ERROR: invalid input` and
+exits with status code 1.
+
+-----------
+
+CONTRACT (decided by the analyst; follow it exactly)
+main class: LoanAmortization  (must declare: .method public static main([Ljava/lang/String;)V)
+Input: exactly three command-line arguments: principal (decimal, must be > 0), annual interest rate in percent (decimal, must be >= 0), and number of monthly payments (whole number, 1..600). Standard input is not used.
+
+Calculation (all money rounded half-up to cents):
+- r = rate / 1200.
+- If rate > 0, the regular payment is principal * r / (1 - (1 + r)^(-n)), computed in double precision and then rounded half-up to cents. If rate = 0, the payment is principal / n, rounded half-up to cents.
+- For each month: interest = balance * rate / 1200, computed exactly in decimal and then rounded half-up to cents. principal part = payment - interest. new balance = balance - principal part.
+- In month n, the payment is balance + interest for that month, so the principal part equals the balance and the new balance is 0.00.
+
+Output on stdout, every line ending in '\n':
+- The header line: 'Month,Payment,Interest,Principal,Balance'.
+- One line per month: '<month>,<payment>,<interest>,<principal part>,<new balance>'.
+- 'Total interest: <sum of interest>'.
+- 'Total paid: <sum of payments>'.
+Month numbers are plain integers. All amounts are printed with exactly two decimals, with no thousands separators.
+
+Exit code 0 on success.
+
+On any invalid input, the program prints 'ERROR: invalid input\n' to stdout and exits with code 1. Invalid input means: the argument count is not 3, a value is not numeric, principal <= 0, rate < 0, months is not a whole number, or months is outside 1..600.
+
+Assumptions already made:
+- The error message is written to standard output, followed by a newline, and nothing else is printed.
+- Every output line, including the last 'Total paid' line, ends with a newline.
+- Interest is computed with exact decimal arithmetic (for example BigDecimal) from the current balance before rounding. Only the regular payment uses double precision.
+- In the final month the computed regular payment is ignored and replaced by balance + interest. This also applies when n = 1.
+- Months must parse as an integer. A value with a fractional part such as '2.5' is invalid. A value like '3.0' is also treated as invalid, because it is not written as a whole number.
+- Principal values with more than two decimals are used as given, with no pre-rounding. No test depends on this.
+- Amounts are formatted with a '.' decimal separator, independent of locale.
+
+Acceptance tests the program must pass (stdout is compared line by line, trailing spaces ignored):
+[
+  {
+    "name": "three_months_twelve_percent",
+    "args": [
+      "1200",
+      "12",
+      "3"
+    ],
+    "stdin": "",
+    "expected_stdout": "Month,Payment,Interest,Principal,Balance\n1,408.03,12.00,396.03,803.97\n2,408.03,8.04,399.99,403.98\n3,408.02,4.04,403.98,0.00\nTotal interest: 24.08\nTotal paid: 1224.08\n",
+    "expected_exit": 0
+  },
+  {
+    "name": "zero_rate_with_remainder",
+    "args": [
+      "100",
+      "0",
+      "3"
+    ],
+    "stdin": "",
+    "expected_stdout": "Month,Payment,Interest,Principal,Balance\n1,33.33,0.00,33.33,66.67\n2,33.33,0.00,33.33,33.34\n3,33.34,0.00,33.34,0.00\nTotal interest: 0.00\nTotal paid: 100.00\n",
+    "expected_exit": 0
+  },
+  {
+    "name": "single_month_interest_half_up",
+    "args": [
+      "1",
+      "6",
+      "1"
+    ],
+    "stdin": "",
+    "expected_stdout": "Month,Payment,Interest,Principal,Balance\n1,1.01,0.01,1.00,0.00\nTotal interest: 0.01\nTotal paid: 1.01\n",
+    "expected_exit": 0
+  },
+  {
+    "name": "decimal_principal_zero_rate",
+    "args": [
+      "1250.50",
+      "0",
+      "2"
+    ],
+    "stdin": "",
+    "expected_stdout": "Month,Payment,Interest,Principal,Balance\n1,625.25,0.00,625.25,625.25\n2,625.25,0.00,625.25,0.00\nTotal interest: 0.00\nTotal paid: 1250.50\n",
+    "expected_exit": 0
+  },
+  {
+    "name": "error_wrong_argument_count",
+    "args": [
+      "5000",
+      "7.5"
+    ],
+    "stdin": "",
+    "expected_stdout": "ERROR: invalid input\n",
+    "expected_exit": 1
+  },
+  {
+    "name": "error_months_not_whole",
+    "args": [
+      "1000",
+      "5",
+      "2.5"
+    ],
+    "stdin": "",
+    "expected_stdout": "ERROR: invalid input\n",
+    "expected_exit": 1
+  },
+  {
+    "name": "error_principal_zero",
+    "args": [
+      "0",
+      "5",
+      "12"
+    ],
+    "stdin": "",
+    "expected_stdout": "ERROR: invalid input\n",
+    "expected_exit": 1
+  },
+  {
+    "name": "error_months_above_600",
+    "args": [
+      "1000",
+      "5",
+      "601"
+    ],
+    "stdin": "",
+    "expected_stdout": "ERROR: invalid input\n",
+    "expected_exit": 1
+  }
+]
+
+Write the complete AVM-ASM listing now.

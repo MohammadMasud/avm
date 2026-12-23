@@ -1,0 +1,67 @@
+```json
+{
+  "main_class": "PasswordPolicyChecker",
+  "summary": "Reads candidate passwords from standard input, one per line, checks each against a five-rule password policy, prints a verdict line for each with the reasons for any rejection, and ends with an accepted/rejected summary.",
+  "io_contract": "Input: no command-line arguments. Standard input is read line by line until end of input. A line terminator is '\\n' or '\\r\\n'. The terminator is not part of the password. The final line may lack a terminator. Lines of length zero are skipped. Every other line is checked exactly as written, with no trimming.\n\nRules, checked in this order:\n1. Length is at least 8 characters. Failure reason: 'too short'.\n2. Contains at least one character A-Z. Failure reason: 'no uppercase'.\n3. Contains at least one character a-z. Failure reason: 'no lowercase'.\n4. Contains at least one character 0-9. Failure reason: 'no digit'.\n5. Contains at least one character that is not an ASCII letter or ASCII digit. Failure reason: 'no symbol'.\n\nOutput: for each non-empty line, in input order, print exactly one line to standard output.\n- If every rule passes, print '<password>: OK'.\n- Otherwise, print '<password>: REJECTED (<reasons>)'. List only the failed rules, in rule order, joined by ', ' (a comma followed by one space).\n\nAfter all passwords, print 'Summary: <n> accepted, <m> rejected'. Here n is the count of OK lines and m is the count of REJECTED lines. The summary is printed even when there are no passwords.\n\nEvery output line ends with '\\n'. The program writes nothing to standard error during normal operation. Exit code is always 0.",
+  "assumptions": [
+    "An 'empty line' means a line of length zero after removing the line terminator. Lines containing only spaces are not skipped; they are checked as passwords.",
+    "Passwords are not trimmed. Leading, trailing and inner spaces are part of the password and count as symbols.",
+    "Length is counted in characters of the line, excluding the line terminator.",
+    "Non-ASCII letters and digits (for example 'é') count as symbols, because the requirement defines a symbol as any character that is not an ASCII letter or digit.",
+    "A trailing '\\r' from Windows line endings is treated as part of the terminator, not as part of the password.",
+    "The summary line is always printed, including when the input is empty, giving 'Summary: 0 accepted, 0 rejected'.",
+    "The program takes no command-line arguments and always exits with code 0."
+  ],
+  "tests": [
+    {
+      "name": "requirement_example_hello",
+      "args": [],
+      "stdin": "hello\n",
+      "expected_stdout": "hello: REJECTED (too short, no uppercase, no digit, no symbol)\nSummary: 0 accepted, 1 rejected\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "single_accepted_password",
+      "args": [],
+      "stdin": "Passw0rd!\n",
+      "expected_stdout": "Passw0rd!: OK\nSummary: 1 accepted, 0 rejected\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "length_boundary_eight_and_seven",
+      "args": [],
+      "stdin": "Abcde1!x\nAbcd1!x\n",
+      "expected_stdout": "Abcde1!x: OK\nAbcd1!x: REJECTED (too short)\nSummary: 1 accepted, 1 rejected\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "mixed_batch_skips_empty_lines",
+      "args": [],
+      "stdin": "Secur3#Pass\n\nPASSWORD123\n\nlowercase!\n",
+      "expected_stdout": "Secur3#Pass: OK\nPASSWORD123: REJECTED (no lowercase, no symbol)\nlowercase!: REJECTED (no uppercase, no digit)\nSummary: 1 accepted, 2 rejected\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "reason_ordering_multiple_failures",
+      "args": [],
+      "stdin": "12345678\n!!\n",
+      "expected_stdout": "12345678: REJECTED (no uppercase, no lowercase, no symbol)\n!!: REJECTED (too short, no uppercase, no lowercase, no digit)\nSummary: 0 accepted, 2 rejected\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "space_counts_as_symbol_and_no_trailing_newline",
+      "args": [],
+      "stdin": "Pass word1\nAbc1!",
+      "expected_stdout": "Pass word1: OK\nAbc1!: REJECTED (too short)\nSummary: 1 accepted, 1 rejected\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "empty_input",
+      "args": [],
+      "stdin": "",
+      "expected_stdout": "Summary: 0 accepted, 0 rejected\n",
+      "expected_exit": 0
+    }
+  ]
+}
+```

@@ -1,0 +1,67 @@
+```json
+{
+  "main_class": "WordFrequencyReport",
+  "summary": "Reads text from standard input, counts case-insensitive ASCII-letter words excluding a fixed stop-word list, and prints a total and distinct count followed by the top N most frequent words.",
+  "io_contract": "Input: all of standard input as text. Optional first command-line argument N is a non-negative integer giving how many top words to show; it defaults to 3. A word is a maximal run of ASCII letters [A-Za-z]. Every other character, including digits, apostrophes, hyphens, whitespace and non-ASCII characters, separates words. Words are lowercased. These stop words are removed after lowercasing: the, a, an, and, or, of, to, in, is, it. Output when at least one word remains: line 1 is 'Total words: <T>, distinct: <D>', where T is the number of remaining word occurrences and D is the number of distinct remaining words. This is followed by min(N, D) lines of the form '<rank>. <word> (<count>)', with rank starting at 1 and increasing by 1 per line. Lines are sorted by count descending, then by word ascending (alphabetical). Output when no words remain, including empty input: exactly the single line 'No words found.'. Every output line ends with a newline. Exit code is 0.",
+  "assumptions": [
+    "Ranks are sequential line numbers (1, 2, 3, ...). Words with equal counts still get distinct ranks, in alphabetical order.",
+    "Stop words are matched only as whole words after lowercasing. Words that merely contain a stop word, such as 'theory' or 'android', are counted.",
+    "Apostrophes split words, so \"don't\" becomes 'don' and 't'. Neither of these is a stop word.",
+    "Alphabetical order is plain lexicographic order of the lowercase ASCII words.",
+    "N is assumed to be a valid non-negative integer when it is supplied. Invalid N behaviour is unspecified and is not tested.",
+    "Non-ASCII letters, such as accented characters, act as separators.",
+    "Each output line, including the last one, is terminated by a newline. The exit code is always 0."
+  ],
+  "tests": [
+    {
+      "name": "basic_default_top_three_with_ties",
+      "args": [],
+      "stdin": "The cat and the dog. The cat sat on a mat; the dog ran!\n",
+      "expected_stdout": "Total words: 8, distinct: 6\n1. cat (2)\n2. dog (2)\n3. mat (1)\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "case_insensitive_and_separators_n_two",
+      "args": ["2"],
+      "stdin": "Apple apple APPLE banana-Banana cherry42cherry don't\n",
+      "expected_stdout": "Total words: 9, distinct: 5\n1. apple (3)\n2. banana (2)\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "fewer_distinct_than_n",
+      "args": ["5"],
+      "stdin": "zeta alpha zeta",
+      "expected_stdout": "Total words: 3, distinct: 2\n1. zeta (2)\n2. alpha (1)\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "only_stop_words",
+      "args": [],
+      "stdin": "The and OR of it IS an a to in\n",
+      "expected_stdout": "No words found.\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "empty_input",
+      "args": [],
+      "stdin": "",
+      "expected_stdout": "No words found.\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "stop_words_only_as_whole_words",
+      "args": [],
+      "stdin": "Theory android isn't\n",
+      "expected_stdout": "Total words: 4, distinct: 4\n1. android (1)\n2. isn (1)\n3. t (1)\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "multiline_alphabetical_tie_break",
+      "args": ["4"],
+      "stdin": "pear plum\nfig pear\n\nplum fig kiwi\n",
+      "expected_stdout": "Total words: 7, distinct: 4\n1. fig (2)\n2. pear (2)\n3. plum (2)\n4. kiwi (1)\n",
+      "expected_exit": 0
+    }
+  ]
+}
+```

@@ -1,0 +1,49 @@
+{
+  "description": "Hidden acceptance tests written by a human from the requirement. The AVM agent never sees these.",
+  "tests": [
+    {
+      "name": "named",
+      "args": [
+        "Grace"
+      ],
+      "stdin": "",
+      "expected_stdout": "Hello, Grace! Welcome to AVM.\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "no_args",
+      "args": [],
+      "stdin": "",
+      "expected_stdout": "Hello, stranger! Welcome to AVM.\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "two_words",
+      "args": [
+        "Ada",
+        "Lovelace"
+      ],
+      "stdin": "",
+      "expected_stdout": "Hello, Ada Lovelace! Welcome to AVM.\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "blank",
+      "args": [
+        "   "
+      ],
+      "stdin": "",
+      "expected_stdout": "Hello, stranger! Welcome to AVM.\n",
+      "expected_exit": 0
+    },
+    {
+      "name": "unicode_name",
+      "args": [
+        "Zoë"
+      ],
+      "stdin": "",
+      "expected_stdout": "Hello, Zoë! Welcome to AVM.\n",
+      "expected_exit": 0
+    }
+  ]
+}
